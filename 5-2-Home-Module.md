@@ -8,7 +8,7 @@
 
 ```mcfunction
 /sethome <name>
-/home [name]
+/home <name>
 /delhome <name>
 /renamehome <name> <newName>
 /defaulthome <name>
