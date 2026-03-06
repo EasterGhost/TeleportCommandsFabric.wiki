@@ -11,18 +11,18 @@ TeleportCommandsFabric 是一个以服务端为主的传送命令模组，提供
 
 ## 快速入口
 
-- [1 Quick Start](1-Quick-Start.md)
-- [3 Commands](3-Commands.md)
+- [1 Quick Start](1-Quick-Start)
+- [3 Commands](3-Commands)
 - [4 Configuration](4-Configuration)
-- [6 Xaero Integration](6-Xaero-Integration.md)
-- [9 Troubleshooting](9-Troubleshooting.md)
+- [6 Xaero Integration](6-Xaero-Integration)
+- [9 Troubleshooting](9-Troubleshooting)
 
 ## 模块
 
-- [Back](Back.md)
-- [Home Module](Home-Module.md)
-- [TPA](TPA.md)
+- [Back](Back)
+- [Home Module](Home-Module)
+- [TPA](TPA)
 - [Warp](Warp)
-- [WorldSpawn](WorldSpawn.md)
-- [RTP](RTP.md)
-- [Xaero](Xaero.md)
+- [WorldSpawn](WorldSpawn)
+- [RTP](RTP)
+- [Xaero](Xaero)
