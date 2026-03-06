@@ -1,14 +1,14 @@
-# 5 Module Details
+# 5 模块说明
 
 ## 模块列表
 
-- [5.1 Back](5-1-Back)
-- [5.2 Home Module](5-2-Home-Module)
-- [5.3 TPA](5-3-TPA)
-- [5.4 Warp](5-4-Warp)
-- [5.5 WorldSpawn](5-5-WorldSpawn)
-- [5.6 RTP](5-6-RTP)
-- [5.7 Xaero](5-7-Xaero)
+- [5.1 返回死亡点](5-1-Back)
+- [5.2 家点模块](5-2-Home-Module)
+- [5.3 玩家互传模块](5-3-TPA)
+- [5.4 传送点模块](5-4-Warp)
+- [5.5 世界出生点](5-5-WorldSpawn)
+- [5.6 随机传送](5-6-RTP)
+- [5.7 Xaero 集成模块](5-7-Xaero)
 
 ## 说明
 

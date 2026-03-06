@@ -1,4 +1,4 @@
-# 2 Features Overview
+# 2 功能概览
 
 TeleportCommandsFabric 提供统一的服务端传送体系，而不是一组彼此独立的零散命令。
 

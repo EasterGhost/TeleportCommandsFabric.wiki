@@ -1,13 +1,13 @@
-# 10 FAQ
+# 10 常见问题
 
 ## 这是纯服务端模组吗？
 
-核心传送命令是服务端逻辑。Xaero 同步是可选增强，需要客户端装 Xaero 才能看到结果。
+仅服务端可以运行，本地安装了本模组后会改善使用体验，并与Xaero联动提供革新式的传送功能。
 
-## 如何关闭某个模块？
+## 如何开启/关闭某个模块？
 
 ```mcfunction
-/teleportcommands disable <module>
+/teleportcommands enable/disable <module>
 ```
 
 当前模块名：
@@ -19,12 +19,6 @@
 - `worldspawn`
 - `rtp`
 - `xaero`
-
-## 如何重新启用模块？
-
-```mcfunction
-/teleportcommands enable <module>
-```
 
 ## `warp.maximum=0` 是什么意思？
 

@@ -1,4 +1,4 @@
-# 9 Troubleshooting
+# 9 故障排查
 
 ## 命令不可用
 
@@ -27,5 +27,5 @@
 
 - 确认 `xaero.enabled=true`
 - 确认客户端安装了 Xaero
-- 检查 `syncIntervalSeconds` 是否过大
+- 检查 `syncIntervalSeconds` 是否过大，有时需要等待同步
 - 如刚手动改配置文件，先执行 `/teleportcommands reload`

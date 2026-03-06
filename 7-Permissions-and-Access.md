@@ -1,4 +1,4 @@
-# 7 Permissions and Access
+# 7 权限与访问
 
 ## 普通玩家
 

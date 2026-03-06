@@ -1,11 +1,11 @@
-# 3 Commands
+# 3 命令与配置
 
 ## 玩家命令
 
 ```mcfunction
-/back [disableSafetyCheck]
+/back <disableSafetyCheck>
 /sethome <name>
-/home [name]
+/home <name>
 /delhome <name>
 /renamehome <name> <newName>
 /defaulthome <name>
@@ -16,7 +16,7 @@
 /tpadeny <player>
 /warp <name>
 /warps
-/worldspawn [disableSafetyCheck]
+/worldspawn <disableSafetyCheck>
 /rtp
 /wild
 ```

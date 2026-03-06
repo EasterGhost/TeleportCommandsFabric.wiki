@@ -1,50 +1,48 @@
-# 6 Xaero Integration
+# 6 Xaero 集成
 
-## 作用
+## 集成视角
 
-当客户端安装 Xaero Minimap 或 Xaero World Map 时，服务端可以把：
+当客户端安装 Xaero Minimap 或 Xaero World Map 时，模组会尝试把服务器中的：
 
 - 全局 `warp`
 - 玩家自己的 `home`
 
 同步成 Xaero 航点。
 
-## 实际行为
+## 前置条件
 
-- 玩家加入后，客户端会请求一次同步
-- 玩家首次打开 Xaero 世界地图时，也会触发请求
-- 服务端会记录已接入 Xaero 的玩家，并按 `syncIntervalSeconds` 做周期同步
-- 同步关闭后不会主动清理缓存或删除本地航点集
+- 服务端启用了 Xaero 同步模块
+- 客户端安装了 `xaerominimap` 和 `xaeroworldmap`
+- 玩家已经进入服务器，并允许客户端接收该同步结果
 
-## 相关配置
+## 玩家能看到什么
 
-```json
-"xaero": {
-  "enabled": true,
-  "syncIntervalSeconds": 60,
-  "persistWaypointSets": true,
-  "warpSetName": "TeleportCommands Warps",
-  "homeSetName": "TeleportCommands Homes"
-}
-```
+**在Xaero的小地图和世界地图上：**
 
-## 配置说明
+- 服务器维护的全局 `warp`
+- 当前玩家自己的 `home`
+- 这些数据会以 Xaero 航点的形式出现
 
-- `enabled`：总开关
-- `syncIntervalSeconds`：请求节流和周期同步共用的间隔
-- `persistWaypointSets`：是否将同步结果保留到 Xaero 航点集
-- `warpSetName`：warp 航点集名称
-- `homeSetName`：home 航点集名称
+## 与普通命令的关系
 
-## 管理命令
+- Xaero 集成是可视化增强与使用体验革新，不替代 `/warp`、`/home` 这些原始命令
+- 即使没有 Xaero，TeleportCommandsFabric的核心传送功能仍然可用
+- Xaero 中显示的是服务端已有数据，客户端本地生成的新传送点无效
 
-```mcfunction
-/teleportcommands enable xaero
-/teleportcommands disable xaero
-/teleportcommands config xaero syncIntervalSeconds <seconds>
-```
+## 典型使用流程
 
-## 注意
+1. 管理员在服务器中维护 `warp`，玩家设置自己的 `home`
+2. 玩家进入服务器后，客户端请求一次同步
+3. 玩家打开 Xaero 地图或等待下一次同步时机
+4. 航点在 Xaero 中出现，便于浏览、定位和传送
 
-- 这是可选增强，不影响基础传送命令
+## 边界与预期
+
+- 这里只讨论“如何集成与使用”，不展开服务端配置细节
+- 如果 Xaero 客户端版本差异较大，显示方式可能会有差别
 - 服务端文档以当前实现为准，不承诺 Xaero 的所有客户端版本都完全一致
+
+## 继续阅读
+
+- 服务端开关、配置项、同步时机和管理命令见 [5.7 Xaero](5-7-Xaero)
+- 如遇刷新异常或未显示航点，先看 [9 Troubleshooting](9-Troubleshooting)
