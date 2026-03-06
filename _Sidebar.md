@@ -1,19 +1,20 @@
-- [Home](Home)
+- [首页](Home)
 - [1 快速开始](1-Quick-Start)
 - [2 功能概览](2-Features-Overview)
 - [3 命令与配置](3-Commands)
 - [4 配置文件](4-Configuration)
-- [5 模块说明](5-Module-Details)
 
 <details>
-<summary>5.x 模块子页</summary>
+<summary>5 模块说明</summary>
 
-- [5.1 Back 模块](5-1-Back)
-- [5.2 Home 模块](5-2-Home-Module)
-- [5.3 TPA 模块](5-3-TPA)
-- [5.4 Warp 模块](5-4-Warp)
-- [5.5 WorldSpawn 模块](5-5-WorldSpawn)
-- [5.6 RTP 模块](5-6-RTP)
+- [打开 5 模块说明页](5-Module-Details)
+
+- [5.1 返回死亡点](5-1-Back)
+- [5.2 家点模块](5-2-Home-Module)
+- [5.3 玩家互传模块](5-3-TPA)
+- [5.4 传送点模块](5-4-Warp)
+- [5.5 世界出生点](5-5-WorldSpawn)
+- [5.6 随机传送](5-6-RTP)
 - [5.7 Xaero 集成模块](5-7-Xaero)
 
 </details>
