@@ -1,4 +1,4 @@
-# TeleportCommandsFabric Wiki (English)
+# TeleportCommandsFabric Wiki
 
 TeleportCommandsFabric is primarily a server-side teleport command mod. It includes common modules such as `back`, `home`, `tpa`, `warp`, `worldspawn`, and `rtp`, and also supports waypoint sync with Xaero. This wiki is intended to map directly to the current code behavior and help you quickly find command usage, configuration, and module behavior.
 
@@ -6,4 +6,34 @@ If this is your first time using the mod, start with [1 Quick Start](EN-1-Quick-
 
 [5 Module Details](EN-5-Module-Details) provides module-by-module pages. You can read in order or jump directly to the module you are currently using or debugging.
 
-Chinese version: [Home](Home)
+## English Navigation
+
+### Getting Started
+
+- [1 Quick Start](EN-1-Quick-Start)
+- [2 Features Overview](EN-2-Features-Overview)
+- [3 Commands](EN-3-Commands)
+- [4 Configuration](EN-4-Configuration)
+
+### Modules
+
+- [5 Module Details](EN-5-Module-Details)
+- [5.1 Back Module](EN-5-1-Back)
+- [5.2 Home Module](EN-5-2-Home-Module)
+- [5.3 TPA Module](EN-5-3-TPA)
+- [5.4 Warp Module](EN-5-4-Warp)
+- [5.5 WorldSpawn Module](EN-5-5-WorldSpawn)
+- [5.6 RTP Module](EN-5-6-RTP)
+- [5.7 Xaero Integration Module](EN-5-7-Xaero)
+
+### Operations
+
+- [6 Permissions and Access](EN-6-Permissions-and-Access)
+- [7 Data and Storage](EN-7-Data-and-Storage)
+- [8 Troubleshooting](EN-8-Troubleshooting)
+- [9 FAQ](EN-9-FAQ)
+- [10 Developer Notes](EN-10-Developer-Notes)
+
+## 语言
+
+- [中文导航](Home)
