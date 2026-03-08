@@ -6,7 +6,7 @@
 
 ## 如何开启/关闭某个模块？
 
-```mcfunction
+```bash
 /teleportcommands enable/disable <module>
 ```
 

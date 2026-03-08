@@ -4,9 +4,15 @@
 
 这个模块为每位玩家提供个人 `home` 列表，并支持设置默认 home。
 
+和 `warp` 不同，`home` 完全按玩家个人保存。每位玩家只能看到和管理自己的 home，不会影响其他人的数据。
+
+## 适用场景
+
+如果服务器允许玩家长期经营固定地点，例如基地、农场、商店或据点，`home` 往往会是使用频率最高的功能之一。默认 home 的存在，也让回到常驻地点这件事更方便。
+
 ## 命令
 
-```mcfunction
+```bash
 /sethome <name>
 /home <name>
 /delhome <name>
@@ -21,4 +27,10 @@
 
 ## 行为说明
 
-当 `/home` 不带名称时，系统会优先使用默认 home。`home.playerMaximum` 用来限制每位玩家可保存的数量，而 `home.deleteInvalid=true` 时，加载存储会自动清理失效的 home。
+当 `/home` 不带名称时，系统会使用默认 home。`home.playerMaximum` 用来限制每位玩家可保存的数量，而 `home.deleteInvalid=true` 时，加载存储会自动清理失效的 home。
+
+除了传送本身，这个模块还包含一整套管理操作，例如重命名、删除、设置默认 home 和查看 home 列表。真正执行传送时，同样会受到全局 `delay` 和 `cooldown` 的影响。
+
+## 使用时要注意
+
+如果没有设置默认 home，直接输入 `/home` 时不会自动替玩家挑选一个点位。另一方面，当某个 home 所在维度已经失效时，是否自动清理，取决于 `home.deleteInvalid` 的设置。

@@ -51,11 +51,77 @@
 
 ## 字段说明
 
-`teleporting.delay` 和 `teleporting.cooldown` 是全局传送的基础设置，分别控制延迟和冷却。`back.enabled`、`home.enabled`、`tpa.enabled`、`warp.enabled`、`worldSpawn.enabled` 和 `wild.enabled` 则对应各个模块的总开关。
+### `teleporting`
 
-进一步看每个模块内部，`back.deleteAfterTeleport` 用来决定 `/back` 成功后是否删除记录；`home.playerMaximum` 和 `home.deleteInvalid` 分别控制 home 数量上限与无效 home 的清理；`tpa.requestExpireTime` 用于设置请求过期时间；`warp.maximum` 与 `warp.deleteInvalid` 分别控制全局 warp 上限和无效 warp 的清理；`worldSpawn.world_id` 指定 `/worldspawn` 的目标维度；`wild.radius` 决定随机传送的半径。
+这一组配置会影响大多数真正执行传送的位置跳转，因此可以把它理解成全局传送规则。
 
-Xaero 相关字段集中在 `xaero` 节点下。`enabled` 是总开关，`syncIntervalSeconds` 控制同步间隔，`persistWaypointSets` 决定是否保留航点集，`warpSetName` 和 `homeSetName` 则分别控制两类航点集的显示名称。
+`teleporting.delay` 表示玩家输入命令后，需要等待多少秒才会真正传送。这个值是全局共享的，所以 `/home`、`/warp`、`/back`、`/worldspawn` 和 `/rtp` 都会受它影响。设为 `0` 时表示不等待，直接执行传送。
+
+`teleporting.cooldown` 表示玩家完成一次传送后，需要等待多久才能再次发起下一次传送。它同样是全局共享的。设为 `0` 时表示不启用冷却；如果设置较大，玩家会明显感觉到传送节奏被限制。
+
+### `back`
+
+这一组配置控制 `/back` 的可用性和记录保留方式。
+
+`back.enabled` 是 `/back` 的总开关。关闭后，玩家仍然可以使用其他传送命令，但无法再通过 `/back` 返回死亡点。
+
+`back.deleteAfterTeleport` 用来决定玩家成功执行 `/back` 之后，是否立即删除这次死亡记录。设为 `true` 时，记录只会使用一次；设为 `false` 时，玩家在服务器重启前还可以继续回到同一位置。
+
+### `home`
+
+这一组配置控制玩家个人 home 系统。
+
+`home.enabled` 是 home 模块的总开关，控制 `/sethome`、`/home`、`/delhome`、`/renamehome`、`/defaulthome` 和 `/homes` 是否可用。
+
+`home.playerMaximum` 表示每位玩家最多能保存多少个 home。设为正整数时，会严格限制数量；达到上限后，玩家需要先删除旧 home 才能继续新增。
+
+`home.deleteInvalid` 用来决定加载存储时是否自动清理失效的 home。所谓失效，通常是指 home 对应的世界已经不存在，或者相关维度数据无法再正确解析。对长期运行、会调整世界结构的服务器来说，这个选项通常比较有用。
+
+### `tpa`
+
+这一组配置控制玩家之间的传送请求系统。
+
+`tpa.enabled` 是 TPA 模块的总开关。关闭后，`/tpa`、`/tpahere`、`/tpaaccept` 和 `/tpadeny` 都会失效。
+
+`tpa.requestExpireTime` 表示一条传送请求可以保留多久，单位为秒。时间到了之后，如果对方还没有接受或拒绝，请求就会自动失效。这个值越小，TPA 更偏向即时交互；值越大，则更宽松。
+
+### `warp`
+
+这一组配置控制全服共享的 warp 系统。
+
+`warp.enabled` 是 warp 模块的总开关。关闭后，玩家无法使用 `/warp` 和 `/warps`，管理员也无法继续通过 `/setwarp`、`/delwarp` 和 `/renamewarp` 管理公共传送点。
+
+`warp.maximum` 表示全局最多允许存在多少个 warp。设为 `0` 时表示不限制数量；设为正整数时，达到上限后管理员必须先删除旧 warp，才能创建新的。
+
+`warp.deleteInvalid` 用来决定加载存储时是否自动清理失效的 warp。这个逻辑和 home 类似，主要用来处理目标维度已经不存在或无法加载的情况。
+
+### `worldSpawn`
+
+这一组配置控制 `/worldspawn` 的行为。
+
+`worldSpawn.enabled` 是该模块的总开关。关闭后，玩家将无法再使用 `/worldspawn`。
+
+`worldSpawn.world_id` 指定 `/worldspawn` 最终应当把玩家送往哪个维度。常见值包括 `minecraft:overworld`、`minecraft:the_nether` 和 `minecraft:the_end`。如果这里填错，或者目标维度根本不存在，就会导致传送结果不符合预期。
+
+### `wild`
+
+这一组配置控制 `/rtp` 和 `/wild`。
+
+`wild.enabled` 是随机传送模块的总开关。关闭后，`/rtp` 和 `/wild` 都不可用。
+
+`wild.radius` 表示随机传送时的搜索半径。这个值越小，目标点越接近玩家当前位置；越大，随机范围越广，但找到合适位置所需的尝试成本也可能更高。根据当前实现，这个值至少应为 `1`。
+
+### `xaero`
+
+这一组配置控制与 Xaero 的联动行为。
+
+`xaero.enabled` 是 Xaero 同步的总开关。关闭后，服务端不会继续处理对应的同步逻辑。
+
+`xaero.syncIntervalSeconds` 控制同步节奏。它既影响服务端的周期同步，也影响请求节流的间隔。数值越大，同步看起来越慢；设为 `0` 时，会关闭周期同步。
+
+`xaero.persistWaypointSets` 用来决定同步出来的航点集是否保留在 Xaero 里。这个值主要影响客户端地图上这些数据的呈现方式。
+
+`xaero.warpSetName` 和 `xaero.homeSetName` 分别控制 warp 航点集与 home 航点集的名称。它们不会改变服务器里的原始数据，只影响 Xaero 中看到的分组名称。
 
 ## 生效方式
 

@@ -18,12 +18,12 @@
     <summary><strong>5 模块说明</strong></summary>
     <ul>
       <li><a href="5-Module-Details">打开模块总览</a></li>
-      <li><a href="5-1-Back">5.1 返回死亡点</a></li>
-      <li><a href="5-2-Home-Module">5.2 家点模块</a></li>
-      <li><a href="5-3-TPA">5.3 玩家互传模块</a></li>
-      <li><a href="5-4-Warp">5.4 传送点模块</a></li>
-      <li><a href="5-5-WorldSpawn">5.5 世界出生点</a></li>
-      <li><a href="5-6-RTP">5.6 随机传送</a></li>
+      <li><a href="5-1-Back">5.1 Back 模块</a></li>
+      <li><a href="5-2-Home-Module">5.2 Home 模块</a></li>
+      <li><a href="5-3-TPA">5.3 TPA 模块</a></li>
+      <li><a href="5-4-Warp">5.4 Warp 模块</a></li>
+      <li><a href="5-5-WorldSpawn">5.5 WorldSpawn 模块</a></li>
+      <li><a href="5-6-RTP">5.6 RTP 模块</a></li>
       <li><a href="5-7-Xaero">5.7 Xaero 集成模块</a></li>
     </ul>
   </details>

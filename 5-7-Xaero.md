@@ -6,7 +6,7 @@
 
 ## 管理命令
 
-```mcfunction
+```bash
 /teleportcommands enable xaero
 /teleportcommands disable xaero
 /teleportcommands config xaero syncIntervalSeconds <seconds>
