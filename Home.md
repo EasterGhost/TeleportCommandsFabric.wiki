@@ -32,7 +32,6 @@ TeleportCommandsFabric 是一个以服务端为主的传送命令模组，包含
 - [7 数据与存储](7-Data-and-Storage)
 - [8 故障排查](8-Troubleshooting)
 - [9 常见问题](9-FAQ)
-- [10 开发者说明](10-Developer-Notes)
 
 ## Language
 

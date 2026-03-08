@@ -32,7 +32,6 @@ If this is your first time using the mod, start with [1 Quick Start](EN-1-Quick-
 - [7 Data and Storage](EN-7-Data-and-Storage)
 - [8 Troubleshooting](EN-8-Troubleshooting)
 - [9 FAQ](EN-9-FAQ)
-- [10 Developer Notes](EN-10-Developer-Notes)
 
 ## 语言
 
