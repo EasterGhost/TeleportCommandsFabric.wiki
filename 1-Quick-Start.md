@@ -79,7 +79,7 @@
     "enabled": true,
     "world_id": "minecraft:overworld"
   },
-  "wild": {
+  "rtp": {
     "enabled": true,
     "radius": 500
   },

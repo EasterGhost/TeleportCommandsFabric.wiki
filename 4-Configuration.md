@@ -35,7 +35,7 @@
     "enabled": true,
     "world_id": "minecraft:overworld"
   },
-  "wild": {
+  "rtp": {
     "enabled": true,
     "radius": 500
   },
@@ -103,13 +103,13 @@
 
 `worldSpawn.world_id` 指定 `/worldspawn` 最终应当把玩家送往哪个维度。常见值包括 `minecraft:overworld`、`minecraft:the_nether` 和 `minecraft:the_end`。如果这里填错，或者目标维度根本不存在，就会导致传送结果不符合预期。
 
-### `wild`
+### rtp
 
 这一组配置控制 `/rtp` 和 `/wild`。
 
-`wild.enabled` 是随机传送模块的总开关。关闭后，`/rtp` 和 `/wild` 都不可用。
+`rtp.enabled` 是随机传送模块的总开关。关闭后，`/rtp` 和 `/wild` 都不可用。
 
-`wild.radius` 表示随机传送时的搜索半径。这个值越小，目标点越接近玩家当前位置；越大，随机范围越广，但找到合适位置所需的尝试成本也可能更高。根据当前实现，这个值至少应为 `1`。
+`rtp.radius` 表示随机传送时的搜索半径。这个值越小，目标点越接近玩家当前位置；越大，随机范围越广，但找到合适位置所需的尝试成本也可能更高。根据当前实现，这个值至少应为 `1`。
 
 ### `xaero`
 

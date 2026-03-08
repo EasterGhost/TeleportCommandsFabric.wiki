@@ -20,11 +20,11 @@
 
 ## 配置
 
-主要相关的配置有 `wild.enabled`、`wild.radius`、`teleporting.delay` 和 `teleporting.cooldown`。
+主要相关的配置有 `rtp.enabled`、`rtp.radius`、`teleporting.delay` 和 `teleporting.cooldown`。
 
 ## 行为说明
 
-`/wild` 是 `/rtp` 的别名，`wild.radius` 的最小值为 `1`。如果系统始终找不到可用的目标点，命令就会失败。
+`/wild` 是 `/rtp` 的别名，`rtp.radius` 的最小值为 `1`。如果系统始终找不到可用的目标点，命令就会失败。
 
 随机传送并不是“随便找个点就过去”，而是会先尝试在给定半径里找到可站立、可落地的位置。因此地形越复杂、限制越多，失败概率通常也会更高。真正执行传送时，这个模块同样会遵守全局 `delay` 和 `cooldown` 配置。
 
