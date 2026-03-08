@@ -1,0 +1,35 @@
+# WorldSpawn Module
+
+## Function
+
+This module teleports players to the spawn point of the world configured in settings.
+
+It is useful as a unified return point or default gathering point, especially on multi-dimension servers where `worldspawn` should always target a specific world.
+
+## Typical Usage
+
+Useful when the server does not want players to return to "current-dimension spawn", but to a fixed configured world.
+
+## Commands
+
+```bash
+/worldspawn
+/worldspawn <disableSafetyCheck>
+/teleportcommands config worldspawn world <worldId>
+```
+
+## Related Config
+
+Mainly related: `worldSpawn.enabled`, `worldSpawn.world_id`, `teleporting.delay`, `teleporting.cooldown`.
+
+## Behavior Notes
+
+If target dimension does not exist, teleport fails. Command parameters can choose whether to skip safety checks.
+
+Normally, the system first tries to find a safer landing point. If none is found, player can force teleport. Actual teleport execution still follows global delay/cooldown.
+
+## Important Caveats
+
+This module depends on correct `worldSpawn.world_id`. If players are sent to an unexpected world, the problem is usually target dimension config, not command parsing itself.
+
+Chinese version: [5-5-WorldSpawn](5-5-WorldSpawn)

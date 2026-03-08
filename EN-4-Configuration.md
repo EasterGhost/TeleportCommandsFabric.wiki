@@ -1,0 +1,120 @@
+# 4 Configuration File
+
+Config file path: `config/teleport_commands.json`
+
+This page explains config structure and what common fields control. For daily online tuning, admin commands are usually enough. Come back here when you need batch edits, generated output checks, or detailed config troubleshooting.
+
+## Current Structure
+
+```json
+{
+  "version": 1,
+  "teleporting": {
+    "delay": 5,
+    "cooldown": 5
+  },
+  "back": {
+    "enabled": true,
+    "deleteAfterTeleport": false
+  },
+  "home": {
+    "enabled": true,
+    "playerMaximum": 20,
+    "deleteInvalid": false
+  },
+  "tpa": {
+    "enabled": true,
+    "requestExpireTime": 300
+  },
+  "warp": {
+    "enabled": true,
+    "maximum": 0,
+    "deleteInvalid": false
+  },
+  "worldSpawn": {
+    "enabled": true,
+    "world_id": "minecraft:overworld"
+  },
+  "rtp": {
+    "enabled": true,
+    "radius": 500
+  },
+  "xaero": {
+    "enabled": true,
+    "syncIntervalSeconds": 60,
+    "persistWaypointSets": true,
+    "warpSetName": "TeleportCommands Warps",
+    "homeSetName": "TeleportCommands Homes"
+  }
+}
+```
+
+## Field Notes
+
+### `teleporting`
+
+This section acts as global teleport behavior for most command paths.
+
+`teleporting.delay`: seconds between command execution and actual teleport. Shared globally by `/home`, `/warp`, `/back`, `/worldspawn`, `/rtp`. `0` means no wait.
+
+`teleporting.cooldown`: cooldown after a completed teleport before next teleport can be initiated. Also global. `0` disables cooldown.
+
+### `back`
+
+Controls `/back` availability and death-record retention behavior.
+
+`back.enabled`: module switch for `/back`.  
+`back.deleteAfterTeleport`: whether to delete death record after successful `/back`.
+
+### `home`
+
+Controls personal home system.
+
+`home.enabled`: module switch for home commands.  
+`home.playerMaximum`: maximum homes per player.  
+`home.deleteInvalid`: whether invalid homes are cleaned automatically when storage loads.
+
+### `tpa`
+
+Controls teleport-request workflow.
+
+`tpa.enabled`: module switch for TPA commands.  
+`tpa.requestExpireTime`: request lifetime in seconds.
+
+### `warp`
+
+Controls global shared warp system.
+
+`warp.enabled`: module switch for player/admin warp commands.  
+`warp.maximum`: max global warp count (`0` means unlimited).  
+`warp.deleteInvalid`: whether invalid warps are cleaned automatically on load.
+
+### `worldSpawn`
+
+Controls `/worldspawn`.
+
+`worldSpawn.enabled`: module switch.  
+`worldSpawn.world_id`: target dimension ID for worldspawn teleport.
+
+### `rtp`
+
+Controls `/rtp` and `/wild`.
+
+`rtp.enabled`: module switch.  
+`rtp.radius`: search radius for random teleport. Under current implementation, minimum should be `1`.
+
+### `xaero`
+
+Controls Xaero integration behavior.
+
+`xaero.enabled`: module switch for sync path.  
+`xaero.syncIntervalSeconds`: periodic sync interval and request throttling reference.  
+`xaero.persistWaypointSets`: whether synced sets should be persisted in Xaero.  
+`xaero.warpSetName` / `xaero.homeSetName`: display names for synced waypoint groups.
+
+## How Changes Take Effect
+
+When changed via admin commands, config is saved immediately.  
+If you edit file manually, run `/teleportcommands reload` to apply.
+
+Chinese version: [4-Configuration](4-Configuration)
