@@ -116,17 +116,17 @@
 ## 运行时配置命令
 
 ```bash
-/teleportcommands config teleporting delay <seconds>            # 全局传送延迟
-/teleportcommands config teleporting cooldown <seconds>         # 全局传送冷却
-/teleportcommands config back deleteAfterTeleport <true|false>  # 传送后删除死亡记录
-/teleportcommands config home max <count>                       # 每位玩家最多 home 数量
-/teleportcommands config home deleteInvalid <true|false>        # 是否自动删除无效 home
-/teleportcommands config tpa expireTime <seconds>               # TPA 请求过期时间
-/teleportcommands config warp max <count>                       # 全局 warp 数量上限
-/teleportcommands config warp deleteInvalid <true|false>        # 是否自动删除无效 warp
-/teleportcommands config worldspawn world <worldId>             # worldspawn 所在世界
-/teleportcommands config rtp radius <blocks>                    # RTP 半径
-/teleportcommands config xaero syncIntervalSeconds <seconds>    # Xaero 同步间隔
+/teleportcommands config teleporting delay <seconds>                # 全局传送延迟
+/teleportcommands config teleporting cooldown <seconds>             # 全局传送冷却
+/teleportcommands config back deleteAfterTeleport <true|false>        # 传送后删除死亡记录
+/teleportcommands config home max <count>                           # 每位玩家最多 home 数量
+/teleportcommands config home deleteInvalid <true|false>              # 是否自动删除无效 home
+/teleportcommands config tpa expireTime <seconds>                   # TPA 请求过期时间
+/teleportcommands config warp max <count>                           # 全局 warp 数量上限
+/teleportcommands config warp deleteInvalid <true|false>              # 是否自动删除无效 warp
+/teleportcommands config worldspawn world <worldId>                 # worldspawn 所在世界
+/teleportcommands config rtp radius <blocks>                        # RTP 半径
+/teleportcommands config xaero syncIntervalSeconds <seconds>        # Xaero 同步间隔
 ```
 
 这些命令会直接修改当前配置，并把结果写回配置文件。对于大多数日常调整来说，优先使用这里的命令会比手动修改 JSON 更方便。
