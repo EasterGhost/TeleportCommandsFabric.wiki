@@ -2,7 +2,7 @@
 
 ## 功能
 
-提供全服共享的 warp 点，由管理员维护，玩家可直接使用。
+这个模块提供全服共享的 `warp` 点，由管理员维护，玩家可以直接使用。
 
 ## 命令
 
@@ -16,14 +16,8 @@
 
 ## 配置
 
-- `warp.enabled`
-- `warp.maximum`
-- `warp.deleteInvalid`
-- `teleporting.delay`
-- `teleporting.cooldown`
+主要相关的配置有 `warp.enabled`、`warp.maximum`、`warp.deleteInvalid`、`teleporting.delay` 和 `teleporting.cooldown`。
 
 ## 行为说明
 
-- `warp.maximum=0` 表示不限数量
-- `/setwarp`、`/delwarp`、`/renamewarp` 由管理员维护
-- `warp.deleteInvalid=true` 时，加载存储会清理无效 warp
+`warp.maximum=0` 表示不限制数量。`/setwarp`、`/delwarp` 和 `/renamewarp` 由管理员维护；当 `warp.deleteInvalid=true` 时，加载存储时会自动清理无效的 warp。

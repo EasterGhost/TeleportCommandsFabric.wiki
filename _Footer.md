@@ -1,1 +1,8 @@
-[首页](Home) | [快速开始](1-Quick-Start) | [命令](3-Commands) | [配置](4-Configuration) | [模块说明](5-Module-Details) | [Xaero 集成](6-Xaero-Integration) | [故障排查](9-Troubleshooting) | [常见问题](10-FAQ)
+<p>
+  <a href="Home">首页</a> |
+  <a href="1-Quick-Start">快速开始</a> |
+  <a href="3-Commands">命令与配置</a> |
+  <a href="5-Module-Details">模块说明</a> |
+  <a href="8-Troubleshooting">故障排查</a> |
+  <a href="9-FAQ">常见问题</a>
+</p>
