@@ -1,5 +1,7 @@
 # 3 Commands and Configuration
 
+<p><strong><a href="3-Commands">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
+
 This page is mainly for quick command lookup. Players mostly use teleport and personal-management commands. Administrators can additionally use `/teleportcommands` for module and config control.
 
 ## Player Teleport Commands
@@ -153,4 +155,3 @@ If a command exists but is unavailable at runtime, check whether its module is d
 If command appears to execute but teleport does not happen immediately, check global `delay` and `cooldown`.  
 For deeper behavior (default home logic, death record lifetime, random teleport failure causes), continue to [5 Module Details](EN-5-Module-Details).
 
-Chinese version: [3-Commands](3-Commands)

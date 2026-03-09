@@ -1,5 +1,7 @@
 # Home Module
 
+<p><strong><a href="5-2-Home-Module">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
+
 ## Function
 
 This module provides each player with a personal `home` list and supports a default home.
@@ -35,4 +37,3 @@ Beyond teleport itself, this module includes complete management operations: ren
 
 If default home is not set, `/home` without argument does not auto-pick one. Also, when a home dimension becomes invalid, whether it is auto-removed depends on `home.deleteInvalid`.
 
-Chinese version: [5-2-Home-Module](5-2-Home-Module)

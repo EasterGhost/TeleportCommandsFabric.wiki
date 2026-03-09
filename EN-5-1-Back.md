@@ -1,5 +1,7 @@
 # Back Module
 
+<p><strong><a href="5-1-Back">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
+
 ## Function
 
 `/back` teleports a player to their most recent death location. It is suitable for quickly returning after death.
@@ -29,4 +31,3 @@ By default, the system first tries to find a safer nearby landing point. If no s
 
 The most common oversight is that `/back` records are not persisted across restart. After restart, records are gone even if a player died previously. Also, if the player is already at the same location, running `/back` again will not trigger another teleport.
 
-Chinese version: [5-1-Back](5-1-Back)

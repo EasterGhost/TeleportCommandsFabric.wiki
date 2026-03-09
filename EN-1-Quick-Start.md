@@ -1,5 +1,7 @@
 # 1 Quick Start
 
+<p><strong><a href="1-Quick-Start">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
+
 This page is intended for first-time installation checks of TeleportCommandsFabric. You can complete the minimum startup and validation first, then confirm common commands, and finally perform an initial tuning pass for your server.
 
 If you already know this kind of server mod, you can jump directly to the command and config examples below. If you are not sure what each module does yet, continue with [2 Features Overview](EN-2-Features-Overview).
@@ -101,4 +103,3 @@ This is not the only valid setup, but it is a solid starting point. If your serv
 2. [3 Commands and Configuration](EN-3-Commands) to confirm what players/admins will use.
 3. [4 Configuration File](EN-4-Configuration) to tune values for your server.
 
-Chinese version: [1-Quick-Start](1-Quick-Start)

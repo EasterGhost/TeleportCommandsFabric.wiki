@@ -1,5 +1,7 @@
 # TPA 模块
 
+<p><span style="opacity:.65">中文版本</span> <span style="opacity:.55">|</span> <strong><a href="EN-5-3-TPA">English version</a></strong></p>
+
 ## 功能
 
 这个模块用于处理玩家之间的传送请求与响应流程。

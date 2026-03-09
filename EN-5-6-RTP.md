@@ -1,5 +1,7 @@
 # RTP Module
 
+<p><strong><a href="5-6-RTP">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
+
 ## Function
 
 This module searches for random targets within configured radius and attempts safe teleport.
@@ -32,4 +34,3 @@ Random teleport is not "pick any point and go". It searches for standable/safe l
 
 If players often report `/rtp` failure, first check whether `rtp.radius` is too small or unreasonable. In extreme terrain/restricted environments, finding valid points is naturally harder.
 
-Chinese version: [5-6-RTP](5-6-RTP)

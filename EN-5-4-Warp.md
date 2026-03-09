@@ -1,5 +1,7 @@
 # Warp Module
 
+<p><strong><a href="5-4-Warp">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
+
 ## Function
 
 This module provides server-wide shared `warp` points, maintained by admins and used directly by players.
@@ -34,4 +36,3 @@ When players run `/warp`, global delay/cooldown still applies. This module inclu
 
 If players report a warp "not found", distinguish between name mismatch and invalid dimension target. With `warp.deleteInvalid` enabled, invalid entries are usually removed on load.
 
-Chinese version: [5-4-Warp](5-4-Warp)

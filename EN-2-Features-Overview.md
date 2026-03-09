@@ -1,5 +1,7 @@
 # 2 Features Overview
 
+<p><strong><a href="2-Features-Overview">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
+
 TeleportCommandsFabric is centered around one thing: server-side teleport management. It puts common teleport features (death return, homes, TPA, public warps, world spawn teleport, random teleport) into one system, and organizes them under a unified command and configuration model. For players, this means common teleport commands are in one place. For administrators, maintenance becomes more centralized through module toggles, config changes, and data management.
 
 This page explains what is included, how features relate to each other, and what to focus on when reading later pages.
@@ -60,4 +62,3 @@ This does not replace base commands. Even without Xaero, `home`/`warp` continue 
 
 If you are new, continue with [3 Commands and Configuration](EN-3-Commands) to understand command entry points. If you are ready to tune behavior, go to [4 Configuration File](EN-4-Configuration). If you already know which module you need, jump to [5 Module Details](EN-5-Module-Details).
 
-Chinese version: [2-Features-Overview](2-Features-Overview)

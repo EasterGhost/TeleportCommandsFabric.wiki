@@ -1,5 +1,7 @@
 # 7 Data and Storage
 
+<p><strong><a href="7-Data-and-Storage">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
+
 ## Config File
 
 - Path: `config/teleport_commands.json`
@@ -24,4 +26,3 @@
 - With `warp.deleteInvalid=true`, invalid warps are cleaned on storage load
 - If storage schema version is newer than supported by current mod, startup fails fast with error
 
-Chinese version: [7-Data-and-Storage](7-Data-and-Storage)

@@ -1,5 +1,7 @@
 # Xaero Integration Module
 
+<p><strong><a href="5-7-Xaero">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
+
 ## Function
 
 This module syncs server-side `warp` data and each player’s `home` data into Xaero waypoint sets. Existing teleport commands remain unchanged; this mainly adds more direct map visibility and usage.
@@ -38,4 +40,3 @@ Focus on these points:
 - Sync content originates from server-side `warp` and `home`.
 - After disabling sync, previously visible local waypoints may not disappear immediately.
 
-Chinese version: [5-7-Xaero](5-7-Xaero)

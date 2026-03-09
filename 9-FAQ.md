@@ -1,5 +1,7 @@
 # 9 常见问题
 
+<p><span style="opacity:.65">中文版本</span> <span style="opacity:.55">|</span> <strong><a href="EN-9-FAQ">English version</a></strong></p>
+
 ## 这是纯服务端模组吗？
 
 核心功能可以仅在服务端运行。若客户端也安装了本模组，使用体验会更完整，并且可以与 Xaero 做进一步联动。

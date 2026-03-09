@@ -1,5 +1,7 @@
 # 5 模块说明
 
+<p><span style="opacity:.65">中文版本</span> <span style="opacity:.55">|</span> <strong><a href="EN-5-Module-Details">English version</a></strong></p>
+
 这一章将主要功能分别展开说明。在大致了解模组整体结构之后，再回头查看某个模块的命令、配置和实际表现，通常会更容易定位问题。
 
 其中，`back` 主要处理死亡点返回，`home` 和 `warp` 分别对应个人家点与全局传送点，`tpa` 用于玩家之间的互传请求，`worldspawn` 和 `rtp` 则覆盖出生点传送与随机传送。`xaero` 单独放在一页中说明，因为它与前面的传送数据有关，同时又更偏向地图集成。

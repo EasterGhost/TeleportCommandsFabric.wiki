@@ -1,5 +1,7 @@
 # WorldSpawn Module
 
+<p><strong><a href="5-5-WorldSpawn">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
+
 ## Function
 
 This module teleports players to the spawn point of the world configured in settings.
@@ -32,4 +34,3 @@ Normally, the system first tries to find a safer landing point. If none is found
 
 This module depends on correct `worldSpawn.world_id`. If players are sent to an unexpected world, the problem is usually target dimension config, not command parsing itself.
 
-Chinese version: [5-5-WorldSpawn](5-5-WorldSpawn)

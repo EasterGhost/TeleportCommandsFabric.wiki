@@ -1,5 +1,7 @@
 # 7 数据与存储
 
+<p><span style="opacity:.65">中文版本</span> <span style="opacity:.55">|</span> <strong><a href="EN-7-Data-and-Storage">English version</a></strong></p>
+
 ## 配置文件
 
 - 路径：`config/teleport_commands.json`

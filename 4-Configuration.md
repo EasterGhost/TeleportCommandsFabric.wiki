@@ -1,5 +1,7 @@
 # 4 配置文件
 
+<p><span style="opacity:.65">中文版本</span> <span style="opacity:.55">|</span> <strong><a href="EN-4-Configuration">English version</a></strong></p>
+
 配置文件路径：`config/teleport_commands.json`
 
 这一页主要说明配置文件的结构，以及几个常用字段分别控制什么。平时如果只是在线调整参数，可以直接使用管理员命令；需要批量修改、核对生成结果，或者排查配置内容时，再回来看这个文件会更合适。

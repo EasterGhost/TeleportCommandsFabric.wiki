@@ -1,5 +1,7 @@
 # 6 权限与访问
 
+<p><span style="opacity:.65">中文版本</span> <span style="opacity:.55">|</span> <strong><a href="EN-6-Permissions-and-Access">English version</a></strong></p>
+
 ## 普通玩家
 
 普通玩家可使用：

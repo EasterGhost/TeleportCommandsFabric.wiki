@@ -1,5 +1,7 @@
 # Xaero 集成模块
 
+<p><span style="opacity:.65">中文版本</span> <span style="opacity:.55">|</span> <strong><a href="EN-5-7-Xaero">English version</a></strong></p>
+
 ## 功能
 
 这一模块会把服务器中的 `warp` 和玩家自己的 `home` 同步为 Xaero 航点。原有的传送命令仍然照常使用，只是在地图中多了一层更直观的显示和使用方式。

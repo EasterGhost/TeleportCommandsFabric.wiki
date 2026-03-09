@@ -1,5 +1,7 @@
 # 4 Configuration File
 
+<p><strong><a href="4-Configuration">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
+
 Config file path: `config/teleport_commands.json`
 
 This page explains config structure and what common fields control. For daily online tuning, admin commands are usually enough. Come back here when you need batch edits, generated output checks, or detailed config troubleshooting.
@@ -117,4 +119,3 @@ Controls Xaero integration behavior.
 When changed via admin commands, config is saved immediately.  
 If you edit file manually, run `/teleportcommands reload` to apply.
 
-Chinese version: [4-Configuration](4-Configuration)

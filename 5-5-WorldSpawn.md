@@ -1,5 +1,7 @@
 # WorldSpawn 模块
 
+<p><span style="opacity:.65">中文版本</span> <span style="opacity:.55">|</span> <strong><a href="EN-5-5-WorldSpawn">English version</a></strong></p>
+
 ## 功能
 
 这个模块用于把玩家传送到配置中指定世界的出生点。

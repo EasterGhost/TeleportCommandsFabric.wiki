@@ -1,5 +1,7 @@
 # Warp 模块
 
+<p><span style="opacity:.65">中文版本</span> <span style="opacity:.55">|</span> <strong><a href="EN-5-4-Warp">English version</a></strong></p>
+
 ## 功能
 
 这个模块提供全服共享的 `warp` 点，由管理员维护，玩家可以直接使用。

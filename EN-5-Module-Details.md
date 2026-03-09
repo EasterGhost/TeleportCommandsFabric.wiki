@@ -1,5 +1,7 @@
 # 5 Module Details
 
+<p><strong><a href="5-Module-Details">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
+
 This chapter expands core modules one by one. After you understand the overall structure, it becomes easier to locate issues by checking each module’s commands, config, and actual behavior.
 
 `back` focuses on death return, `home` and `warp` cover personal and global fixed points, `tpa` handles request-based player teleport, `worldspawn` and `rtp` cover spawn-point and random teleport workflows. `xaero` is on a separate page because it depends on teleport data while also being map integration oriented.
@@ -20,4 +22,3 @@ Read in order or jump directly:
 - [5.6 RTP](EN-5-6-RTP)
 - [5.7 Xaero Integration](EN-5-7-Xaero)
 
-Chinese version: [5-Module-Details](5-Module-Details)

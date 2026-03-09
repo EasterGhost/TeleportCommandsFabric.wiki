@@ -1,5 +1,7 @@
 # 8 Troubleshooting
 
+<p><strong><a href="8-Troubleshooting">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
+
 ## Command Unavailable
 
 First check if the module is disabled. Use `/teleportcommands enable <module>` if needed. Then verify sender permission and command spelling (for example `worldspawn` vs `rtp`).
@@ -21,4 +23,3 @@ Usually check whether `rtp.radius` is too small or not suitable. In some terrain
 
 Confirm `xaero.enabled=true` and that client has Xaero installed. If `syncIntervalSeconds` is large, updates may appear delayed. If config was edited manually, run `/teleportcommands reload` first.
 
-Chinese version: [8-Troubleshooting](8-Troubleshooting)

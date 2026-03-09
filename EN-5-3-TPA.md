@@ -1,5 +1,7 @@
 # TPA Module
 
+<p><strong><a href="5-3-TPA">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
+
 ## Function
 
 This module handles player-to-player teleport request and response flow.
@@ -33,4 +35,3 @@ This module separates "request accepted" and "teleport executed" into different 
 
 If players report "request accepted but no immediate teleport", this is usually expected behavior (global delay/cooldown), not an error. Check `tpa.requestExpireTime` together with global `teleporting` config.
 
-Chinese version: [5-3-TPA](5-3-TPA)

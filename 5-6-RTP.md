@@ -1,5 +1,7 @@
 # RTP 模块
 
+<p><span style="opacity:.65">中文版本</span> <span style="opacity:.55">|</span> <strong><a href="EN-5-6-RTP">English version</a></strong></p>
+
 ## 功能
 
 这个模块会在配置半径内查找随机目标点，并尝试进行安全传送。

@@ -1,5 +1,7 @@
 # Back 模块
 
+<p><span style="opacity:.65">中文版本</span> <span style="opacity:.55">|</span> <strong><a href="EN-5-1-Back">English version</a></strong></p>
+
 ## 功能
 
 `/back` 用于把玩家传送到最近一次死亡点，适合在死亡后快速返回原位置。

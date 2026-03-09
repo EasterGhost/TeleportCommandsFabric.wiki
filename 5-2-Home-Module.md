@@ -1,5 +1,7 @@
 # Home 模块
 
+<p><span style="opacity:.65">中文版本</span> <span style="opacity:.55">|</span> <strong><a href="EN-5-2-Home-Module">English version</a></strong></p>
+
 ## 功能
 
 这个模块为每位玩家提供个人 `home` 列表，并支持设置默认 home。

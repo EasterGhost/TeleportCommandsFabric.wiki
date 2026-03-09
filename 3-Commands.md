@@ -1,5 +1,7 @@
 # 3 命令与配置
 
+<p><span style="opacity:.65">中文版本</span> <span style="opacity:.55">|</span> <strong><a href="EN-3-Commands">English version</a></strong></p>
+
 这一页主要用于快速查命令。玩家平时最常接触的是传送命令和个人管理命令；管理员除了这些之外，还可以使用 `/teleportcommands` 来控制模块和配置。
 
 ## 玩家传送命令

@@ -1,5 +1,7 @@
 # 1 快速开始
 
+<p><span style="opacity:.65">中文版本</span> <span style="opacity:.55">|</span> <strong><a href="EN-1-Quick-Start">English version</a></strong></p>
+
 这一页适合在第一次安装 TeleportCommandsFabric 时快速对照使用。可以先完成最基本的启动和检查，再确认常用命令是否正常，最后根据服务器的实际需要做一轮初始调整。
 
 如果你已经熟悉这类服务端模组，可以直接看下面的命令和配置示例；如果你还不确定各模块分别做什么，建议继续阅读 [2 功能概览](2-Features-Overview)。
