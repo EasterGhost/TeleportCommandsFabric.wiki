@@ -17,7 +17,7 @@ Useful when the server does not want players to return to "current-dimension spa
 ```bash
 /worldspawn
 /worldspawn <disableSafetyCheck>
-/teleportcommands config worldspawn world <worldId>
+/tpc config worldspawn world <worldId>
 ```
 
 ## Related Config

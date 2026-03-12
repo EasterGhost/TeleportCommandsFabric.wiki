@@ -19,11 +19,13 @@ If the server enters normal running state and the config file is generated, the 
 As admin, run:
 
 ```bash
-/teleportcommands help
-/teleportcommands reload
-/teleportcommands config teleporting delay 0
-/teleportcommands config teleporting cooldown 0
+/tpc help
+/tpc reload
+/tpc config teleporting delay 0
+/tpc config teleporting cooldown 0
 ```
+
+`/teleportcommands` still works as a compatibility alias, but `/tpc` is now the preferred admin entry.
 
 This confirms two things: admin commands are registered correctly, and global teleport delay/cooldown can be adjusted. Setting both to `0` makes module validation easier.
 
@@ -44,20 +46,22 @@ Before production use, it helps to keep these points in mind:
 
 - `delay` and `cooldown` affect many teleport commands.
 - Modules such as `home`, `warp`, `tpa`, `worldspawn`, and `rtp` can be enabled/disabled independently.
-- Most common values can be changed online via `/teleportcommands config ...`, without editing JSON every time.
+- Most common values can be changed online via `/tpc config ...`, without editing JSON every time.
 
 If you just want to enable functionality quickly for local/small servers, getting commands working first is usually more important than fine-tuning every value from day one.
 
 ## A Good Starter Configuration
 
-The following can be used as a practical baseline. It keeps common teleport functions enabled, uses moderate delay/cooldown, and preserves Xaero sync:
+The following matches the current generated defaults and works as a practical baseline:
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "teleporting": {
-    "delay": 3,
-    "cooldown": 5
+    "delay": 0,
+    "cooldown": 3,
+    "preloadEnabled": false,
+    "preloadRadiusChunks": 1
   },
   "back": {
     "enabled": true,
@@ -65,8 +69,8 @@ The following can be used as a practical baseline. It keeps common teleport func
   },
   "home": {
     "enabled": true,
-    "playerMaximum": 5,
-    "deleteInvalid": true
+    "playerMaximum": 10,
+    "deleteInvalid": false
   },
   "tpa": {
     "enabled": true,
@@ -75,7 +79,7 @@ The following can be used as a practical baseline. It keeps common teleport func
   "warp": {
     "enabled": true,
     "maximum": 0,
-    "deleteInvalid": true
+    "deleteInvalid": false
   },
   "worldSpawn": {
     "enabled": true,
@@ -83,11 +87,11 @@ The following can be used as a practical baseline. It keeps common teleport func
   },
   "rtp": {
     "enabled": true,
-    "radius": 500
+    "radius": 32
   },
   "xaero": {
     "enabled": true,
-    "syncIntervalSeconds": 60,
+    "syncIntervalSeconds": 10,
     "persistWaypointSets": true,
     "warpSetName": "TeleportCommands Warps",
     "homeSetName": "TeleportCommands Homes"
@@ -95,7 +99,7 @@ The following can be used as a practical baseline. It keeps common teleport func
 }
 ```
 
-This is not the only valid setup, but it is a solid starting point. If your server prioritizes convenience, lower `delay`/`cooldown`; if you want stricter pacing, increase them.
+This is not the only valid setup, but it is a solid starting point. If your server wants stricter pacing, raise `delay`/`cooldown`; if you want smoother destination chunk loading, enable `preloadEnabled` and tune `preloadRadiusChunks`.
 
 ## What to Read Next
 

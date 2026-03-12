@@ -17,7 +17,7 @@
 ```bash
 /rtp
 /wild
-/teleportcommands config rtp radius <blocks>
+/tpc config rtp radius <blocks>
 ```
 
 ## 配置

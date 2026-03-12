@@ -9,8 +9,10 @@
 ## 如何开启/关闭某个模块？
 
 ```bash
-/teleportcommands enable/disable <module>
+/tpc enable/disable <module>
 ```
+
+`/teleportcommands enable/disable <module>` still works as a compatibility alias.
 
 当前可用的模块名如下：
 
@@ -28,4 +30,4 @@
 
 ## `xaero.syncIntervalSeconds=0` 是什么意思？
 
-这会关闭服务端的周期同步。按当前实现，请求节流会退回到内部默认的最小间隔。
+这会关闭服务端的周期同步。客户端请求节流仍会继续按客户端侧的独立逻辑工作。

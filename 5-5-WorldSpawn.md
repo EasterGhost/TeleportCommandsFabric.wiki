@@ -17,7 +17,7 @@
 ```bash
 /worldspawn
 /worldspawn <disableSafetyCheck>
-/teleportcommands config worldspawn world <worldId>
+/tpc config worldspawn world <worldId>
 ```
 
 ## 配置

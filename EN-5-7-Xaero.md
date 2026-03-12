@@ -9,9 +9,9 @@ This module syncs server-side `warp` data and each player’s `home` data into X
 ## Admin Commands
 
 ```bash
-/teleportcommands enable xaero
-/teleportcommands disable xaero
-/teleportcommands config xaero syncIntervalSeconds <seconds>
+/tpc enable xaero
+/tpc disable xaero
+/tpc config xaero syncIntervalSeconds <seconds>
 ```
 
 ## Configuration
@@ -21,7 +21,7 @@ This config group controls the global switch, sync interval, persistence behavio
 ```json
 "xaero": {
   "enabled": true,
-  "syncIntervalSeconds": 60,
+  "syncIntervalSeconds": 10,
   "persistWaypointSets": true,
   "warpSetName": "TeleportCommands Warps",
   "homeSetName": "TeleportCommands Homes"
@@ -30,13 +30,13 @@ This config group controls the global switch, sync interval, persistence behavio
 
 ## Behavior Notes
 
-Runtime flow is straightforward. After player joins, client requests sync once; first time opening Xaero world map also triggers sync. Server tracks Xaero-capable players, then continues periodic sync by `syncIntervalSeconds`, so this value directly affects visible refresh rhythm.
+Runtime flow is straightforward. After player joins, client requests sync once; first time opening Xaero world map also triggers sync. Server tracks Xaero-capable players, then continues periodic sync by `syncIntervalSeconds`, so this value directly affects visible refresh rhythm on the server side.
 
 Synced content comes from existing server `warp` and `home` data. Disabling sync does not necessarily clear local waypoint cache immediately, which matters when troubleshooting display behavior.
 
 Focus on these points:
 
-- `syncIntervalSeconds` directly controls sync rhythm.
+- `syncIntervalSeconds` directly controls server-side periodic sync rhythm.
 - Sync content originates from server-side `warp` and `home`.
 - After disabling sync, previously visible local waypoints may not disappear immediately.
 

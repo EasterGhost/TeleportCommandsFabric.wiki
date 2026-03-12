@@ -2,7 +2,7 @@
 
 <p><span style="opacity:.65">中文版本</span> <span style="opacity:.55">|</span> <strong><a href="EN-3-Commands">English version</a></strong></p>
 
-这一页主要用于快速查命令。玩家平时最常接触的是传送命令和个人管理命令；管理员除了这些之外，还可以使用 `/teleportcommands` 来控制模块和配置。
+这一页主要用于快速查命令。玩家平时最常接触的是传送命令和个人管理命令；管理员除了这些之外，还可以使用 `/tpc` 来控制模块和配置。`/teleportcommands` 仍保留为兼容别名。
 
 ## 玩家传送命令
 
@@ -95,40 +95,40 @@
 ## 管理员命令
 
 ```bash
-/teleportcommands help
-/teleportcommands reload
-/teleportcommands enable <module>
-/teleportcommands disable <module>
+/tpc help
+/tpc reload
+/tpc enable <module>
+/tpc disable <module>
 ```
 
 这一组命令主要用于查看帮助、重载配置，以及启用或禁用模块。它们作用在整个服务器层面，而不是某一个玩家自己的数据。
 
-`/teleportcommands help` 用于查看管理员命令帮助。
-`/teleportcommands reload` 用于重新加载配置文件。
-`/teleportcommands enable` 和 `/teleportcommands disable` 用于控制各个模块的启用状态。
+`/tpc help` 用于查看管理员命令帮助。
+`/tpc reload` 用于重新加载配置文件。
+`/tpc enable` 和 `/tpc disable` 用于控制各个模块的启用状态。
 
 **示例：**
 
 ```bash
-/teleportcommands disable tpa   # 关闭 TPA 模块
-/teleportcommands enable xaero  # 启用 Xaero 同步模块
-/teleportcommands reload        # 重新加载配置文件
+/tpc disable tpa   # 关闭 TPA 模块
+/tpc enable xaero  # 启用 Xaero 同步模块
+/tpc reload        # 重新加载配置文件
 ```
 
 ## 运行时配置命令
 
 ```bash
-/teleportcommands config teleporting delay <seconds>                # 全局传送延迟
-/teleportcommands config teleporting cooldown <seconds>             # 全局传送冷却
-/teleportcommands config back deleteAfterTeleport <true|false>        # 传送后删除死亡记录
-/teleportcommands config home max <count>                           # 每位玩家最多 home 数量
-/teleportcommands config home deleteInvalid <true|false>              # 是否自动删除无效 home
-/teleportcommands config tpa expireTime <seconds>                   # TPA 请求过期时间
-/teleportcommands config warp max <count>                           # 全局 warp 数量上限
-/teleportcommands config warp deleteInvalid <true|false>              # 是否自动删除无效 warp
-/teleportcommands config worldspawn world <worldId>                 # worldspawn 所在世界
-/teleportcommands config rtp radius <blocks>                        # RTP 半径
-/teleportcommands config xaero syncIntervalSeconds <seconds>        # Xaero 同步间隔
+/tpc config teleporting delay <seconds>                # 全局传送延迟
+/tpc config teleporting cooldown <seconds>             # 全局传送冷却
+/tpc config back deleteAfterTeleport <true|false>      # 传送后删除死亡记录
+/tpc config home max <count>                           # 每位玩家最多 home 数量
+/tpc config home deleteInvalid <true|false>            # 是否自动删除无效 home
+/tpc config tpa expireTime <seconds>                   # TPA 请求过期时间
+/tpc config warp max <count>                           # 全局 warp 数量上限
+/tpc config warp deleteInvalid <true|false>            # 是否自动删除无效 warp
+/tpc config worldspawn world <worldId>                 # worldspawn 所在世界
+/tpc config rtp radius <blocks>                        # RTP 半径
+/tpc config xaero syncIntervalSeconds <seconds>        # Xaero 同步间隔
 ```
 
 这些命令会直接修改当前配置，并把结果写回配置文件。对于大多数日常调整来说，优先使用这里的命令会比手动修改 JSON 更方便。
@@ -139,11 +139,11 @@
 **示例：**
 
 ```bash
-/teleportcommands config teleporting delay 3            # 全局传送延迟设为 3 秒
-/teleportcommands config teleporting cooldown 10        # 全局传送冷却设为 10 秒
-/teleportcommands config home max 5                     # 每位玩家最多 5 个 home
-/teleportcommands config rtp radius 1000                # RTP 半径设为 1000
-/teleportcommands config xaero syncIntervalSeconds 10   # Xaero 同步间隔设为 10 秒
+/tpc config teleporting delay 3            # 全局传送延迟设为 3 秒
+/tpc config teleporting cooldown 10        # 全局传送冷却设为 10 秒
+/tpc config home max 5                     # 每位玩家最多 5 个 home
+/tpc config rtp radius 100                 # RTP 半径设为 100
+/tpc config xaero syncIntervalSeconds 10   # Xaero 同步间隔设为 10 秒
 ```
 
 ## Warp 管理命令
@@ -154,7 +154,7 @@
 /renamewarp <name> <newName>
 ```
 
-这一组命令专门用于维护全局 `warp`，虽然也是管理员使用，但它们并不挂在 `/teleportcommands` 子树下面，更接近内容管理命令，而不是系统配置命令。
+这一组命令专门用于维护全局 `warp`，虽然也是管理员使用，但它们并不挂在 `/tpc` 子树下面，更接近内容管理命令，而不是系统配置命令。
 
 `/setwarp` 用于把当前位置保存为新的公共 warp。
 `/delwarp` 用于删除一个已有的公共 warp。

@@ -9,9 +9,9 @@
 ## 管理命令
 
 ```bash
-/teleportcommands enable xaero
-/teleportcommands disable xaero
-/teleportcommands config xaero syncIntervalSeconds <seconds>
+/tpc enable xaero
+/tpc disable xaero
+/tpc config xaero syncIntervalSeconds <seconds>
 ```
 
 ## 配置
@@ -21,7 +21,7 @@
 ```json
 "xaero": {
   "enabled": true,
-  "syncIntervalSeconds": 60,
+  "syncIntervalSeconds": 10,
   "persistWaypointSets": true,
   "warpSetName": "TeleportCommands Warps",
   "homeSetName": "TeleportCommands Homes"
@@ -30,13 +30,13 @@
 
 ## 行为说明
 
-它的运行逻辑并不复杂。玩家进入服务器后，客户端会请求一次同步；第一次打开 Xaero 世界地图时，也会再次触发同步。服务端会记录哪些玩家已经接入 Xaero，然后按 `syncIntervalSeconds` 继续同步，因此这个值会直接影响实际看到的刷新节奏。
+它的运行逻辑并不复杂。玩家进入服务器后，客户端会请求一次同步；第一次打开 Xaero 世界地图时，也会再次触发同步。服务端会记录哪些玩家已经接入 Xaero，然后按 `syncIntervalSeconds` 继续同步，因此这个值会直接影响服务端一侧的可见刷新节奏。
 
 这里同步的是服务端已有的 `warp` 和 `home` 数据，目的是让这些点位能够直接显示在地图中。关闭同步后，服务端不会主动清理缓存或本地航点集，因此在排查显示问题时需要注意这一点。
 
 **应当注意以下三点：**
 
-- `syncIntervalSeconds` 会直接影响同步节奏。
+- `syncIntervalSeconds` 会直接影响服务端周期同步节奏。
 - 同步内容来自服务端已有的 `warp` 和 `home`。
 - 关闭同步后，本地已有的航点内容不一定会立刻消失。
 

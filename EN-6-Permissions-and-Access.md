@@ -20,6 +20,7 @@ Regular players can use:
 Commands requiring admin-level access:
 
 - `/teleportcommands ...`
+- `/tpc ...`
 - `/setwarp`
 - `/delwarp`
 - `/renamewarp`

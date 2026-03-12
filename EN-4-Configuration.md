@@ -10,10 +10,12 @@ This page explains config structure and what common fields control. For daily on
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "teleporting": {
-    "delay": 5,
-    "cooldown": 5
+    "delay": 0,
+    "cooldown": 3,
+    "preloadEnabled": false,
+    "preloadRadiusChunks": 1
   },
   "back": {
     "enabled": true,
@@ -21,12 +23,12 @@ This page explains config structure and what common fields control. For daily on
   },
   "home": {
     "enabled": true,
-    "playerMaximum": 20,
+    "playerMaximum": 10,
     "deleteInvalid": false
   },
   "tpa": {
     "enabled": true,
-    "requestExpireTime": 300
+    "requestExpireTime": 120
   },
   "warp": {
     "enabled": true,
@@ -39,11 +41,11 @@ This page explains config structure and what common fields control. For daily on
   },
   "rtp": {
     "enabled": true,
-    "radius": 500
+    "radius": 32
   },
   "xaero": {
     "enabled": true,
-    "syncIntervalSeconds": 60,
+    "syncIntervalSeconds": 10,
     "persistWaypointSets": true,
     "warpSetName": "TeleportCommands Warps",
     "homeSetName": "TeleportCommands Homes"
@@ -60,6 +62,10 @@ This section acts as global teleport behavior for most command paths.
 `teleporting.delay`: seconds between command execution and actual teleport. Shared globally by `/home`, `/warp`, `/back`, `/worldspawn`, `/rtp`. `0` means no wait.
 
 `teleporting.cooldown`: cooldown after a completed teleport before next teleport can be initiated. Also global. `0` disables cooldown.
+
+`teleporting.preloadEnabled`: whether destination chunks should be briefly preloaded before final teleport execution.
+
+`teleporting.preloadRadiusChunks`: square chunk radius used when preload is enabled. `0` means only the destination chunk is preloaded.
 
 ### `back`
 
@@ -110,12 +116,12 @@ Controls `/rtp` and `/wild`.
 Controls Xaero integration behavior.
 
 `xaero.enabled`: module switch for sync path.  
-`xaero.syncIntervalSeconds`: periodic sync interval and request throttling reference.  
+`xaero.syncIntervalSeconds`: server-side periodic sync interval for Xaero-capable players. `0` disables periodic push sync. Client request throttling is handled separately on the client side.  
 `xaero.persistWaypointSets`: whether synced sets should be persisted in Xaero.  
 `xaero.warpSetName` / `xaero.homeSetName`: display names for synced waypoint groups.
 
 ## How Changes Take Effect
 
 When changed via admin commands, config is saved immediately.  
-If you edit file manually, run `/teleportcommands reload` to apply.
+If you edit file manually, run `/tpc reload` to apply. `/teleportcommands reload` still works as a compatibility alias.
 

@@ -4,11 +4,11 @@
 
 ## Command Unavailable
 
-First check if the module is disabled. Use `/teleportcommands enable <module>` if needed. Then verify sender permission and command spelling (for example `worldspawn` vs `rtp`).
+First check if the module is disabled. Use `/tpc enable <module>` if needed. `/teleportcommands` still works as a compatibility alias. Then verify sender permission and command spelling (for example `worldspawn` vs `rtp`).
 
 ## Config Changes Not Taking Effect
 
-If config file was edited manually, run `/teleportcommands reload`.  
+If config file was edited manually, run `/tpc reload`.  
 If values were changed via admin commands, they are usually saved immediately and no extra reload is needed. Also confirm JSON itself is valid.
 
 ## `/back` Fails
@@ -21,5 +21,5 @@ Usually check whether `rtp.radius` is too small or not suitable. In some terrain
 
 ## Xaero Waypoints Not Updating
 
-Confirm `xaero.enabled=true` and that client has Xaero installed. If `syncIntervalSeconds` is large, updates may appear delayed. If config was edited manually, run `/teleportcommands reload` first.
+Confirm `xaero.enabled=true` and that client has Xaero installed. If `syncIntervalSeconds` is large, updates may appear delayed. If config was edited manually, run `/tpc reload` first.
 

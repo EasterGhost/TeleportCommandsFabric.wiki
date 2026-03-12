@@ -4,11 +4,11 @@
 
 ## 命令不可用
 
-先检查模块是否被禁用，例如使用 `/teleportcommands enable <module>` 重新启用；再确认自己是否有对应权限，并检查命令拼写是否正确，例如 `worldspawn` 和 `rtp`。
+先检查模块是否被禁用，例如使用 `/tpc enable <module>` 重新启用；再确认自己是否有对应权限，并检查命令拼写是否正确，例如 `worldspawn` 和 `rtp`。`/teleportcommands` 仍然兼容可用。
 
 ## 配置改了没效果
 
-如果是手动修改配置文件，需要执行 `/teleportcommands reload`；如果是使用管理员命令修改，配置通常会直接保存，不需要额外重载。同时也要确认 JSON 内容本身没有损坏。
+如果是手动修改配置文件，需要执行 `/tpc reload`；如果是使用管理员命令修改，配置通常会直接保存，不需要额外重载。同时也要确认 JSON 内容本身没有损坏。
 
 ## `/back` 失败
 
@@ -20,4 +20,4 @@
 
 ## Xaero 航点不刷新
 
-先确认 `xaero.enabled=true`，并检查客户端是否已经安装 Xaero。若 `syncIntervalSeconds` 设置较大，可能需要等待一段时间才会看到更新；如果是刚手动修改过配置文件，最好先执行 `/teleportcommands reload`。
+先确认 `xaero.enabled=true`，并检查客户端是否已经安装 Xaero。若 `syncIntervalSeconds` 设置较大，可能需要等待一段时间才会看到更新；如果是刚手动修改过配置文件，最好先执行 `/tpc reload`。

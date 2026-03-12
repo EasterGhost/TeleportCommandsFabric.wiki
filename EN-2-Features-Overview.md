@@ -12,7 +12,7 @@ Functionally, TeleportCommandsFabric can be viewed as three parts.
 
 The first part is player-facing teleport capability: `back` handles death return, `home` handles personal homes, `tpa` handles player-to-player requests, `warp` provides shared server points, `worldspawn` returns players to a configured world spawn, and `rtp` provides random teleport. These form the core of the mod.
 
-The second part is the admin control surface. Admins can use `/teleportcommands` to enable/disable modules, reload config, and modify common runtime values directly.
+The second part is the admin control surface. Admins can use `/tpc` to enable/disable modules, reload config, and modify common runtime values directly. `/teleportcommands` remains as a compatibility alias.
 
 The third part is Xaero integration. Existing server `warp` data and each player’s `home` data can be synced into map waypoints so players can view and use locations more directly in Xaero.
 
@@ -30,7 +30,7 @@ Even though each command has a different purpose, experience remains consistent.
 
 ## From the Admin Perspective
 
-Admins care about maintainability. One key design goal is to keep module management consistent. Module toggles are centralized in `/teleportcommands enable` and `/teleportcommands disable`. Common values are updated online via `/teleportcommands config ...`. Combined with `reload`, this covers most daily adjustments.
+Admins care about maintainability. One key design goal is to keep module management consistent. Module toggles are centralized in `/tpc enable` and `/tpc disable`. Common values are updated online via `/tpc config ...`. Combined with `reload`, this covers most daily adjustments.
 
 As a result, troubleshooting flow is also consistent. If a command is unavailable, first check module state. If command runs but teleport is delayed, check global `delay` and `cooldown`. If behavior still mismatches expectation, check module-specific config next. This pattern works well for both small servers and long-running environments.
 

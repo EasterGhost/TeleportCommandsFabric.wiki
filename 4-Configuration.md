@@ -10,10 +10,12 @@
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "teleporting": {
-    "delay": 5,
-    "cooldown": 5
+    "delay": 0,
+    "cooldown": 3,
+    "preloadEnabled": false,
+    "preloadRadiusChunks": 1
   },
   "back": {
     "enabled": true,
@@ -21,12 +23,12 @@
   },
   "home": {
     "enabled": true,
-    "playerMaximum": 20,
+    "playerMaximum": 10,
     "deleteInvalid": false
   },
   "tpa": {
     "enabled": true,
-    "requestExpireTime": 300
+    "requestExpireTime": 120
   },
   "warp": {
     "enabled": true,
@@ -39,11 +41,11 @@
   },
   "rtp": {
     "enabled": true,
-    "radius": 500
+    "radius": 32
   },
   "xaero": {
     "enabled": true,
-    "syncIntervalSeconds": 60,
+    "syncIntervalSeconds": 10,
     "persistWaypointSets": true,
     "warpSetName": "TeleportCommands Warps",
     "homeSetName": "TeleportCommands Homes"
@@ -60,6 +62,10 @@
 `teleporting.delay` 表示玩家输入命令后，需要等待多少秒才会真正传送。这个值是全局共享的，所以 `/home`、`/warp`、`/back`、`/worldspawn` 和 `/rtp` 都会受它影响。设为 `0` 时表示不等待，直接执行传送。
 
 `teleporting.cooldown` 表示玩家完成一次传送后，需要等待多久才能再次发起下一次传送。它同样是全局共享的。设为 `0` 时表示不启用冷却；如果设置较大，玩家会明显感觉到传送节奏被限制。
+
+`teleporting.preloadEnabled` 用来决定真正执行传送前，是否先短暂预加载目标区块。默认关闭更偏向轻量和稳定；开启后通常能改善目标点附近的落地体验。
+
+`teleporting.preloadRadiusChunks` 表示开启预加载后，以目标点为中心额外预加载多少圈区块。设为 `0` 时只处理目标区块本身。
 
 ### `back`
 
@@ -119,7 +125,7 @@
 
 `xaero.enabled` 是 Xaero 同步的总开关。关闭后，服务端不会继续处理对应的同步逻辑。
 
-`xaero.syncIntervalSeconds` 控制同步节奏。它既影响服务端的周期同步，也影响请求节流的间隔。数值越大，同步看起来越慢；设为 `0` 时，会关闭周期同步。
+`xaero.syncIntervalSeconds` 控制服务端的周期同步节奏。数值越大，同步看起来越慢；设为 `0` 时，会关闭服务端的周期同步。客户端请求节流是另一套独立逻辑，不直接等同于这里的值。
 
 `xaero.persistWaypointSets` 用来决定同步出来的航点集是否保留在 Xaero 里。这个值主要影响客户端地图上这些数据的呈现方式。
 
@@ -127,4 +133,4 @@
 
 ## 生效方式
 
-通过管理员命令修改时，配置会立即保存到文件中。手动编辑配置文件后，则需要执行 `/teleportcommands reload` 才会重新加载。
+通过管理员命令修改时，配置会立即保存到文件中。现在推荐使用 `/tpc ...` 作为管理员入口；手动编辑配置文件后，则需要执行 `/tpc reload` 才会重新加载。`/teleportcommands` 仍然兼容可用。

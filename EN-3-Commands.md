@@ -2,7 +2,7 @@
 
 <p><strong><a href="3-Commands">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
 
-This page is mainly for quick command lookup. Players mostly use teleport and personal-management commands. Administrators can additionally use `/teleportcommands` for module and config control.
+This page is mainly for quick command lookup. Players mostly use teleport and personal-management commands. Administrators can additionally use `/tpc` for module and config control. `/teleportcommands` remains as a compatibility alias.
 
 ## Player Teleport Commands
 
@@ -72,9 +72,9 @@ Examples:
 /tpa <player>
 /tpahere <player>
 /tpaaccept <player>
-/tpaaccept <requestId>
+/tpaaccept <player> <requestId>
 /tpadeny <player>
-/tpadeny <requestId>
+/tpadeny <player> <requestId>
 ```
 
 These commands handle request/response teleport flow between players.
@@ -95,10 +95,10 @@ Examples:
 ## Administrator Commands
 
 ```bash
-/teleportcommands help
-/teleportcommands reload
-/teleportcommands enable <module>
-/teleportcommands disable <module>
+/tpc help
+/tpc reload
+/tpc enable <module>
+/tpc disable <module>
 ```
 
 This group is for help, reload, and module toggling. These operate at server scope, not per-player data.
@@ -106,17 +106,17 @@ This group is for help, reload, and module toggling. These operate at server sco
 ## Runtime Configuration Commands
 
 ```bash
-/teleportcommands config teleporting delay <seconds>
-/teleportcommands config teleporting cooldown <seconds>
-/teleportcommands config back deleteAfterTeleport <true|false>
-/teleportcommands config home max <count>
-/teleportcommands config home deleteInvalid <true|false>
-/teleportcommands config tpa expireTime <seconds>
-/teleportcommands config warp max <count>
-/teleportcommands config warp deleteInvalid <true|false>
-/teleportcommands config worldspawn world <worldId>
-/teleportcommands config rtp radius <blocks>
-/teleportcommands config xaero syncIntervalSeconds <seconds>
+/tpc config teleporting delay <seconds>
+/tpc config teleporting cooldown <seconds>
+/tpc config back deleteAfterTeleport <true|false>
+/tpc config home max <count>
+/tpc config home deleteInvalid <true|false>
+/tpc config tpa expireTime <seconds>
+/tpc config warp max <count>
+/tpc config warp deleteInvalid <true|false>
+/tpc config worldspawn world <worldId>
+/tpc config rtp radius <blocks>
+/tpc config xaero syncIntervalSeconds <seconds>
 ```
 
 These commands update runtime values and save directly to config file. For most daily operations, they are more convenient than manual JSON edits.
@@ -124,11 +124,11 @@ These commands update runtime values and save directly to config file. For most 
 Examples:
 
 ```bash
-/teleportcommands config teleporting delay 3
-/teleportcommands config teleporting cooldown 10
-/teleportcommands config home max 5
-/teleportcommands config rtp radius 1000
-/teleportcommands config xaero syncIntervalSeconds 10
+/tpc config teleporting delay 3
+/tpc config teleporting cooldown 10
+/tpc config home max 5
+/tpc config rtp radius 100
+/tpc config xaero syncIntervalSeconds 10
 ```
 
 ## Warp Management Commands
@@ -139,7 +139,7 @@ Examples:
 /renamewarp <name> <newName>
 ```
 
-These are admin-facing content management commands for global warp entries. They are not under the `/teleportcommands` sub-tree.
+These are admin-facing content management commands for global warp entries. They are not under the `/tpc` sub-tree.
 
 Examples:
 

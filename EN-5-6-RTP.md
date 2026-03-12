@@ -17,7 +17,7 @@ When server wants players to explore naturally outside central areas, or provide
 ```bash
 /rtp
 /wild
-/teleportcommands config rtp radius <blocks>
+/tpc config rtp radius <blocks>
 ```
 
 ## Related Config

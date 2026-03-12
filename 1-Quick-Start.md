@@ -19,11 +19,13 @@
 建议由管理员先执行下面几条命令：
 
 ```bash
-/teleportcommands help
-/teleportcommands reload
-/teleportcommands config teleporting delay 0
-/teleportcommands config teleporting cooldown 0
+/tpc help
+/tpc reload
+/tpc config teleporting delay 0
+/tpc config teleporting cooldown 0
 ```
+
+`/teleportcommands` 仍然保留为兼容别名，但现在推荐优先使用 `/tpc`。
 
 这一步主要是为了确认两件事：管理员命令是否已经注册成功，以及全局传送延迟和冷却是否可以正常调整。先把它们设为 `0`，测试时会更容易判断各模块本身是否可用。
 
@@ -44,20 +46,22 @@
 
 - `delay` 和 `cooldown` 会影响多种传送命令的实际表现。
 - `home`、`warp`、`tpa`、`worldspawn`、`rtp` 等功能都可以单独启用或禁用。
-- 大多数常用参数可以通过 `/teleportcommands config ...` 在线修改，不必每次都手动编辑 JSON。
+- 大多数常用参数可以通过 `/tpc config ...` 在线修改，不必每次都手动编辑 JSON。
 
 如果你只是想在本地或小型服务器中尽快启用功能，那么先把命令跑通，通常比一开始就细调所有配置更重要。
 
 ## 一份适合作为起点的配置
 
-下面这份配置可以作为一个比较稳妥的起点。它保留了常见传送功能，也给玩家留下了适度的延迟和冷却，同时保留了 Xaero 同步能力。
+下面这份配置与当前默认生成结果一致，也可以作为一个比较稳妥的起点，同时启用了 Xaero 同步能力。
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "teleporting": {
-    "delay": 3,
-    "cooldown": 5
+    "delay": 0,
+    "cooldown": 3,
+    "preloadEnabled": false,
+    "preloadRadiusChunks": 1
   },
   "back": {
     "enabled": true,
@@ -65,8 +69,8 @@
   },
   "home": {
     "enabled": true,
-    "playerMaximum": 5,
-    "deleteInvalid": true
+    "playerMaximum": 10,
+    "deleteInvalid": false
   },
   "tpa": {
     "enabled": true,
@@ -75,7 +79,7 @@
   "warp": {
     "enabled": true,
     "maximum": 0,
-    "deleteInvalid": true
+    "deleteInvalid": false
   },
   "worldSpawn": {
     "enabled": true,
@@ -83,11 +87,11 @@
   },
   "rtp": {
     "enabled": true,
-    "radius": 500
+    "radius": 32
   },
   "xaero": {
     "enabled": true,
-    "syncIntervalSeconds": 60,
+    "syncIntervalSeconds": 10,
     "persistWaypointSets": true,
     "warpSetName": "TeleportCommands Warps",
     "homeSetName": "TeleportCommands Homes"
@@ -95,7 +99,7 @@
 }
 ```
 
-这份配置并不是唯一合适的选择，但用来起步已经足够。若你的服务器更强调便利性，可以把 `delay` 和 `cooldown` 调低；若更强调限制和节奏，则可以适当调高。
+这份配置并不是唯一合适的选择，但用来起步已经足够。若你的服务器更强调限制和节奏，可以把 `delay` 和 `cooldown` 调高；若希望目标点附近更平滑，也可以启用 `preloadEnabled` 并进一步调整 `preloadRadiusChunks`。
 
 ## 接下来可以看什么
 
