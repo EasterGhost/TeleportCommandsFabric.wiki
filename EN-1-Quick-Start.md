@@ -93,8 +93,8 @@ The following matches the current generated defaults and works as a practical ba
     "enabled": true,
     "syncIntervalSeconds": 10,
     "persistWaypointSets": true,
-    "warpSetName": "TeleportCommands Warps",
-    "homeSetName": "TeleportCommands Homes"
+    "warpSetName": "Default",
+    "homeSetName": "Default"
   }
 }
 ```

@@ -47,8 +47,8 @@ This page explains config structure and what common fields control. For daily on
     "enabled": true,
     "syncIntervalSeconds": 10,
     "persistWaypointSets": true,
-    "warpSetName": "TeleportCommands Warps",
-    "homeSetName": "TeleportCommands Homes"
+    "warpSetName": "Default",
+    "homeSetName": "Default"
   }
 }
 ```
@@ -118,7 +118,9 @@ Controls Xaero integration behavior.
 `xaero.enabled`: module switch for sync path.  
 `xaero.syncIntervalSeconds`: server-side periodic sync interval for Xaero-capable players. `0` disables periodic push sync. Client request throttling is handled separately on the client side.  
 `xaero.persistWaypointSets`: whether synced sets should be persisted in Xaero.  
-`xaero.warpSetName` / `xaero.homeSetName`: display names for synced waypoint groups.
+`xaero.warpSetName` / `xaero.homeSetName`: display names for synced waypoint groups. The current default is `Default`, which means the sync uses Xaero's current default waypoint set.
+
+If an older config still uses a blank value, `default`, `current`, or the legacy `TeleportCommands Warps` / `TeleportCommands Homes` names, config loading normalizes it back to `Default`. This keeps older configs compatible and avoids inconsistent grouping behavior caused by historical naming.
 
 ## How Changes Take Effect
 

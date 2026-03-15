@@ -93,8 +93,8 @@
     "enabled": true,
     "syncIntervalSeconds": 10,
     "persistWaypointSets": true,
-    "warpSetName": "TeleportCommands Warps",
-    "homeSetName": "TeleportCommands Homes"
+    "warpSetName": "Default",
+    "homeSetName": "Default"
   }
 }
 ```

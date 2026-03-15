@@ -23,8 +23,8 @@
   "enabled": true,
   "syncIntervalSeconds": 10,
   "persistWaypointSets": true,
-  "warpSetName": "TeleportCommands Warps",
-  "homeSetName": "TeleportCommands Homes"
+  "warpSetName": "Default",
+  "homeSetName": "Default"
 }
 ```
 
@@ -34,9 +34,12 @@
 
 这里同步的是服务端已有的 `warp` 和 `home` 数据，目的是让这些点位能够直接显示在地图中。关闭同步后，服务端不会主动清理缓存或本地航点集，因此在排查显示问题时需要注意这一点。
 
+当前默认情况下，`warpSetName` 和 `homeSetName` 都会使用 `Default`，也就是直接写入 Xaero 的默认航点集。如果旧配置里还保留了 `TeleportCommands Warps`、`TeleportCommands Homes`、`default`、`current` 或空白值，加载时也会自动归一化为 `Default`。
+
 **应当注意以下三点：**
 
 - `syncIntervalSeconds` 会直接影响服务端周期同步节奏。
+- `Default` 表示使用 Xaero 当前默认航点集，旧的同义值会在加载时自动归一化。
 - 同步内容来自服务端已有的 `warp` 和 `home`。
 - 关闭同步后，本地已有的航点内容不一定会立刻消失。
 

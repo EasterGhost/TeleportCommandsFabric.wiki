@@ -47,8 +47,8 @@
     "enabled": true,
     "syncIntervalSeconds": 10,
     "persistWaypointSets": true,
-    "warpSetName": "TeleportCommands Warps",
-    "homeSetName": "TeleportCommands Homes"
+    "warpSetName": "Default",
+    "homeSetName": "Default"
   }
 }
 ```
@@ -129,7 +129,9 @@
 
 `xaero.persistWaypointSets` 用来决定同步出来的航点集是否保留在 Xaero 里。这个值主要影响客户端地图上这些数据的呈现方式。
 
-`xaero.warpSetName` 和 `xaero.homeSetName` 分别控制 warp 航点集与 home 航点集的名称。它们不会改变服务器里的原始数据，只影响 Xaero 中看到的分组名称。
+`xaero.warpSetName` 和 `xaero.homeSetName` 分别控制 warp 航点集与 home 航点集的名称。它们不会改变服务器里的原始数据，只影响 Xaero 中看到的分组名称。当前默认值是 `Default`，表示直接使用 Xaero 当前默认航点集。
+
+如果旧配置里仍然使用空白值、`default`、`current`，或者旧版本里的 `TeleportCommands Warps` / `TeleportCommands Homes`，加载配置时会自动规范化为 `Default`。这样做主要是为了兼容旧配置，并避免因为历史命名差异导致客户端分组行为不一致。
 
 ## 生效方式
 

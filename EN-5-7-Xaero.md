@@ -23,8 +23,8 @@ This config group controls the global switch, sync interval, persistence behavio
   "enabled": true,
   "syncIntervalSeconds": 10,
   "persistWaypointSets": true,
-  "warpSetName": "TeleportCommands Warps",
-  "homeSetName": "TeleportCommands Homes"
+  "warpSetName": "Default",
+  "homeSetName": "Default"
 }
 ```
 
@@ -34,9 +34,12 @@ Runtime flow is straightforward. After player joins, client requests sync once; 
 
 Synced content comes from existing server `warp` and `home` data. Disabling sync does not necessarily clear local waypoint cache immediately, which matters when troubleshooting display behavior.
 
+By default, both `warpSetName` and `homeSetName` use `Default`, which means the sync writes into Xaero's default waypoint set. If an older config still contains `TeleportCommands Warps`, `TeleportCommands Homes`, `default`, `current`, or a blank value, it is normalized back to `Default` during config load.
+
 Focus on these points:
 
 - `syncIntervalSeconds` directly controls server-side periodic sync rhythm.
+- `Default` means Xaero's default waypoint set, and legacy equivalent values are normalized automatically during load.
 - Sync content originates from server-side `warp` and `home`.
 - After disabling sync, previously visible local waypoints may not disappear immediately.
 

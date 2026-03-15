@@ -81,7 +81,7 @@ These commands handle request/response teleport flow between players.
 
 `/tpa <player>` means you want to teleport to them.  
 `/tpahere <player>` means you request them to teleport to you.  
-`/tpaaccept` and `/tpadeny` can target by player name or request ID.
+`/tpaaccept` and `/tpadeny` always target a player first, and can optionally include a `requestId` to disambiguate multiple pending requests from the same player.
 
 Examples:
 
