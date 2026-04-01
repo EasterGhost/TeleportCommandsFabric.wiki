@@ -19,7 +19,7 @@ This page explains config structure and what common fields control. For daily on
   },
   "back": {
     "enabled": true,
-    "deleteAfterTeleport": false
+    "deleteAfterTeleport": true
   },
   "home": {
     "enabled": true,
@@ -49,6 +49,9 @@ This page explains config structure and what common fields control. For daily on
     "persistWaypointSets": true,
     "warpSetName": "Default",
     "homeSetName": "Default"
+  },
+  "storage": {
+    "autoSaveIntervalSeconds": 15
   }
 }
 ```
@@ -72,13 +75,13 @@ This section acts as global teleport behavior for most command paths.
 Controls `/back` availability and death-record retention behavior.
 
 `back.enabled`: module switch for `/back`.  
-`back.deleteAfterTeleport`: whether to delete death record after successful `/back`.
+`back.deleteAfterTeleport`: whether to delete death record after successful `/back`. The current default is `true`.
 
 ### `home`
 
 Controls personal home system.
 
-`home.enabled`: module switch for home commands.  
+`home.enabled`: module switch for home commands, including `updatehome`, paged home listing, and related home map-visibility operations.  
 `home.playerMaximum`: maximum homes per player.  
 `home.deleteInvalid`: whether invalid homes are cleaned automatically when storage loads.
 
@@ -93,7 +96,7 @@ Controls teleport-request workflow.
 
 Controls global shared warp system.
 
-`warp.enabled`: module switch for player/admin warp commands.  
+`warp.enabled`: module switch for player/admin warp commands, including `updatewarp`, map visibility operations, and `/gwarpmap`.  
 `warp.maximum`: max global warp count (`0` means unlimited).  
 `warp.deleteInvalid`: whether invalid warps are cleaned automatically on load.
 
@@ -121,6 +124,12 @@ Controls Xaero integration behavior.
 `xaero.warpSetName` / `xaero.homeSetName`: display names for synced waypoint groups. The current default is `Default`, which means the sync uses Xaero's current default waypoint set.
 
 If an older config still uses a blank value, `default`, `current`, or the legacy `TeleportCommands Warps` / `TeleportCommands Homes` names, config loading normalizes it back to `Default`. This keeps older configs compatible and avoids inconsistent grouping behavior caused by historical naming.
+
+### `storage`
+
+Controls the autosave rhythm for storage data.
+
+`storage.autoSaveIntervalSeconds`: maximum interval between autosaves after runtime data has been marked dirty. It does not change command semantics directly, but it does affect how often in-memory changes are flushed to disk. The current implementation clamps this value between `1` and `300` seconds.
 
 ## How Changes Take Effect
 

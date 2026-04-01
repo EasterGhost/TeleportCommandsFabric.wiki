@@ -19,7 +19,7 @@
   },
   "back": {
     "enabled": true,
-    "deleteAfterTeleport": false
+    "deleteAfterTeleport": true
   },
   "home": {
     "enabled": true,
@@ -49,6 +49,9 @@
     "persistWaypointSets": true,
     "warpSetName": "Default",
     "homeSetName": "Default"
+  },
+  "storage": {
+    "autoSaveIntervalSeconds": 15
   }
 }
 ```
@@ -73,13 +76,13 @@
 
 `back.enabled` 是 `/back` 的总开关。关闭后，玩家仍然可以使用其他传送命令，但无法再通过 `/back` 返回死亡点。
 
-`back.deleteAfterTeleport` 用来决定玩家成功执行 `/back` 之后，是否立即删除这次死亡记录。设为 `true` 时，记录只会使用一次；设为 `false` 时，玩家在服务器重启前还可以继续回到同一位置。
+`back.deleteAfterTeleport` 用来决定玩家成功执行 `/back` 之后，是否立即删除这次死亡记录。设为 `true` 时，记录只会使用一次；设为 `false` 时，玩家在服务器重启前还可以继续回到同一位置。当前默认值为 `true`。
 
 ### `home`
 
 这一组配置控制玩家个人 home 系统。
 
-`home.enabled` 是 home 模块的总开关，控制 `/sethome`、`/home`、`/delhome`、`/renamehome`、`/defaulthome` 和 `/homes` 是否可用。
+`home.enabled` 是 home 模块的总开关，控制 `/sethome`、`/home`、`/delhome`、`/renamehome`、`/updatehome`、`/defaulthome`、`/homes` 以及相关的 home 地图可见性操作是否可用。
 
 `home.playerMaximum` 表示每位玩家最多能保存多少个 home。设为正整数时，会严格限制数量；达到上限后，玩家需要先删除旧 home 才能继续新增。
 
@@ -97,7 +100,7 @@
 
 这一组配置控制全服共享的 warp 系统。
 
-`warp.enabled` 是 warp 模块的总开关。关闭后，玩家无法使用 `/warp` 和 `/warps`，管理员也无法继续通过 `/setwarp`、`/delwarp` 和 `/renamewarp` 管理公共传送点。
+`warp.enabled` 是 warp 模块的总开关。关闭后，玩家无法使用 `/warp`、`/warps` 和相关地图可见性命令，管理员也无法继续通过 `/setwarp`、`/delwarp`、`/renamewarp`、`/updatewarp` 和 `/gwarpmap` 管理公共传送点。
 
 `warp.maximum` 表示全局最多允许存在多少个 warp。设为 `0` 时表示不限制数量；设为正整数时，达到上限后管理员必须先删除旧 warp，才能创建新的。
 
@@ -132,6 +135,12 @@
 `xaero.warpSetName` 和 `xaero.homeSetName` 分别控制 warp 航点集与 home 航点集的名称。它们不会改变服务器里的原始数据，只影响 Xaero 中看到的分组名称。当前默认值是 `Default`，表示直接使用 Xaero 当前默认航点集。
 
 如果旧配置里仍然使用空白值、`default`、`current`，或者旧版本里的 `TeleportCommands Warps` / `TeleportCommands Homes`，加载配置时会自动规范化为 `Default`。这样做主要是为了兼容旧配置，并避免因为历史命名差异导致客户端分组行为不一致。
+
+### `storage`
+
+这一组配置控制存储文件的自动保存节奏。
+
+`storage.autoSaveIntervalSeconds` 表示服务端在数据被标记为已修改后，最多隔多久执行一次自动保存。它不会改变命令本身的行为，但会影响运行时数据写回磁盘的频率。当前实现会把这个值限制在 `1` 到 `300` 秒之间。
 
 ## 生效方式
 

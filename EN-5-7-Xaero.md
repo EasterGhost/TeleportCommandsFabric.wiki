@@ -6,12 +6,16 @@
 
 This module syncs server-side `warp` data and each player’s `home` data into Xaero waypoint sets. Existing teleport commands remain unchanged; this mainly adds more direct map visibility and usage.
 
-## Admin Commands
+## Related Commands
 
 ```bash
 /tpc enable xaero
 /tpc disable xaero
 /tpc config xaero syncIntervalSeconds <seconds>
+/maphome <name> <true|false>
+/mapwarp <name> <true|false>
+/gwarpmap
+/gwarpmap <name> <true|false>
 ```
 
 ## Configuration
@@ -36,10 +40,15 @@ Synced content comes from existing server `warp` and `home` data. Disabling sync
 
 By default, both `warpSetName` and `homeSetName` use `Default`, which means the sync writes into Xaero's default waypoint set. If an older config still contains `TeleportCommands Warps`, `TeleportCommands Homes`, `default`, `current`, or a blank value, it is normalized back to `Default` during config load.
 
+At this point, the module is not only about showing waypoints. For TeleportCommands-tagged waypoints, map teleport actions are routed back into the corresponding `home` / `warp` command flow whenever possible. Deleting those synced waypoints is also interpreted more like a visibility change than a server-side data deletion. Death waypoint teleport can also bridge directly into `/back death` on the supported path.
+
+If you only want to hide one point on your own map, use `/maphome` or `/mapwarp`. If you are an admin and want to decide whether a warp should continue syncing as a public waypoint for everyone, use `/gwarpmap`. These represent per-player visibility and global visibility, respectively.
+
 Focus on these points:
 
 - `syncIntervalSeconds` directly controls server-side periodic sync rhythm.
 - `Default` means Xaero's default waypoint set, and legacy equivalent values are normalized automatically during load.
 - Sync content originates from server-side `warp` and `home`.
+- `maphome` / `mapwarp` affect the current player's own map visibility, while `gwarpmap` affects global warp waypoint visibility.
 - After disabling sync, previously visible local waypoints may not disappear immediately.
 

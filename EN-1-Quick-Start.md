@@ -65,7 +65,7 @@ The following matches the current generated defaults and works as a practical ba
   },
   "back": {
     "enabled": true,
-    "deleteAfterTeleport": false
+    "deleteAfterTeleport": true
   },
   "home": {
     "enabled": true,
@@ -95,6 +95,9 @@ The following matches the current generated defaults and works as a practical ba
     "persistWaypointSets": true,
     "warpSetName": "Default",
     "homeSetName": "Default"
+  },
+  "storage": {
+    "autoSaveIntervalSeconds": 15
   }
 }
 ```

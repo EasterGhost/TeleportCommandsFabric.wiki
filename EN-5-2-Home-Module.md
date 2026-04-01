@@ -16,11 +16,15 @@ If the server supports long-term fixed locations such as bases, farms, shops, or
 
 ```bash
 /sethome <name>
+/home
 /home <name>
 /delhome <name>
 /renamehome <name> <newName>
+/updatehome <name>
 /defaulthome <name>
 /homes
+/homes <page>
+/maphome <name> <true|false>
 ```
 
 ## Related Config
@@ -31,7 +35,9 @@ Mainly related: `home.enabled`, `home.playerMaximum`, `home.deleteInvalid`, `tel
 
 When `/home` is called without a name, default home is used. `home.playerMaximum` limits how many homes one player can store. With `home.deleteInvalid=true`, invalid homes are cleaned during storage load.
 
-Beyond teleport itself, this module includes complete management operations: rename, delete, default assignment, and list display. Actual teleport execution still follows global `delay` and `cooldown`.
+Beyond teleport itself, this module includes complete management operations: rename, delete, default assignment, updating an existing home to the current location, and paginated list display. Actual teleport execution still follows global `delay` and `cooldown`.
+
+If Xaero integration is enabled, `/maphome <name> <true|false>` can also control whether one specific home remains visible on the current player's own map. This does not delete the home and does not affect other players.
 
 ## Important Caveats
 

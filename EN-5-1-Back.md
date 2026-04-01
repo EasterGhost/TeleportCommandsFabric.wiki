@@ -4,7 +4,7 @@
 
 ## Function
 
-`/back` teleports a player to their most recent death location. It is suitable for quickly returning after death.
+The `back` module can return a player either to their most recent death location or to the location recorded before the most recent TeleportCommands teleport.
 
 ## Typical Usage
 
@@ -15,6 +15,10 @@ Useful when a player needs to recover drops quickly, continue combat, or just co
 ```bash
 /back
 /back <disableSafetyCheck>
+/back death
+/back death <disableSafetyCheck>
+/back tp
+/back tp <disableSafetyCheck>
 ```
 
 ## Related Config
@@ -23,11 +27,13 @@ Mainly affected by `back.enabled`, `back.deleteAfterTeleport`, `teleporting.dela
 
 ## Behavior Notes
 
-Only the latest death location is tracked, and the record is in memory. It is cleared after server restart. If `deleteAfterTeleport=true`, a successful `/back` also consumes and removes that record.
+Without a subcommand, `/back` behaves like `/back death`. `/back tp` uses the location recorded before the latest TeleportCommands-driven teleport, which is useful after `home`, `warp`, `worldspawn`, or `rtp`.
+
+The latest death location and previous-teleport location are both runtime-only records stored in memory, so they are cleared after server restart. `deleteAfterTeleport` only affects the death-location record; it does not apply in the same way to `/back tp`.
 
 By default, the system first tries to find a safer nearby landing point. If no safe point is found, player can decide whether to force teleport. This command is also affected by global `delay` and `cooldown`.
 
 ## Important Caveats
 
-The most common oversight is that `/back` records are not persisted across restart. After restart, records are gone even if a player died previously. Also, if the player is already at the same location, running `/back` again will not trigger another teleport.
+The most common oversight is that these records are not persisted across restart. After restart, records are gone even if the player died earlier or just teleported. Also, if there is no death record but a previous teleport location still exists, the mod will usually prompt the player toward trying `/back tp`.
 

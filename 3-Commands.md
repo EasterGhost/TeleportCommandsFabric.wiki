@@ -9,6 +9,10 @@
 ```bash
 /back
 /back <disableSafetyCheck>
+/back death
+/back death <disableSafetyCheck>
+/back tp
+/back tp <disableSafetyCheck>
 /home
 /home <name>
 /warp <name>
@@ -18,7 +22,7 @@
 /wild
 ```
 
-`/back` 用于回到最近一次死亡点。带上 `true` 时会跳过安全检查，通常只在系统提示附近没有安全落点时才需要使用。
+`/back` 默认用于回到最近一次死亡点，也可以显式写成 `/back death`。`/back tp` 则用于回到最近一次由 TeleportCommands 触发传送之前的位置。带上 `true` 时会跳过安全检查，通常只在系统提示附近没有安全落点时才需要使用。
 
 `/home` 用于回到自己的 home。不带名称时，会优先尝试使用默认 home；带名称时，则直接前往指定 home。
 
@@ -44,26 +48,31 @@
 /sethome <name>
 /delhome <name>
 /renamehome <name> <newName>
+/updatehome <name>
 /defaulthome <name>
 /homes
+/homes <page>
 /warps
+/warps <page>
 ```
 
 这一组命令主要用于管理自己的 home，或者查看服务器上已经存在的 warp。
 
 `/sethome` 用来在当前位置创建一个新的 home。
-`/delhome` 和 `/renamehome` 分别用于删除和重命名已有的 home。
+`/delhome`、`/renamehome` 和 `/updatehome` 分别用于删除、重命名和更新已有的 home 位置。
 `/defaulthome` 用来指定 `/home` 在不带参数时应该优先使用哪一个 home。
-`/homes` 用于查看自己当前保存的 home 列表。
-`/warps` 则用于查看服务器上可用的公共 warp。
+`/homes` 用于查看自己当前保存的 home 列表，并支持页码参数。
+`/warps` 则用于查看服务器上可用的公共 warp，同样支持页码参数。
 
 **示例：**
 
 ```bash
 /sethome base           # 设置名为“base”的家
 /sethome mine           # 设置名为“mine”的家
+/updatehome base        # 把“base”更新到当前位置
 /defaulthome base       # 设置默认的家为“base”
 /renamehome mine cave   # 将名为“mine”的家重命名为“cave”
+/homes 2                # 查看 home 列表第 2 页
 ```
 
 ## TPA 相关命令
@@ -152,6 +161,7 @@
 /setwarp <name>
 /delwarp <name>
 /renamewarp <name> <newName>
+/updatewarp <name>
 ```
 
 这一组命令专门用于维护全局 `warp`，虽然也是管理员使用，但它们并不挂在 `/tpc` 子树下面，更接近内容管理命令，而不是系统配置命令。
@@ -159,13 +169,37 @@
 `/setwarp` 用于把当前位置保存为新的公共 warp。
 `/delwarp` 用于删除一个已有的公共 warp。
 `/renamewarp` 用于修改已有 warp 的名称。
+`/updatewarp` 用于保留名称不变、仅把现有 warp 更新到当前位置。
 
 **示例：**
 
 ```bash
 /setwarp market         # 创建名为“market”的公共 warp
+/updatewarp market      # 把“market”更新到当前位置
 /renamewarp market shop # 将“market”重命名为“shop”
 /delwarp shop           # 删除名为“shop”的公共 warp
+```
+
+## Xaero 地图联动命令
+
+```bash
+/maphome <name> <true|false>
+/mapwarp <name> <true|false>
+/gwarpmap
+/gwarpmap <name> <true|false>
+```
+
+`/maphome` 用于控制某个 home 是否在当前玩家自己的 Xaero 地图中显示。
+`/mapwarp` 用于控制某个 warp 是否在当前玩家自己的 Xaero 地图中显示。
+`/gwarpmap` 用于查看和调整 warp 的全局地图可见性，这会影响它是否继续作为公共航点同步给玩家。
+
+**示例：**
+
+```bash
+/maphome base false       # 在自己的地图上隐藏 home“base”
+/mapwarp market false     # 在自己的地图上隐藏 warp“market”
+/gwarpmap                 # 查看全局 warp 地图可见性列表
+/gwarpmap market true     # 让 warp“market”重新作为公共航点同步
 ```
 
 ## 使用时要注意

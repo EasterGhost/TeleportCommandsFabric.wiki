@@ -17,9 +17,14 @@ When a server wants a stable public teleport network, `warp` is usually the best
 ```bash
 /warp <name>
 /warps
+/warps <page>
 /setwarp <name>
 /delwarp <name>
 /renamewarp <name> <newName>
+/updatewarp <name>
+/mapwarp <name> <true|false>
+/gwarpmap
+/gwarpmap <name> <true|false>
 ```
 
 ## Related Config
@@ -28,9 +33,11 @@ Mainly related: `warp.enabled`, `warp.maximum`, `warp.deleteInvalid`, `teleporti
 
 ## Behavior Notes
 
-`warp.maximum=0` means unlimited warps. `/setwarp`, `/delwarp`, and `/renamewarp` are admin maintenance commands. With `warp.deleteInvalid=true`, invalid warps are auto-cleaned during storage load.
+`warp.maximum=0` means unlimited warps. `/setwarp`, `/delwarp`, `/renamewarp`, and `/updatewarp` are admin maintenance commands. With `warp.deleteInvalid=true`, invalid warps are auto-cleaned during storage load.
 
-When players run `/warp`, global delay/cooldown still applies. This module includes teleport behavior and content lifecycle (naming, rename, delete, invalid cleanup).
+When players run `/warp`, global delay/cooldown still applies. This module includes teleport behavior and content lifecycle (naming, rename, delete, in-place update, invalid cleanup). `/warps` now also supports paginated display.
+
+If Xaero integration is enabled, `/mapwarp` controls whether the current player keeps seeing one specific warp on their own map, while `/gwarpmap` controls whether that warp should continue syncing as a public waypoint for everyone.
 
 ## Important Caveats
 

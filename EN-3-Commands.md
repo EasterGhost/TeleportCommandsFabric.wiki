@@ -9,6 +9,10 @@ This page is mainly for quick command lookup. Players mostly use teleport and pe
 ```bash
 /back
 /back <disableSafetyCheck>
+/back death
+/back death <disableSafetyCheck>
+/back tp
+/back tp <disableSafetyCheck>
 /home
 /home <name>
 /warp <name>
@@ -18,7 +22,7 @@ This page is mainly for quick command lookup. Players mostly use teleport and pe
 /wild
 ```
 
-`/back` teleports the player to their latest death location. With `true`, safety checks are skipped; this is usually only needed when no safe nearby landing point is found.
+`/back` defaults to the latest death location and can also be written explicitly as `/back death`. `/back tp` returns to the location recorded before the most recent TeleportCommands-driven teleport. With `true`, safety checks are skipped; this is usually only needed when no safe nearby landing point is found.
 
 `/home` teleports to the player’s home. Without a name, it tries the default home first. With a name, it goes to that specific home.
 
@@ -44,26 +48,31 @@ Examples:
 /sethome <name>
 /delhome <name>
 /renamehome <name> <newName>
+/updatehome <name>
 /defaulthome <name>
 /homes
+/homes <page>
 /warps
+/warps <page>
 ```
 
 These commands are mainly for personal home management and listing available server warps.
 
 `/sethome` creates a new home at current location.  
-`/delhome` and `/renamehome` delete or rename an existing home.  
+`/delhome`, `/renamehome`, and `/updatehome` delete, rename, or move an existing home to the current position.  
 `/defaulthome` sets which home `/home` should use by default when no argument is provided.  
-`/homes` lists current player homes.  
-`/warps` lists currently available global warps.
+`/homes` lists current player homes and supports page selection.  
+`/warps` lists currently available global warps and also supports page selection.
 
 Examples:
 
 ```bash
 /sethome base
 /sethome mine
+/updatehome base
 /defaulthome base
 /renamehome mine cave
+/homes 2
 ```
 
 ## TPA Commands
@@ -137,6 +146,7 @@ Examples:
 /setwarp <name>
 /delwarp <name>
 /renamewarp <name> <newName>
+/updatewarp <name>
 ```
 
 These are admin-facing content management commands for global warp entries. They are not under the `/tpc` sub-tree.
@@ -145,8 +155,31 @@ Examples:
 
 ```bash
 /setwarp market
+/updatewarp market
 /renamewarp market shop
 /delwarp shop
+```
+
+## Xaero Map Visibility Commands
+
+```bash
+/maphome <name> <true|false>
+/mapwarp <name> <true|false>
+/gwarpmap
+/gwarpmap <name> <true|false>
+```
+
+`/maphome` controls whether a synced home remains visible on the current player's Xaero map.  
+`/mapwarp` does the same for a synced warp on the current player's map.  
+`/gwarpmap` lists and changes global map visibility for warps, which controls whether a warp should continue to sync as a public waypoint.
+
+Examples:
+
+```bash
+/maphome base false
+/mapwarp market false
+/gwarpmap
+/gwarpmap market true
 ```
 
 ## Notes

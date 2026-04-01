@@ -13,7 +13,7 @@ If values were changed via admin commands, they are usually saved immediately an
 
 ## `/back` Fails
 
-`/back` only tracks latest death location, and records are cleared after server restart. Also, if target is unsafe and safety check is not bypassed, teleport can fail.
+`/back` defaults to the latest death location, and that record is cleared after server restart. Also, if target is unsafe and safety check is not bypassed, teleport can fail. If you recently used `home`, `warp`, `worldspawn`, or `rtp`, try `/back tp` as well.
 
 ## `/rtp` Fails
 
@@ -23,3 +23,4 @@ Usually check whether `rtp.radius` is too small or not suitable. In some terrain
 
 Confirm `xaero.enabled=true` and that client has Xaero installed. If `syncIntervalSeconds` is large, updates may appear delayed. If config was edited manually, run `/tpc reload` first.
 
+If only specific homes or warps are missing, the issue may be visibility state rather than sync itself: check `/maphome`, `/mapwarp`, and `/gwarpmap`.

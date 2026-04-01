@@ -65,7 +65,7 @@
   },
   "back": {
     "enabled": true,
-    "deleteAfterTeleport": false
+    "deleteAfterTeleport": true
   },
   "home": {
     "enabled": true,
@@ -95,6 +95,9 @@
     "persistWaypointSets": true,
     "warpSetName": "Default",
     "homeSetName": "Default"
+  },
+  "storage": {
+    "autoSaveIntervalSeconds": 15
   }
 }
 ```

@@ -17,9 +17,14 @@
 ```bash
 /warp <name>
 /warps
+/warps <page>
 /setwarp <name>
 /delwarp <name>
 /renamewarp <name> <newName>
+/updatewarp <name>
+/mapwarp <name> <true|false>
+/gwarpmap
+/gwarpmap <name> <true|false>
 ```
 
 ## 配置
@@ -28,9 +33,11 @@
 
 ## 行为说明
 
-`warp.maximum=0` 表示不限制数量。`/setwarp`、`/delwarp` 和 `/renamewarp` 由管理员维护；当 `warp.deleteInvalid=true` 时，加载存储时会自动清理无效的 warp。
+`warp.maximum=0` 表示不限制数量。`/setwarp`、`/delwarp`、`/renamewarp` 和 `/updatewarp` 由管理员维护；当 `warp.deleteInvalid=true` 时，加载存储时会自动清理无效的 warp。
 
-玩家在使用 `/warp` 时，同样会受到全局 `delay` 和 `cooldown` 的影响。除了传送本身，这个模块也承担了一部分内容管理职责，例如命名、重命名、删除，以及在维度失效时是否自动清理旧数据。
+玩家在使用 `/warp` 时，同样会受到全局 `delay` 和 `cooldown` 的影响。除了传送本身，这个模块也承担了一部分内容管理职责，例如命名、重命名、删除、原地更新，以及在维度失效时是否自动清理旧数据。`/warps` 现在也支持分页查看。
+
+如果启用了 Xaero 联动，`/mapwarp` 用于控制当前玩家自己是否继续看到某个 warp；`/gwarpmap` 则用于控制这个 warp 是否仍然作为公共地图航点同步给玩家。前者是个人可见性，后者是全局可见性。
 
 ## 使用时要注意
 

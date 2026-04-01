@@ -6,12 +6,16 @@
 
 这一模块会把服务器中的 `warp` 和玩家自己的 `home` 同步为 Xaero 航点。原有的传送命令仍然照常使用，只是在地图中多了一层更直观的显示和使用方式。
 
-## 管理命令
+## 相关命令
 
 ```bash
 /tpc enable xaero
 /tpc disable xaero
 /tpc config xaero syncIntervalSeconds <seconds>
+/maphome <name> <true|false>
+/mapwarp <name> <true|false>
+/gwarpmap
+/gwarpmap <name> <true|false>
 ```
 
 ## 配置
@@ -36,11 +40,16 @@
 
 当前默认情况下，`warpSetName` 和 `homeSetName` 都会使用 `Default`，也就是直接写入 Xaero 的默认航点集。如果旧配置里还保留了 `TeleportCommands Warps`、`TeleportCommands Homes`、`default`、`current` 或空白值，加载时也会自动归一化为 `Default`。
 
+在交互层面，对 TeleportCommands 标记过的航点，地图中的传送操作会优先路由回对应的 `home` / `warp` 命令；删除这些同步航点时，也会更倾向于解释成可见性切换，而不是直接删除服务端数据。死亡航点在合适的路径下也可以直接衔接到 `/back death`。
+
+如果你只想在自己地图里临时隐藏某个点位，可以使用 `/maphome` 或 `/mapwarp`。如果你是管理员，想决定某个 warp 是否还应该作为公共航点同步给所有玩家，则应使用 `/gwarpmap`。这两个层级分别对应“个人可见性”和“全局可见性”。
+
 **应当注意以下三点：**
 
 - `syncIntervalSeconds` 会直接影响服务端周期同步节奏。
 - `Default` 表示使用 Xaero 当前默认航点集，旧的同义值会在加载时自动归一化。
 - 同步内容来自服务端已有的 `warp` 和 `home`。
+- `maphome` / `mapwarp` 处理的是玩家自己的地图可见性，`gwarpmap` 处理的是公共 warp 的全局地图可见性。
 - 关闭同步后，本地已有的航点内容不一定会立刻消失。
 
 ## 体验对比
