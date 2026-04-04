@@ -52,8 +52,12 @@ Examples:
 /defaulthome <name>
 /homes
 /homes <page>
+/homes <dimension>
+/homes <page> <dimension>
 /warps
 /warps <page>
+/warps <dimension>
+/warps <page> <dimension>
 ```
 
 These commands are mainly for personal home management and listing available server warps.
@@ -61,8 +65,9 @@ These commands are mainly for personal home management and listing available ser
 `/sethome` creates a new home at current location.  
 `/delhome`, `/renamehome`, and `/updatehome` delete, rename, or move an existing home to the current position.  
 `/defaulthome` sets which home `/home` should use by default when no argument is provided.  
-`/homes` lists current player homes and supports page selection.  
-`/warps` lists currently available global warps and also supports page selection.
+`/homes` lists current player homes and supports both page selection and dimension filtering.  
+`/warps` lists currently available global warps and also supports page selection and dimension filtering.
+For the dimension argument, you can use a raw world id such as `minecraft:overworld`, or the short aliases `overworld`, `nether`, and `end`.
 
 Examples:
 
@@ -73,6 +78,8 @@ Examples:
 /defaulthome base
 /renamehome mine cave
 /homes 2
+/homes nether
+/warps 2 minecraft:overworld
 ```
 
 ## TPA Commands

@@ -52,8 +52,12 @@
 /defaulthome <name>
 /homes
 /homes <page>
+/homes <dimension>
+/homes <page> <dimension>
 /warps
 /warps <page>
+/warps <dimension>
+/warps <page> <dimension>
 ```
 
 这一组命令主要用于管理自己的 home，或者查看服务器上已经存在的 warp。
@@ -61,8 +65,9 @@
 `/sethome` 用来在当前位置创建一个新的 home。
 `/delhome`、`/renamehome` 和 `/updatehome` 分别用于删除、重命名和更新已有的 home 位置。
 `/defaulthome` 用来指定 `/home` 在不带参数时应该优先使用哪一个 home。
-`/homes` 用于查看自己当前保存的 home 列表，并支持页码参数。
-`/warps` 则用于查看服务器上可用的公共 warp，同样支持页码参数。
+`/homes` 用于查看自己当前保存的 home 列表，支持页码参数，也支持按维度过滤。
+`/warps` 则用于查看服务器上可用的公共 warp，同样支持页码参数和维度过滤。
+维度参数既可以直接使用原始世界 ID，例如 `minecraft:overworld`，也可以使用 `overworld`、`nether`、`end` 这类简写别名。
 
 **示例：**
 
@@ -73,6 +78,8 @@
 /defaulthome base       # 设置默认的家为“base”
 /renamehome mine cave   # 将名为“mine”的家重命名为“cave”
 /homes 2                # 查看 home 列表第 2 页
+/homes nether           # 只查看下界中的 home
+/warps 2 minecraft:overworld # 查看主世界 warp 的第 2 页
 ```
 
 ## TPA 相关命令
