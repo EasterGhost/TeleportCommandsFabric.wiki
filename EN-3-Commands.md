@@ -46,6 +46,7 @@ Examples:
 
 ```bash
 /sethome <name>
+/tmphome <name>
 /delhome <name>
 /renamehome <name> <newName>
 /updatehome <name>
@@ -63,6 +64,7 @@ Examples:
 These commands are mainly for personal home management and listing available server warps.
 
 `/sethome` creates a new home at current location.  
+`/tmphome` creates a temporary home that is automatically removed after a set time (default 7 days).  
 `/delhome`, `/renamehome`, and `/updatehome` delete, rename, or move an existing home to the current position.  
 `/defaulthome` sets which home `/home` should use by default when no argument is provided.  
 `/homes` lists current player homes and supports both page selection and dimension filtering.  
@@ -74,12 +76,12 @@ Examples:
 ```bash
 /sethome base
 /sethome mine
+/tmphome temp
 /updatehome base
 /defaulthome base
 /renamehome mine cave
 /homes 2
-/homes nether
-/warps 2 minecraft:overworld
+/warps 2 filter prefix a
 ```
 
 ## TPA Commands
@@ -119,6 +121,18 @@ Examples:
 
 This group is for help, reload, and module toggling. These operate at server scope, not per-player data.
 
+`/tpc help` shows administrator command help.
+`/tpc reload` reloads the config file.
+`/tpc enable` and `/tpc disable` control whether individual modules are available.
+
+Examples:
+
+```bash
+/tpc disable tpa
+/tpc enable xaero
+/tpc reload
+```
+
 ## Runtime Configuration Commands
 
 ```bash
@@ -131,11 +145,15 @@ This group is for help, reload, and module toggling. These operate at server sco
 /tpc config warp max <count>
 /tpc config warp deleteInvalid <true|false>
 /tpc config worldspawn world <worldId>
-/tpc config rtp radius <blocks>
+/tpc config rtp minRadius <blocks>
+/tpc config rtp maxRadius <blocks>
 /tpc config xaero syncIntervalSeconds <seconds>
 ```
 
-These commands update runtime values and save directly to config file. For most daily operations, they are more convenient than manual JSON edits.
+These commands update runtime values and write back to config file. For most daily adjustments, they are more convenient than manual JSON edits.
+
+`teleporting` covers global delay and cooldown.
+`back`, `home`, `tpa`, `warp`, `worldspawn`, `rtp`, and `xaero` each cover the most commonly used parameters for their respective modules.
 
 Examples:
 
@@ -143,7 +161,8 @@ Examples:
 /tpc config teleporting delay 3
 /tpc config teleporting cooldown 10
 /tpc config home max 5
-/tpc config rtp radius 100
+/tpc config rtp maxRadius 100
+/tpc config rtp minRadius 10
 /tpc config xaero syncIntervalSeconds 10
 ```
 
@@ -156,7 +175,12 @@ Examples:
 /updatewarp <name>
 ```
 
-These are admin-facing content management commands for global warp entries. They are not under the `/tpc` sub-tree.
+These are admin-facing content management commands for global warp entries. They are not under the `/tpc` sub-tree — they are content management commands, not system configuration commands.
+
+`/setwarp` saves the current location as a new public warp.
+`/delwarp` deletes an existing public warp.
+`/renamewarp` renames an existing warp.
+`/updatewarp` keeps the name and moves the warp to the current position.
 
 Examples:
 

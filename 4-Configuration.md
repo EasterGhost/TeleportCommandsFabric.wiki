@@ -10,12 +10,13 @@
 
 ```json
 {
-  "version": 2,
+  "version": 3,
   "teleporting": {
     "delay": 0,
     "cooldown": 3,
     "preloadEnabled": false,
-    "preloadRadiusChunks": 1
+    "preloadRadiusChunks": 1,
+    "teleportEffects": true
   },
   "back": {
     "enabled": true,
@@ -24,7 +25,8 @@
   "home": {
     "enabled": true,
     "playerMaximum": 10,
-    "deleteInvalid": false
+    "deleteInvalid": false,
+    "temporaryHomeTtlSeconds": 604800
   },
   "tpa": {
     "enabled": true,
@@ -41,7 +43,8 @@
   },
   "rtp": {
     "enabled": true,
-    "radius": 32
+    "maxRadius": 32,
+    "minRadius": 4
   },
   "xaero": {
     "enabled": true,
@@ -70,6 +73,8 @@
 
 `teleporting.preloadRadiusChunks` 表示开启预加载后，以目标点为中心额外预加载多少圈区块。设为 `0` 时只处理目标区块本身。
 
+`teleporting.teleportEffects` 控制传送时是否播放粒子效果和末影人音效。关闭后传送将完全静默。
+
 ### `back`
 
 这一组配置控制 `/back` 的可用性和记录保留方式。
@@ -85,6 +90,8 @@
 `home.enabled` 是 home 模块的总开关，控制 `/sethome`、`/home`、`/delhome`、`/renamehome`、`/updatehome`、`/defaulthome`、`/homes` 以及相关的 home 地图可见性操作是否可用。
 
 `home.playerMaximum` 表示每位玩家最多能保存多少个 home。设为正整数时，会严格限制数量；达到上限后，玩家需要先删除旧 home 才能继续新增。
+
+`home.temporaryHomeTtlSeconds` 控制临时 home（`/tmphome`）的有效时长，单位为秒。超过这个时间后，临时 home 会在下次刷新时自动清理。默认值为 `604800`（7 天）。
 
 `home.deleteInvalid` 用来决定加载存储时是否自动清理失效的 home。所谓失效，通常是指 home 对应的世界已经不存在，或者相关维度数据无法再正确解析。对长期运行、会调整世界结构的服务器来说，这个选项通常比较有用。
 
@@ -120,7 +127,7 @@
 
 `rtp.enabled` 是随机传送模块的总开关。关闭后，`/rtp` 和 `/wild` 都不可用。
 
-`rtp.radius` 表示随机传送时的搜索半径。这个值越小，目标点越接近玩家当前位置；越大，随机范围越广，但找到合适位置所需的尝试成本也可能更高。根据当前实现，这个值至少应为 `1`。
+`rtp.maxRadius` 表示随机传送时的最大搜索半径。`rtp.minRadius` 表示最小搜索半径。两者的差值决定了实际搜索范围。两个值都至少为 `1`。
 
 ### `xaero`
 

@@ -6,23 +6,29 @@
 
 - Path: `config/teleport_commands.json`
 - Created automatically on first startup
-- Includes `version` field; checked/migrated on startup
+- Includes `version` field; auto-migrated on startup
 
 ## Persistent Data
 
-- Path: `TeleportCommands/storage.json` under world save directory
-- Contents: global `warp` and player `home`
-- Created automatically on first startup
+As of v2.0, NBT format is used, stored under `TeleportCommands/` in the world save directory:
+
+| File | Contents |
+|------|----------|
+| `global.dat` | Global warp data |
+| `player/<UUID>.dat` | Per-player home data (loaded on demand) |
+| `recorded_locations.dat` | Global death point and previous-teleport records |
+
+When upgrading from an older version for the first time, `storage.json` is automatically migrated to the new format above, and the old file is renamed to `storage.json.bak`.
 
 ## Non-Persistent Data
 
-- Latest death location is maintained in-memory by `DeathLocationStorage`
-- `/back` death records are cleared on server restart
-- Teleport cooldowns and scheduled teleports are also cleared on server startup
+- Teleport cooldowns and pending teleports are cleared on server startup
+- Death points and previous-teleport locations are persisted in `recorded_locations.dat`, but only flushed on clean shutdown — a server crash may lose recent records
 
 ## Cleanup Behavior
 
-- With `home.deleteInvalid=true`, invalid homes are cleaned on storage load
-- With `warp.deleteInvalid=true`, invalid warps are cleaned on storage load
+- With `home.deleteInvalid=true`, invalid homes are cleaned on load (dimension no longer exists)
+- With `warp.deleteInvalid=true`, invalid warps are cleaned on load
+- Expired temporary homes are cleaned during refresh
 - If storage schema version is newer than supported by current mod, startup fails fast with error
 

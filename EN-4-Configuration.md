@@ -10,12 +10,13 @@ This page explains config structure and what common fields control. For daily on
 
 ```json
 {
-  "version": 2,
+  "version": 3,
   "teleporting": {
     "delay": 0,
     "cooldown": 3,
     "preloadEnabled": false,
-    "preloadRadiusChunks": 1
+    "preloadRadiusChunks": 1,
+    "teleportEffects": true
   },
   "back": {
     "enabled": true,
@@ -24,7 +25,8 @@ This page explains config structure and what common fields control. For daily on
   "home": {
     "enabled": true,
     "playerMaximum": 10,
-    "deleteInvalid": false
+    "deleteInvalid": false,
+    "temporaryHomeTtlSeconds": 604800
   },
   "tpa": {
     "enabled": true,
@@ -41,7 +43,8 @@ This page explains config structure and what common fields control. For daily on
   },
   "rtp": {
     "enabled": true,
-    "radius": 32
+    "maxRadius": 32,
+    "minRadius": 4
   },
   "xaero": {
     "enabled": true,
@@ -68,7 +71,8 @@ This section acts as global teleport behavior for most command paths.
 
 `teleporting.preloadEnabled`: whether destination chunks should be briefly preloaded before final teleport execution.
 
-`teleporting.preloadRadiusChunks`: square chunk radius used when preload is enabled. `0` means only the destination chunk is preloaded.
+`teleporting.preloadRadiusChunks`: square chunk radius used when preload is enabled. `0` means only the destination chunk is preloaded.  
+`teleporting.teleportEffects`: whether to play particle effects and enderman sound on teleport.
 
 ### `back`
 
@@ -83,6 +87,7 @@ Controls personal home system.
 
 `home.enabled`: module switch for home commands, including `updatehome`, paged home listing, and related home map-visibility operations.  
 `home.playerMaximum`: maximum homes per player.  
+`home.temporaryHomeTtlSeconds`: lifetime of temporary homes (`/tmphome`) in seconds, after which they are cleaned automatically. Default is `604800` (7 days).  
 `home.deleteInvalid`: whether invalid homes are cleaned automatically when storage loads.
 
 ### `tpa`
@@ -112,7 +117,8 @@ Controls `/worldspawn`.
 Controls `/rtp` and `/wild`.
 
 `rtp.enabled`: module switch.  
-`rtp.radius`: search radius for random teleport. Under current implementation, minimum should be `1`.
+`rtp.maxRadius`: maximum search radius for random teleport.  
+`rtp.minRadius`: minimum search radius. Both should be at least `1`.
 
 ### `xaero`
 

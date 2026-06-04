@@ -16,6 +16,7 @@ If the server supports long-term fixed locations such as bases, farms, shops, or
 
 ```bash
 /sethome <name>
+/tmphome <name>
 /home
 /home <name>
 /delhome <name>
@@ -31,7 +32,7 @@ If the server supports long-term fixed locations such as bases, farms, shops, or
 
 ## Related Config
 
-Mainly related: `home.enabled`, `home.playerMaximum`, `home.deleteInvalid`, `teleporting.delay`, `teleporting.cooldown`.
+Mainly related: `home.enabled`, `home.playerMaximum`, `home.temporaryHomeTtlSeconds`, `home.deleteInvalid`, `teleporting.delay`, `teleporting.cooldown`.
 
 ## Behavior Notes
 

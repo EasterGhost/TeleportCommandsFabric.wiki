@@ -17,7 +17,7 @@ If values were changed via admin commands, they are usually saved immediately an
 
 ## `/rtp` Fails
 
-Usually check whether `rtp.radius` is too small or not suitable. In some terrains/restricted regions, finding safe points may consistently fail.
+Usually check whether `rtp.maxRadius` and `rtp.minRadius` are set appropriately or not suitable. In some terrains/restricted regions, finding safe points may consistently fail.
 
 ## Xaero Waypoints Not Updating
 

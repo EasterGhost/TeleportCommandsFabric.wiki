@@ -17,20 +17,19 @@ When server wants players to explore naturally outside central areas, or provide
 ```bash
 /rtp
 /wild
-/tpc config rtp radius <blocks>
 ```
 
 ## Related Config
 
-Mainly related: `rtp.enabled`, `rtp.radius`, `teleporting.delay`, `teleporting.cooldown`.
+Mainly related: `rtp.enabled`, `rtp.maxRadius`, `rtp.minRadius`, `teleporting.delay`, `teleporting.cooldown`.
 
 ## Behavior Notes
 
-`/wild` is an alias of `/rtp`. Minimum `rtp.radius` is `1`. If no usable target can be found after attempts, command fails.
+`/wild` is an alias of `/rtp`. `rtp.maxRadius` and `rtp.minRadius` together define the search range. Both must be at least `1`. If no usable target can be found after attempts, command fails.
 
 Random teleport is not "pick any point and go". It searches for standable/safe locations in allowed range. More complex terrain or stricter constraints generally increase failure probability. Actual teleport execution still follows global delay/cooldown.
 
 ## Important Caveats
 
-If players often report `/rtp` failure, first check whether `rtp.radius` is too small or unreasonable. In extreme terrain/restricted environments, finding valid points is naturally harder.
+If players often report `/rtp` failure, first check whether `rtp.maxRadius` and `rtp.minRadius` are set appropriately or unreasonable. In extreme terrain/restricted environments, finding valid points is naturally harder.
 

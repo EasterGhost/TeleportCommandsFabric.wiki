@@ -52,3 +52,17 @@ Focus on these points:
 - `maphome` / `mapwarp` affect the current player's own map visibility, while `gwarpmap` affects global warp waypoint visibility.
 - After disabling sync, previously visible local waypoints may not disappear immediately.
 
+## Experience Comparison by Client Setup
+
+Server-side teleport commands work regardless of client mods installed. The table below compares client-side experience.
+
+| Scenario | No Client Mod | Client Mod Only | Client Mod + Xaero |
+| --- | --- | --- | --- |
+| Home and warp teleport | Stable via `/home`, `/warp` | Same | Same, plus waypoints visible on map |
+| Command execution feel | Standard vanilla flow | Trusted teleport commands skip confirmation | Same as middle |
+| Point awareness | Relies on command names and chat hints | Still command-driven | Map helps quickly recognize point relationships |
+| Daily travel | Often requires re-querying or memorizing names | Command operations smoother | Map targeting more direct, round-trip more efficient |
+| Troubleshooting scope | Focus on server commands and config | Also confirm client mod is loaded | Also check Xaero install, `xaero` module switch, and `syncIntervalSeconds` |
+
+If you prefer pure commands, skip the client mod. If you want smoother command operation, install the client mod. If you also want waypoint visualization and map integration, use the full combination.
+

@@ -16,6 +16,7 @@
 
 ```bash
 /sethome <name>
+/tmphome <name>
 /home
 /home <name>
 /delhome <name>
@@ -31,7 +32,7 @@
 
 ## 配置
 
-主要相关的配置有 `home.enabled`、`home.playerMaximum`、`home.deleteInvalid`、`teleporting.delay` 和 `teleporting.cooldown`。
+主要相关的配置有 `home.enabled`、`home.playerMaximum`、`home.temporaryHomeTtlSeconds`、`home.deleteInvalid`、`teleporting.delay` 和 `teleporting.cooldown`。
 
 ## 行为说明
 

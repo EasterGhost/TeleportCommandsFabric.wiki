@@ -18,7 +18,9 @@ TPA 实现了“我要去某个人那边”或“让某个人来我这里”这�
 /tpa <player>
 /tpahere <player>
 /tpaaccept <player>
+/tpaaccept <player> <requestId>
 /tpadeny <player>
+/tpadeny <player> <requestId>
 ```
 
 ## 配置

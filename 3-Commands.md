@@ -46,6 +46,7 @@
 
 ```bash
 /sethome <name>
+/tmphome <name>
 /delhome <name>
 /renamehome <name> <newName>
 /updatehome <name>
@@ -63,6 +64,7 @@
 这一组命令主要用于管理自己的 home，或者查看服务器上已经存在的 warp。
 
 `/sethome` 用来在当前位置创建一个新的 home。
+`/tmphome` 则是一个临时 home，一定时间后会自动删除（默认是7天）。
 `/delhome`、`/renamehome` 和 `/updatehome` 分别用于删除、重命名和更新已有的 home 位置。
 `/defaulthome` 用来指定 `/home` 在不带参数时应该优先使用哪一个 home。
 `/homes` 用于查看自己当前保存的 home 列表，支持页码参数，也支持按维度过滤。
@@ -72,14 +74,14 @@
 **示例：**
 
 ```bash
-/sethome base           # 设置名为“base”的家
-/sethome mine           # 设置名为“mine”的家
-/updatehome base        # 把“base”更新到当前位置
-/defaulthome base       # 设置默认的家为“base”
-/renamehome mine cave   # 将名为“mine”的家重命名为“cave”
-/homes 2                # 查看 home 列表第 2 页
-/homes nether           # 只查看下界中的 home
-/warps 2 minecraft:overworld # 查看主世界 warp 的第 2 页
+/sethome base            # 设置名为“base”的家
+/sethome mine            # 设置名为“mine”的家
+/tmphome temp            # 设置一个名为“temp”的临时家
+/updatehome base         # 把“base”更新到当前位置
+/defaulthome base        # 设置默认的家为“base”
+/renamehome mine cave    # 将名为“mine”的家重命名为“cave”
+/homes 2                 # 查看 home 列表第 2 页
+/warps 2 filter prefix a # 查看 warp 列表名称以 "a" 开头的 warp 的第 2 页
 ```
 
 ## TPA 相关命令
@@ -88,9 +90,9 @@
 /tpa <player>
 /tpahere <player>
 /tpaaccept <player>
-/tpaaccept <requestId>
+/tpaaccept <player> <requestId>
 /tpadeny <player>
-/tpadeny <requestId>
+/tpadeny <player> <requestId>
 ```
 
 这组命令用于处理玩家之间的传送请求。
@@ -143,7 +145,8 @@
 /tpc config warp max <count>                           # 全局 warp 数量上限
 /tpc config warp deleteInvalid <true|false>            # 是否自动删除无效 warp
 /tpc config worldspawn world <worldId>                 # worldspawn 所在世界
-/tpc config rtp radius <blocks>                        # RTP 半径
+/tpc config rtp minRadius <blocks>                     # RTP 最小半径
+/tpc config rtp maxRadius <blocks>                     # RTP 最大半径
 /tpc config xaero syncIntervalSeconds <seconds>        # Xaero 同步间隔
 ```
 
@@ -158,7 +161,8 @@
 /tpc config teleporting delay 3            # 全局传送延迟设为 3 秒
 /tpc config teleporting cooldown 10        # 全局传送冷却设为 10 秒
 /tpc config home max 5                     # 每位玩家最多 5 个 home
-/tpc config rtp radius 100                 # RTP 半径设为 100
+/tpc config rtp maxRadius 100              # RTP 最大半径设为 100
+/tpc config rtp minRadius 10               # RTP 最小半径设为 10
 /tpc config xaero syncIntervalSeconds 10   # Xaero 同步间隔设为 10 秒
 ```
 

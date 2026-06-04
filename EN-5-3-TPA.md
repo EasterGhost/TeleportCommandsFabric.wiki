@@ -18,7 +18,9 @@ TPA is designed for immediate needs like "I want to go to someone" or "ask someo
 /tpa <player>
 /tpahere <player>
 /tpaaccept <player>
+/tpaaccept <player> <requestId>
 /tpadeny <player>
+/tpadeny <player> <requestId>
 ```
 
 ## Related Config
