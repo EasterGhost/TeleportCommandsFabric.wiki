@@ -12,8 +12,6 @@
 /tpc enable/disable <module>
 ```
 
-`/teleportcommands enable/disable <module>` still works as a compatibility alias.
-
 当前可用的模块名如下：
 
 - `back`

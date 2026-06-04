@@ -134,5 +134,4 @@ Controls the autosave rhythm for storage data.
 ## How Changes Take Effect
 
 When changed via admin commands, config is saved immediately.  
-If you edit file manually, run `/tpc reload` to apply. `/teleportcommands reload` still works as a compatibility alias.
-
+If you edit file manually, run `/tpc reload` to apply.

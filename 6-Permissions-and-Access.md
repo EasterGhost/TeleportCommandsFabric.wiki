@@ -19,7 +19,6 @@
 
 需要管理员权限的命令：
 
-- `/teleportcommands ...`
 - `/tpc ...`
 - `/setwarp`
 - `/delwarp`

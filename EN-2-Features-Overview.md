@@ -12,7 +12,7 @@ Functionally, TeleportCommandsFabric can be viewed as three parts.
 
 The first part is player-facing teleport capability: `back` handles death return, `home` handles personal homes, `tpa` handles player-to-player requests, `warp` provides shared server points, `worldspawn` returns players to a configured world spawn, and `rtp` provides random teleport. These form the core of the mod.
 
-The second part is the admin control surface. Admins can use `/tpc` to enable/disable modules, reload config, and modify common runtime values directly. `/teleportcommands` remains as a compatibility alias.
+The second part is the admin control surface. Admins can use `/tpc` to enable/disable modules, reload config, and modify common runtime values directly.
 
 The third part is Xaero integration. Existing server `warp` data and each player’s `home` data can be synced into map waypoints so players can view and use locations more directly in Xaero.
 

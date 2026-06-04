@@ -25,8 +25,6 @@ As admin, run:
 /tpc config teleporting cooldown 0
 ```
 
-`/teleportcommands` still works as a compatibility alias, but `/tpc` is now the preferred admin entry.
-
 This confirms two things: admin commands are registered correctly, and global teleport delay/cooldown can be adjusted. Setting both to `0` makes module validation easier.
 
 Then test with a normal player account:
@@ -109,4 +107,3 @@ This is not the only valid setup, but it is a solid starting point. If your serv
 1. [2 Features Overview](EN-2-Features-Overview) to understand module relationships.
 2. [3 Commands and Configuration](EN-3-Commands) to confirm what players/admins will use.
 3. [4 Configuration File](EN-4-Configuration) to tune values for your server.
-

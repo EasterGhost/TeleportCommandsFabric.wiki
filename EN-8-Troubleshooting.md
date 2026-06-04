@@ -4,7 +4,7 @@
 
 ## Command Unavailable
 
-First check if the module is disabled. Use `/tpc enable <module>` if needed. `/teleportcommands` still works as a compatibility alias. Then verify sender permission and command spelling (for example `worldspawn` vs `rtp`).
+First check if the module is disabled. Use `/tpc enable <module>` if needed. Then verify sender permission and command spelling (for example `worldspawn` vs `rtp`).
 
 ## Config Changes Not Taking Effect
 

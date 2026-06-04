@@ -2,7 +2,7 @@
 
 <p><strong><a href="3-Commands">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
 
-This page is mainly for quick command lookup. Players mostly use teleport and personal-management commands. Administrators can additionally use `/tpc` for module and config control. `/teleportcommands` remains as a compatibility alias.
+This page is mainly for quick command lookup. Players mostly use teleport and personal-management commands. Administrators can additionally use `/tpc` for module and config control.
 
 ## Player Teleport Commands
 

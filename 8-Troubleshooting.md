@@ -4,7 +4,7 @@
 
 ## 命令不可用
 
-先检查模块是否被禁用，例如使用 `/tpc enable <module>` 重新启用；再确认自己是否有对应权限，并检查命令拼写是否正确，例如 `worldspawn` 和 `rtp`。`/teleportcommands` 仍然兼容可用。
+先检查模块是否被禁用，例如使用 `/tpc enable <module>` 重新启用；再确认自己是否有对应权限，并检查命令拼写是否正确，例如 `worldspawn` 和 `rtp`。
 
 ## 配置改了没效果
 
