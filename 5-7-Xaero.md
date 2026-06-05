@@ -14,7 +14,6 @@
 /tpc config xaero syncIntervalSeconds <seconds>
 /maphome <name> <true|false>
 /mapwarp <name> <true|false>
-/gwarpmap
 /gwarpmap <name> <true|false>
 ```
 
@@ -42,7 +41,7 @@
 
 在交互层面，对 TeleportCommands 标记过的航点，地图中的传送操作会优先路由回对应的 `home` / `warp` 命令；删除这些同步航点时，也会更倾向于解释成可见性切换，而不是直接删除服务端数据。死亡航点在合适的路径下也可以直接衔接到 `/back death`。
 
-如果你只想在自己地图里临时隐藏某个点位，可以使用 `/maphome` 或 `/mapwarp`。如果你是管理员，想决定某个 warp 是否还应该作为公共航点同步给所有玩家，则应使用 `/gwarpmap`。这两个层级分别对应“个人可见性”和“全局可见性”。
+如果你只想在自己地图里临时隐藏某个点位，可以使用 `/maphome` 或 `/mapwarp`。如果你是管理员，想决定某个 warp 是否还应该作为公共航点同步给所有玩家，则应使用 `/gwarpmap <name> <true|false>`，也可以在 `/warps` 页面中直接操作。
 
 **应当注意以下三点：**
 

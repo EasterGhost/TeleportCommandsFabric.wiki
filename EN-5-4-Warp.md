@@ -25,21 +25,20 @@ When a server wants a stable public teleport network, `warp` is usually the best
 /renamewarp <name> <newName>
 /updatewarp <name>
 /mapwarp <name> <true|false>
-/gwarpmap
 /gwarpmap <name> <true|false>
 ```
 
 ## Related Config
 
-Mainly related: `warp.enabled`, `warp.maximum`, `warp.deleteInvalid`, `teleporting.delay`, `teleporting.cooldown`.
+Mainly related: `warp.enabled`, `warp.maximum`, `warp.deleteInvalid`, `teleporting.delay`, `teleporting.cooldown`, `teleporting.preloadEnabled`, `teleporting.defaultSafetyCheck`.
 
 ## Behavior Notes
 
 `warp.maximum=0` means unlimited warps. `/setwarp`, `/delwarp`, `/renamewarp`, and `/updatewarp` are admin maintenance commands. With `warp.deleteInvalid=true`, invalid warps are auto-cleaned during storage load.
 
-When players run `/warp`, global delay/cooldown still applies. This module includes teleport behavior and content lifecycle (naming, rename, delete, in-place update, invalid cleanup). `/warps` now supports paginated display and optional dimension filtering. The filter accepts raw world ids and the short aliases `overworld`, `nether`, and `end`.
+When players run `/warp`, global delay/cooldown still applies. The default target safety behavior is controlled by `teleporting.defaultSafetyCheck`, but target safety checks only run when target preloading is enabled. This module includes teleport behavior and content lifecycle (naming, rename, delete, in-place update, invalid cleanup). `/warps` now supports paginated display, filtering, and sorting. The dimension filter accepts raw world ids and the short aliases `overworld`, `nether`, and `end`.
 
-If Xaero integration is enabled, `/mapwarp` controls whether the current player keeps seeing one specific warp on their own map, while `/gwarpmap` controls whether that warp should continue syncing as a public waypoint for everyone.
+If Xaero integration is enabled, `/mapwarp` controls whether the current player keeps seeing one specific warp on their own map, while `/gwarpmap <name> <true|false>` directly controls whether that warp should continue syncing as a public waypoint for everyone. Admins can also view and toggle global map visibility from the `/warps` page.
 
 ## Important Caveats
 

@@ -54,12 +54,15 @@ The following matches the current generated defaults and works as a practical ba
 
 ```json
 {
-  "version": 2,
+  "version": 3,
+  "debugEnabled": false,
   "teleporting": {
     "delay": 0,
     "cooldown": 3,
     "preloadEnabled": false,
-    "preloadRadiusChunks": 1
+    "preloadRadiusChunks": 1,
+    "defaultSafetyCheck": false,
+    "teleportEffects": true
   },
   "back": {
     "enabled": true,
@@ -68,7 +71,8 @@ The following matches the current generated defaults and works as a practical ba
   "home": {
     "enabled": true,
     "playerMaximum": 10,
-    "deleteInvalid": false
+    "deleteInvalid": false,
+    "temporaryHomeTtlSeconds": 604800
   },
   "tpa": {
     "enabled": true,
@@ -85,7 +89,8 @@ The following matches the current generated defaults and works as a practical ba
   },
   "rtp": {
     "enabled": true,
-    "radius": 32
+    "maxRadius": 32,
+    "minRadius": 4
   },
   "xaero": {
     "enabled": true,
@@ -100,7 +105,7 @@ The following matches the current generated defaults and works as a practical ba
 }
 ```
 
-This is not the only valid setup, but it is a solid starting point. If your server wants stricter pacing, raise `delay`/`cooldown`; if you want smoother destination chunk loading, enable `preloadEnabled` and tune `preloadRadiusChunks`.
+This is not the only valid setup, but it is a solid starting point. If your server wants stricter pacing, raise `delay`/`cooldown`; if you want smoother destination chunk loading, enable `preloadEnabled` and tune `preloadRadiusChunks`. The default target teleport safety check is controlled by `defaultSafetyCheck` and only runs when target preloading is enabled; RTP uses its own independent random-destination safety logic.
 
 ## What to Read Next
 

@@ -32,13 +32,13 @@ If the server supports long-term fixed locations such as bases, farms, shops, or
 
 ## Related Config
 
-Mainly related: `home.enabled`, `home.playerMaximum`, `home.temporaryHomeTtlSeconds`, `home.deleteInvalid`, `teleporting.delay`, `teleporting.cooldown`.
+Mainly related: `home.enabled`, `home.playerMaximum`, `home.temporaryHomeTtlSeconds`, `home.deleteInvalid`, `teleporting.delay`, `teleporting.cooldown`, `teleporting.preloadEnabled`, `teleporting.defaultSafetyCheck`.
 
 ## Behavior Notes
 
 When `/home` is called without a name, default home is used. `home.playerMaximum` limits how many homes one player can store. With `home.deleteInvalid=true`, invalid homes are cleaned during storage load.
 
-Beyond teleport itself, this module includes complete management operations: rename, delete, default assignment, updating an existing home to the current location, and paginated list display with optional dimension filtering. The dimension filter accepts raw world ids such as `minecraft:overworld`, plus the short aliases `overworld`, `nether`, and `end`. Actual teleport execution still follows global `delay` and `cooldown`.
+Beyond teleport itself, this module includes complete management operations: rename, delete, default assignment, updating an existing home to the current location, and paginated list display with filtering and sorting. The dimension filter accepts raw world ids such as `minecraft:overworld`, plus the short aliases `overworld`, `nether`, and `end`. Actual teleport execution still follows global `delay` and `cooldown`. The default target safety behavior is controlled by `teleporting.defaultSafetyCheck`, but target safety checks only run when target preloading is enabled.
 
 If Xaero integration is enabled, `/maphome <name> <true|false>` can also control whether one specific home remains visible on the current player's own map. This does not delete the home and does not affect other players.
 

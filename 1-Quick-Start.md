@@ -54,12 +54,15 @@
 
 ```json
 {
-  "version": 2,
+  "version": 3,
+  "debugEnabled": false,
   "teleporting": {
     "delay": 0,
     "cooldown": 3,
     "preloadEnabled": false,
-    "preloadRadiusChunks": 1
+    "preloadRadiusChunks": 1,
+    "defaultSafetyCheck": false,
+    "teleportEffects": true
   },
   "back": {
     "enabled": true,
@@ -68,7 +71,8 @@
   "home": {
     "enabled": true,
     "playerMaximum": 10,
-    "deleteInvalid": false
+    "deleteInvalid": false,
+    "temporaryHomeTtlSeconds": 604800
   },
   "tpa": {
     "enabled": true,
@@ -85,7 +89,8 @@
   },
   "rtp": {
     "enabled": true,
-    "radius": 32
+    "maxRadius": 32,
+    "minRadius": 4
   },
   "xaero": {
     "enabled": true,
@@ -100,7 +105,7 @@
 }
 ```
 
-这份配置并不是唯一合适的选择，但用来起步已经足够。若你的服务器更强调限制和节奏，可以把 `delay` 和 `cooldown` 调高；若希望目标点附近更平滑，也可以启用 `preloadEnabled` 并进一步调整 `preloadRadiusChunks`。
+这份配置并不是唯一合适的选择，但用来起步已经足够。若你的服务器更强调限制和节奏，可以把 `delay` 和 `cooldown` 调高；若希望目标点附近更平滑，也可以启用 `preloadEnabled` 并进一步调整 `preloadRadiusChunks`。目标传送的默认安全检查由 `defaultSafetyCheck` 控制，并且只会在目标预加载开启时执行；RTP 使用独立的随机落点安全检查。
 
 ## 接下来可以看什么
 

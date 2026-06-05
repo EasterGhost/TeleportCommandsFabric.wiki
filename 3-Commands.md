@@ -15,14 +15,16 @@
 /back tp <disableSafetyCheck>
 /home
 /home <name>
+/home <name> <disableSafetyCheck>
 /warp <name>
+/warp <name> <disableSafetyCheck>
 /worldspawn
 /worldspawn <disableSafetyCheck>
 /rtp
 /wild
 ```
 
-`/back` 默认用于回到最近一次死亡点，也可以显式写成 `/back death`。`/back tp` 则用于回到最近一次由 TeleportCommands 触发传送之前的位置。带上 `true` 时会跳过安全检查，通常只在系统提示附近没有安全落点时才需要使用。
+`/back` 默认用于回到最近一次死亡点，也可以显式写成 `/back death`。`/back tp` 则用于回到最近一次由 TeleportCommands 触发传送之前的位置。带上 `true` 时会跳过安全检查，通常只在系统提示附近没有安全落点时才需要使用。目标传送的默认安全检查由 `teleporting.defaultSafetyCheck` 控制；实际执行安全检查还要求 `teleporting.preloadEnabled=true`。
 
 `/home` 用于回到自己的 home。不带名称时，会优先尝试使用默认 home；带名称时，则直接前往指定 home。
 
@@ -53,12 +55,20 @@
 /defaulthome <name>
 /homes
 /homes <page>
-/homes <dimension>
-/homes <page> <dimension>
+/homes filter prefix <letter>
+/homes filter dimension <dimension>
+/homes sort <name|sequence> [asc|desc]
+/homes <page> filter prefix <letter>
+/homes <page> filter dimension <dimension>
+/homes <page> sort <name|sequence> [asc|desc]
 /warps
 /warps <page>
-/warps <dimension>
-/warps <page> <dimension>
+/warps filter prefix <letter>
+/warps filter dimension <dimension>
+/warps sort <name|sequence> [asc|desc]
+/warps <page> filter prefix <letter>
+/warps <page> filter dimension <dimension>
+/warps <page> sort <name|sequence> [asc|desc]
 ```
 
 这一组命令主要用于管理自己的 home，或者查看服务器上已经存在的 warp。
@@ -67,8 +77,8 @@
 `/tmphome` 则是一个临时 home，一定时间后会自动删除（默认是7天）。
 `/delhome`、`/renamehome` 和 `/updatehome` 分别用于删除、重命名和更新已有的 home 位置。
 `/defaulthome` 用来指定 `/home` 在不带参数时应该优先使用哪一个 home。
-`/homes` 用于查看自己当前保存的 home 列表，支持页码参数，也支持按维度过滤。
-`/warps` 则用于查看服务器上可用的公共 warp，同样支持页码参数和维度过滤。
+`/homes` 用于查看自己当前保存的 home 列表，支持页码、按首字母过滤、按维度过滤，以及按名称或添加顺序排序。
+`/warps` 则用于查看服务器上可用的公共 warp，同样支持页码、过滤和排序。
 维度参数既可以直接使用原始世界 ID，例如 `minecraft:overworld`，也可以使用 `overworld`、`nether`、`end` 这类简写别名。
 
 **示例：**
@@ -115,6 +125,8 @@
 ```bash
 /tpc help
 /tpc reload
+/tpc status
+/tpc debug <true|false>
 /tpc enable <module>
 /tpc disable <module>
 ```
@@ -123,6 +135,8 @@
 
 `/tpc help` 用于查看管理员命令帮助。
 `/tpc reload` 用于重新加载配置文件。
+`/tpc status` 用于查看模块状态，并可以快速开关模块。
+`/tpc debug` 用于开启或关闭额外调试日志。
 `/tpc enable` 和 `/tpc disable` 用于控制各个模块的启用状态。
 
 **示例：**
@@ -131,28 +145,33 @@
 /tpc disable tpa   # 关闭 TPA 模块
 /tpc enable xaero  # 启用 Xaero 同步模块
 /tpc reload        # 重新加载配置文件
+/tpc debug true    # 临时开启调试日志
 ```
 
 ## 运行时配置命令
 
 ```bash
-/tpc config teleporting delay <seconds>                # 全局传送延迟
-/tpc config teleporting cooldown <seconds>             # 全局传送冷却
-/tpc config back deleteAfterTeleport <true|false>      # 传送后删除死亡记录
-/tpc config home max <count>                           # 每位玩家最多 home 数量
-/tpc config home deleteInvalid <true|false>            # 是否自动删除无效 home
-/tpc config tpa expireTime <seconds>                   # TPA 请求过期时间
-/tpc config warp max <count>                           # 全局 warp 数量上限
-/tpc config warp deleteInvalid <true|false>            # 是否自动删除无效 warp
-/tpc config worldspawn world <worldId>                 # worldspawn 所在世界
-/tpc config rtp minRadius <blocks>                     # RTP 最小半径
-/tpc config rtp maxRadius <blocks>                     # RTP 最大半径
-/tpc config xaero syncIntervalSeconds <seconds>        # Xaero 同步间隔
+/tpc config teleporting delay <seconds>                 # 全局传送延迟
+/tpc config teleporting cooldown <seconds>              # 全局传送冷却
+/tpc config teleporting preload <true|false>            # 是否预加载目标区块
+/tpc config teleporting preloadRadius <chunks>          # 目标预加载半径
+/tpc config teleporting defaultSafetyCheck <true|false> # 默认是否启用目标安全检查
+/tpc config teleporting effects <true|false>            # 是否播放传送音效和粒子
+/tpc config back deleteAfterTeleport <true|false>       # 传送后删除死亡记录
+/tpc config home max <count>                            # 每位玩家最多 home 数量
+/tpc config home deleteInvalid <true|false>             # 是否自动删除无效 home
+/tpc config tpa expireTime <seconds>                    # TPA 请求过期时间
+/tpc config warp max <count>                            # 全局 warp 数量上限
+/tpc config warp deleteInvalid <true|false>             # 是否自动删除无效 warp
+/tpc config worldspawn world <worldId>                  # worldspawn 所在世界
+/tpc config rtp minRadius <blocks>                      # RTP 最小半径
+/tpc config rtp maxRadius <blocks>                      # RTP 最大半径
+/tpc config xaero syncIntervalSeconds <seconds>         # Xaero 同步间隔
 ```
 
 这些命令会直接修改当前配置，并把结果写回配置文件。对于大多数日常调整来说，优先使用这里的命令会比手动修改 JSON 更方便。
 
-`teleporting` 这一组主要控制全局传送延迟和冷却。
+`teleporting` 这一组主要控制全局传送延迟、冷却、目标预加载、目标安全检查默认值和传送效果。
 `back`、`home`、`tpa`、`warp`、`worldspawn`、`rtp` 和 `xaero` 这一组则分别对应各模块最常用的运行参数。
 
 **示例：**
@@ -160,6 +179,8 @@
 ```bash
 /tpc config teleporting delay 3            # 全局传送延迟设为 3 秒
 /tpc config teleporting cooldown 10        # 全局传送冷却设为 10 秒
+/tpc config teleporting preload true       # 开启目标区块预加载
+/tpc config teleporting defaultSafetyCheck true # 默认启用目标安全检查
 /tpc config home max 5                     # 每位玩家最多 5 个 home
 /tpc config rtp maxRadius 100              # RTP 最大半径设为 100
 /tpc config rtp minRadius 10               # RTP 最小半径设为 10
@@ -196,20 +217,18 @@
 ```bash
 /maphome <name> <true|false>
 /mapwarp <name> <true|false>
-/gwarpmap
 /gwarpmap <name> <true|false>
 ```
 
 `/maphome` 用于控制某个 home 是否在当前玩家自己的 Xaero 地图中显示。
 `/mapwarp` 用于控制某个 warp 是否在当前玩家自己的 Xaero 地图中显示。
-`/gwarpmap` 用于查看和调整 warp 的全局地图可见性，这会影响它是否继续作为公共航点同步给玩家。
+`/gwarpmap` 用于直接调整某个 warp 的全局地图可见性，这会影响它是否继续作为公共航点同步给玩家。全局可见性列表现在通过 `/warps` 页面中的管理员控制项查看和操作。
 
 **示例：**
 
 ```bash
 /maphome base false       # 在自己的地图上隐藏 home“base”
 /mapwarp market false     # 在自己的地图上隐藏 warp“market”
-/gwarpmap                 # 查看全局 warp 地图可见性列表
 /gwarpmap market true     # 让 warp“market”重新作为公共航点同步
 ```
 

@@ -14,7 +14,6 @@ This module syncs server-side `warp` data and each player’s `home` data into X
 /tpc config xaero syncIntervalSeconds <seconds>
 /maphome <name> <true|false>
 /mapwarp <name> <true|false>
-/gwarpmap
 /gwarpmap <name> <true|false>
 ```
 
@@ -42,7 +41,7 @@ By default, both `warpSetName` and `homeSetName` use `Default`, which means the 
 
 At this point, the module is not only about showing waypoints. For TeleportCommands-tagged waypoints, map teleport actions are routed back into the corresponding `home` / `warp` command flow whenever possible. Deleting those synced waypoints is also interpreted more like a visibility change than a server-side data deletion. Death waypoint teleport can also bridge directly into `/back death` on the supported path.
 
-If you only want to hide one point on your own map, use `/maphome` or `/mapwarp`. If you are an admin and want to decide whether a warp should continue syncing as a public waypoint for everyone, use `/gwarpmap`. These represent per-player visibility and global visibility, respectively.
+If you only want to hide one point on your own map, use `/maphome` or `/mapwarp`. If you are an admin and want to decide whether a warp should continue syncing as a public waypoint for everyone, use `/gwarpmap <name> <true|false>` or the admin controls in `/warps`. These represent per-player visibility and global visibility, respectively.
 
 Focus on these points:
 
@@ -65,4 +64,3 @@ Server-side teleport commands work regardless of client mods installed. The tabl
 | Troubleshooting scope | Focus on server commands and config | Also confirm client mod is loaded | Also check Xaero install, `xaero` module switch, and `syncIntervalSeconds` |
 
 If you prefer pure commands, skip the client mod. If you want smoother command operation, install the client mod. If you also want waypoint visualization and map integration, use the full combination.
-

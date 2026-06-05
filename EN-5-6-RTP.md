@@ -27,7 +27,7 @@ Mainly related: `rtp.enabled`, `rtp.maxRadius`, `rtp.minRadius`, `teleporting.de
 
 `/wild` is an alias of `/rtp`. `rtp.maxRadius` and `rtp.minRadius` together define the search range. Both must be at least `1`. If no usable target can be found after attempts, command fails.
 
-Random teleport is not "pick any point and go". It searches for standable/safe locations in allowed range. More complex terrain or stricter constraints generally increase failure probability. Actual teleport execution still follows global delay/cooldown.
+Random teleport is not "pick any point and go". It searches for standable/safe locations in allowed range. More complex terrain or stricter constraints generally increase failure probability. Actual teleport execution still follows global delay/cooldown. RTP uses its own random-destination safety logic and is not affected by `teleporting.defaultSafetyCheck` or the target teleport preload switch.
 
 ## Important Caveats
 

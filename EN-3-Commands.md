@@ -15,14 +15,16 @@ This page is mainly for quick command lookup. Players mostly use teleport and pe
 /back tp <disableSafetyCheck>
 /home
 /home <name>
+/home <name> <disableSafetyCheck>
 /warp <name>
+/warp <name> <disableSafetyCheck>
 /worldspawn
 /worldspawn <disableSafetyCheck>
 /rtp
 /wild
 ```
 
-`/back` defaults to the latest death location and can also be written explicitly as `/back death`. `/back tp` returns to the location recorded before the most recent TeleportCommands-driven teleport. With `true`, safety checks are skipped; this is usually only needed when no safe nearby landing point is found.
+`/back` defaults to the latest death location and can also be written explicitly as `/back death`. `/back tp` returns to the location recorded before the most recent TeleportCommands-driven teleport. With `true`, safety checks are skipped; this is usually only needed when no safe nearby landing point is found. The default target-teleport safety behavior is controlled by `teleporting.defaultSafetyCheck`; safety checks only run when `teleporting.preloadEnabled=true`.
 
 `/home` teleports to the player’s home. Without a name, it tries the default home first. With a name, it goes to that specific home.
 
@@ -53,12 +55,20 @@ Examples:
 /defaulthome <name>
 /homes
 /homes <page>
-/homes <dimension>
-/homes <page> <dimension>
+/homes filter prefix <letter>
+/homes filter dimension <dimension>
+/homes sort <name|sequence> [asc|desc]
+/homes <page> filter prefix <letter>
+/homes <page> filter dimension <dimension>
+/homes <page> sort <name|sequence> [asc|desc]
 /warps
 /warps <page>
-/warps <dimension>
-/warps <page> <dimension>
+/warps filter prefix <letter>
+/warps filter dimension <dimension>
+/warps sort <name|sequence> [asc|desc]
+/warps <page> filter prefix <letter>
+/warps <page> filter dimension <dimension>
+/warps <page> sort <name|sequence> [asc|desc]
 ```
 
 These commands are mainly for personal home management and listing available server warps.
@@ -67,8 +77,8 @@ These commands are mainly for personal home management and listing available ser
 `/tmphome` creates a temporary home that is automatically removed after a set time (default 7 days).  
 `/delhome`, `/renamehome`, and `/updatehome` delete, rename, or move an existing home to the current position.  
 `/defaulthome` sets which home `/home` should use by default when no argument is provided.  
-`/homes` lists current player homes and supports both page selection and dimension filtering.  
-`/warps` lists currently available global warps and also supports page selection and dimension filtering.
+`/homes` lists current player homes and supports page selection, prefix filtering, dimension filtering, and sorting by name or creation sequence.  
+`/warps` lists currently available global warps and supports the same page/filter/sort flow.
 For the dimension argument, you can use a raw world id such as `minecraft:overworld`, or the short aliases `overworld`, `nether`, and `end`.
 
 Examples:
@@ -115,6 +125,8 @@ Examples:
 ```bash
 /tpc help
 /tpc reload
+/tpc status
+/tpc debug <true|false>
 /tpc enable <module>
 /tpc disable <module>
 ```
@@ -123,6 +135,8 @@ This group is for help, reload, and module toggling. These operate at server sco
 
 `/tpc help` shows administrator command help.
 `/tpc reload` reloads the config file.
+`/tpc status` shows module status and provides quick module toggles.
+`/tpc debug` toggles extra diagnostic logging.
 `/tpc enable` and `/tpc disable` control whether individual modules are available.
 
 Examples:
@@ -131,6 +145,7 @@ Examples:
 /tpc disable tpa
 /tpc enable xaero
 /tpc reload
+/tpc debug true
 ```
 
 ## Runtime Configuration Commands
@@ -138,6 +153,10 @@ Examples:
 ```bash
 /tpc config teleporting delay <seconds>
 /tpc config teleporting cooldown <seconds>
+/tpc config teleporting preload <true|false>
+/tpc config teleporting preloadRadius <chunks>
+/tpc config teleporting defaultSafetyCheck <true|false>
+/tpc config teleporting effects <true|false>
 /tpc config back deleteAfterTeleport <true|false>
 /tpc config home max <count>
 /tpc config home deleteInvalid <true|false>
@@ -152,7 +171,7 @@ Examples:
 
 These commands update runtime values and write back to config file. For most daily adjustments, they are more convenient than manual JSON edits.
 
-`teleporting` covers global delay and cooldown.
+`teleporting` covers global delay, cooldown, target preloading, default target safety behavior, and teleport effects.
 `back`, `home`, `tpa`, `warp`, `worldspawn`, `rtp`, and `xaero` each cover the most commonly used parameters for their respective modules.
 
 Examples:
@@ -160,6 +179,8 @@ Examples:
 ```bash
 /tpc config teleporting delay 3
 /tpc config teleporting cooldown 10
+/tpc config teleporting preload true
+/tpc config teleporting defaultSafetyCheck true
 /tpc config home max 5
 /tpc config rtp maxRadius 100
 /tpc config rtp minRadius 10
@@ -196,20 +217,18 @@ Examples:
 ```bash
 /maphome <name> <true|false>
 /mapwarp <name> <true|false>
-/gwarpmap
 /gwarpmap <name> <true|false>
 ```
 
 `/maphome` controls whether a synced home remains visible on the current player's Xaero map.  
 `/mapwarp` does the same for a synced warp on the current player's map.  
-`/gwarpmap` lists and changes global map visibility for warps, which controls whether a warp should continue to sync as a public waypoint.
+`/gwarpmap` directly changes global map visibility for one warp, which controls whether that warp should continue to sync as a public waypoint. Global visibility can also be viewed and operated from the admin controls in `/warps`.
 
 Examples:
 
 ```bash
 /maphome base false
 /mapwarp market false
-/gwarpmap
 /gwarpmap market true
 ```
 

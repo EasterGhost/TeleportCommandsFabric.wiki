@@ -11,11 +11,13 @@ This page explains config structure and what common fields control. For daily on
 ```json
 {
   "version": 3,
+  "debugEnabled": false,
   "teleporting": {
     "delay": 0,
     "cooldown": 3,
     "preloadEnabled": false,
     "preloadRadiusChunks": 1,
+    "defaultSafetyCheck": false,
     "teleportEffects": true
   },
   "back": {
@@ -61,6 +63,10 @@ This page explains config structure and what common fields control. For daily on
 
 ## Field Notes
 
+### Root
+
+`debugEnabled`: controls extra debug log output. It is disabled by default. Use `/tpc debug true` while troubleshooting and `/tpc debug false` afterwards.
+
 ### `teleporting`
 
 This section acts as global teleport behavior for most command paths.
@@ -72,6 +78,9 @@ This section acts as global teleport behavior for most command paths.
 `teleporting.preloadEnabled`: whether destination chunks should be briefly preloaded before final teleport execution.
 
 `teleporting.preloadRadiusChunks`: square chunk radius used when preload is enabled. `0` means only the destination chunk is preloaded.  
+
+`teleporting.defaultSafetyCheck`: default target-teleport safety behavior when no explicit `<disableSafetyCheck>` argument is provided. Target teleport safety checks only run when `teleporting.preloadEnabled=true`; if target preloading is disabled, known-target teleports such as home, warp, back, and worldspawn use the original target directly. RTP uses its own random-destination safety logic and is not affected by this option.
+
 `teleporting.teleportEffects`: whether to play particle effects and enderman sound on teleport.
 
 ### `back`

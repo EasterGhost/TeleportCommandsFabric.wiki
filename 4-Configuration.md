@@ -11,11 +11,13 @@
 ```json
 {
   "version": 3,
+  "debugEnabled": false,
   "teleporting": {
     "delay": 0,
     "cooldown": 3,
     "preloadEnabled": false,
     "preloadRadiusChunks": 1,
+    "defaultSafetyCheck": false,
     "teleportEffects": true
   },
   "back": {
@@ -61,6 +63,10 @@
 
 ## 字段说明
 
+### 根配置
+
+`debugEnabled` 控制是否输出额外调试日志。默认关闭；排查问题时可以通过 `/tpc debug true` 临时开启，结束后再用 `/tpc debug false` 关闭。
+
 ### `teleporting`
 
 这一组配置会影响大多数真正执行传送的位置跳转，因此可以把它理解成全局传送规则。
@@ -72,6 +78,8 @@
 `teleporting.preloadEnabled` 用来决定真正执行传送前，是否先短暂预加载目标区块。默认关闭更偏向轻量和稳定；开启后通常能改善目标点附近的落地体验。
 
 `teleporting.preloadRadiusChunks` 表示开启预加载后，以目标点为中心额外预加载多少圈区块。设为 `0` 时只处理目标区块本身。
+
+`teleporting.defaultSafetyCheck` 控制目标传送命令在没有显式传入 `<disableSafetyCheck>` 参数时，默认是否尝试寻找附近安全落点。需要注意的是，目标传送安全检查只会在 `teleporting.preloadEnabled=true` 时执行；如果关闭目标预加载，home、warp、back、worldspawn 这类已知目标传送会直接使用原目标点。RTP 使用自己的随机落点安全检查，不受这个选项影响。
 
 `teleporting.teleportEffects` 控制传送时是否播放粒子效果和末影人音效。关闭后传送将完全静默。
 

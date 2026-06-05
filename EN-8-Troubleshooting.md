@@ -11,6 +11,10 @@ First check if the module is disabled. Use `/tpc enable <module>` if needed. The
 If config file was edited manually, run `/tpc reload`.  
 If values were changed via admin commands, they are usually saved immediately and no extra reload is needed. Also confirm JSON itself is valid.
 
+## Need More Logs
+
+When troubleshooting intermittent issues, temporarily run `/tpc debug true` to enable extra diagnostic logs. After reproducing the issue and collecting logs, run `/tpc debug false` to avoid long-term diagnostic noise.
+
 ## `/back` Fails
 
 `/back` defaults to the latest death location, and that record is cleared after server restart. Also, if target is unsafe and safety check is not bypassed, teleport can fail. If you recently used `home`, `warp`, `worldspawn`, or `rtp`, try `/back tp` as well.
