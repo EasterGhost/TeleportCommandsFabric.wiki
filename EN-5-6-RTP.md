@@ -29,6 +29,12 @@ Mainly related: `rtp.enabled`, `rtp.maxRadius`, `rtp.minRadius`, `teleporting.de
 
 Random teleport is not "pick any point and go". It searches for standable/safe locations in allowed range. More complex terrain or stricter constraints generally increase failure probability. Actual teleport execution still follows global delay/cooldown. RTP uses its own random-destination safety logic and is not affected by `teleporting.defaultSafetyCheck` or the target teleport preload switch.
 
+## Why the Maximum Radius Is Capped at 128
+
+`rtp.maxRadius` has a hard upper limit of `128`. This is intentionally conservative: RTP reads block data around random candidate positions and checks whether each candidate is safe. A much larger radius is more likely to push checks into areas around the player that are not actually prepared, increasing hidden chunk-loading risk and main-thread pressure. If the parallel RTP path is triggered, chunk loading while the main thread is blocked may cause a deadlock. Therefore, if your server simulation distance is less than or equal to `5`, manually lower the RTP maximum radius to avoid this issue.
+
+If you want wider spread, consider server load distance, player location, and terrain first instead of simply raising radius. The current cap keeps random teleport behavior within a controlled range.
+
 ## Important Caveats
 
 If players often report `/rtp` failure, first check whether `rtp.maxRadius` and `rtp.minRadius` are set appropriately or unreasonable. In extreme terrain/restricted environments, finding valid points is naturally harder.

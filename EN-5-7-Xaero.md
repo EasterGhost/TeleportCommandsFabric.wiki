@@ -17,6 +17,18 @@ This module syncs server-side `warp` data and each player’s `home` data into X
 /gwarpmap <name> <true|false>
 ```
 
+## Required Client Components
+
+Base teleport commands do not require anything on the client. Xaero integration only enhances the experience when the client also has the matching map environment.
+
+Recommended client setup:
+
+- TeleportCommandsFabric client mod.
+- Xaero's Minimap.
+- Xaero's World Map.
+
+With server-side installation only, commands such as `home` and `warp` still work, but map waypoint display, map interaction teleporting, and synced waypoint deletion mapping are not available. If Xaero-related dependencies are required by the map mods, follow the launcher or log message.
+
 ## Configuration
 
 This config group controls the global switch, sync interval, persistence behavior, and display names for warp/home sets. Current config shape:
@@ -58,7 +70,7 @@ Server-side teleport commands work regardless of client mods installed. The tabl
 | Scenario | No Client Mod | Client Mod Only | Client Mod + Xaero |
 | --- | --- | --- | --- |
 | Home and warp teleport | Stable via `/home`, `/warp` | Same | Same, plus waypoints visible on map |
-| Command execution feel | Standard vanilla flow | Trusted teleport commands skip confirmation | Same as middle |
+| Command execution feel | Standard vanilla flow | Smoother sending for some clickable commands | Same as middle |
 | Point awareness | Relies on command names and chat hints | Still command-driven | Map helps quickly recognize point relationships |
 | Daily travel | Often requires re-querying or memorizing names | Command operations smoother | Map targeting more direct, round-trip more efficient |
 | Troubleshooting scope | Focus on server commands and config | Also confirm client mod is loaded | Also check Xaero install, `xaero` module switch, and `syncIntervalSeconds` |

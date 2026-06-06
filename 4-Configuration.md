@@ -75,7 +75,7 @@
 
 `teleporting.cooldown` 表示玩家完成一次传送后，需要等待多久才能再次发起下一次传送。它同样是全局共享的。设为 `0` 时表示不启用冷却；如果设置较大，玩家会明显感觉到传送节奏被限制。
 
-`teleporting.preloadEnabled` 用来决定真正执行传送前，是否先短暂预加载目标区块。默认关闭更偏向轻量和稳定；开启后通常能改善目标点附近的落地体验。
+`teleporting.preloadEnabled` 用来决定真正执行传送前，是否先短暂预加载目标区块。默认关闭更偏向轻量和稳定；开启后通常能改善目标点附近的落地体验。同时，已知目标传送的安全检查依赖此选项。为了避免并发安全检查读取未预加载区域并触发额外区块加载导致死锁，`preloadEnabled=false` 时，`home`、`warp`、`back`、`worldspawn` 的安全落点搜索不会执行。
 
 `teleporting.preloadRadiusChunks` 表示开启预加载后，以目标点为中心额外预加载多少圈区块。设为 `0` 时只处理目标区块本身。
 
@@ -143,7 +143,7 @@
 
 `xaero.enabled` 是 Xaero 同步的总开关。关闭后，服务端不会继续处理对应的同步逻辑。
 
-`xaero.syncIntervalSeconds` 控制服务端的周期同步节奏。数值越大，同步看起来越慢；设为 `0` 时，会关闭服务端的周期同步。客户端请求节流是另一套独立逻辑，不直接等同于这里的值。
+`xaero.syncIntervalSeconds` 控制服务端的周期同步节奏。数值越大，同步看起来越慢；数值越小，同步越频繁。当前最小值为 `1` 秒。客户端请求节流是另一套独立逻辑，不直接等同于这里的值。
 
 `xaero.persistWaypointSets` 用来决定同步出来的航点集是否保留在 Xaero 里。这个值主要影响客户端地图上这些数据的呈现方式。
 
@@ -156,6 +156,39 @@
 这一组配置控制存储文件的自动保存节奏。
 
 `storage.autoSaveIntervalSeconds` 表示服务端在数据被标记为已修改后，最多隔多久执行一次自动保存。它不会改变命令本身的行为，但会影响运行时数据写回磁盘的频率。当前实现会把这个值限制在 `1` 到 `300` 秒之间。
+
+## 命令行为与配置影响
+
+这张表用于快速判断常见命令受哪些全局配置影响。具体权限仍以服务器权限系统和命令注册为准。
+
+| 命令类型                                                                       | 使用者         | delay/cooldown       | 安全检查                                                 | 备注                                              |
+| ------------------------------------------------------------------------------ | -------------- | -------------------- | -------------------------------------------------------- | ------------------------------------------------- |
+| `/home`、`/warp`、`/back`、`/worldspawn`                               | 玩家           | 受影响               | 受 `defaultSafetyCheck` 和 `preloadEnabled` 共同控制 | `<disableSafetyCheck>` 只影响这一类已知目标传送 |
+| `/rtp`、`/wild`                                                            | 玩家           | 受影响               | 使用 RTP 独立安全检查                                    | 不受 `defaultSafetyCheck` 和目标预加载开关影响  |
+| `/tpa`、`/tpahere`、`/tpaaccept`                                         | 玩家           | 接受后执行阶段受影响 | 不走已知目标安全搜索                                     | 请求、接受、过期逻辑由 TPA 模块管理               |
+| `/sethome`、`/delhome`、`/renamehome`、`/updatehome`、`/defaulthome` | 玩家           | 不适用               | 不适用                                                   | 数据管理命令，不直接执行传送                      |
+| `/setwarp`、`/delwarp`、`/renamewarp`、`/updatewarp`、`/gwarpmap`    | 管理员         | 不适用               | 不适用                                                   | 公共 warp 管理命令                                |
+| `/tpc ...`                                                                   | 管理员或控制台 | 不适用               | 不适用                                                   | 管理模块、配置和调试日志                          |
+
+## 调参建议
+
+通常可以放心调整：
+
+- `teleporting.delay`
+- `teleporting.cooldown`
+- `home.playerMaximum`
+- `home.temporaryHomeTtlSeconds`
+- `tpa.requestExpireTime`
+- `warp.maximum`
+
+需要谨慎调整：
+
+- `teleporting.preloadEnabled`：开启后会让已知目标传送在执行前保留目标区块，可能改善落地体验，也会增加额外工作，并影响安全检查。
+- `teleporting.preloadRadiusChunks`：半径越大，预加载区块越多。一般不建议大幅提高。
+- `teleporting.defaultSafetyCheck`：只是默认值，玩家仍可以通过 `<disableSafetyCheck>` 参数覆盖本次传送行为。只有在 `preloadEnabled=true` 时才会触发已知目标安全搜索。
+- `rtp.maxRadius`：上限硬编码为 `128`，不建议为了“更随机”盲目拉大随机范围。
+- `xaero.syncIntervalSeconds`：越小同步越频繁；当前最小值为 `1` 秒。不要在没有实际同步延迟问题时调得过低。
+- `storage.autoSaveIntervalSeconds`：过小会增加保存频率，过大则会延后脏数据写回。
 
 ## 生效方式
 

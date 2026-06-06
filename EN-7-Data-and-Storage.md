@@ -20,6 +20,18 @@ As of v2.0, NBT format is used, stored under `TeleportCommands/` in the world sa
 
 When upgrading from an older version for the first time, `storage.json` is automatically migrated to the new format above, and the old file is renamed to `storage.json.bak`.
 
+## Backup Recommendations
+
+Before upgrading or making large config changes, stop the server cleanly and back up:
+
+- `config/teleport_commands.json`
+- `TeleportCommands/` under the world save directory
+- If legacy file still exists: `TeleportCommands/storage.json` under the world save directory
+
+`global.dat` and `player/<UUID>.dat` are the primary home/warp data for the new TPC storage system and should be treated as most important. `recorded_locations.dat` stores death points and previous-teleport locations; it is runtime data too, but usually less critical than home/warp data.
+
+If `storage.json.bak` appears after upgrade, it usually means legacy `storage.json` was migrated and archived. If migration fails, do not delete the old file or `.bak`; keep backups and check server logs first.
+
 ## Non-Persistent Data
 
 - Teleport cooldowns and pending teleports are cleared on server startup

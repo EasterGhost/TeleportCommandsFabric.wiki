@@ -23,7 +23,7 @@ Useful when a player needs to recover drops quickly, continue combat, or just co
 
 ## Related Config
 
-Mainly affected by `back.enabled`, `back.deleteAfterTeleport`, `teleporting.delay`, and `teleporting.cooldown`.
+Mainly affected by `back.enabled`, `back.deleteAfterTeleport`, `teleporting.delay`, `teleporting.cooldown`, `teleporting.preloadEnabled`, and `teleporting.defaultSafetyCheck`.
 
 ## Behavior Notes
 
@@ -31,7 +31,7 @@ Without a subcommand, `/back` behaves like `/back death`. `/back tp` uses the lo
 
 The latest death location and previous-teleport location are both runtime-only records stored in memory, so they are cleared after server restart. `deleteAfterTeleport` only affects the death-location record; it does not apply in the same way to `/back tp`.
 
-By default, the system first tries to find a safer nearby landing point. If no safe point is found, player can decide whether to force teleport. This command is also affected by global `delay` and `cooldown`.
+Whether the system tries to find a safer nearby landing point depends on `teleporting.defaultSafetyCheck` and `teleporting.preloadEnabled`. By default, both are disabled, so `/back` uses the recorded location directly. If target preloading and default safety checks are enabled, the system first tries to find a nearby safe landing point. This command is also affected by global `delay` and `cooldown`.
 
 ## Important Caveats
 

@@ -22,6 +22,8 @@ If you only want the high-level structure, keep these three points:
 - Admins mainly interact with module switches and config commands.
 - Xaero integration sits on top of existing teleport data for map display and linkage.
 
+Base teleport functionality is server-side usable. Players can still use `/home`, `/warp`, `/back`, `/tpa`, `/worldspawn`, and `/rtp` without installing this mod or Xaero on the client. Client-side installation only improves command sending, map display, and map interaction; it is not required for base command availability.
+
 ## From the Player Perspective
 
 Players usually do not treat modules as isolated systems. In practice they are a toolbox used together. `home` and `warp` are typically the most stable fixed-point teleports. `tpa` is for temporary grouping. `back` handles death recovery. `worldspawn` and `rtp` are often used for reset, regroup, exploration, or escape.
@@ -57,6 +59,20 @@ This is also why troubleshooting should not focus on one command only. A command
 Xaero integration builds on existing teleport data. The server packages `warp` and `home` into waypoint payloads and syncs them to eligible clients when the module is enabled. Players can then discover common/public points more easily via map UI.
 
 This does not replace base commands. Even without Xaero, `home`/`warp` continue to work. With Xaero enabled, changes are mostly in map visibility and interaction. For detailed switch/interval/behavior settings, see [5.7 Xaero Integration](EN-5-7-Xaero). For architecture-level understanding, this overview is enough.
+
+## Client Installation Strategy
+
+This section compares client-side experience only. It assumes the server has TeleportCommandsFabric installed and relevant modules are configured normally.
+
+| Item | Client without this mod | Client with this mod only | Client with this mod + Xaero map |
+| --- | --- | --- | --- |
+| Server teleport commands | `back`/`home`/`warp`/`tpa`/`worldspawn`/`rtp` all available | Same as left | Same as left |
+| Command execution feel | Standard vanilla flow | Smoother sending for some clickable commands | Same as middle |
+| Location visibility | Mostly command names and chat feedback | Same as left | `home` and `warp` waypoints visible on map |
+| Map interaction | No extra integration | No extra integration | Xaero map can be used for location awareness and interaction |
+| Best fit | Pure server-side command experience | Command-focused gameplay with smoother operation | Map-oriented visibility and multiplayer coordination |
+
+The key distinction is: command availability does not depend on client installation, while interaction quality can improve when the client mod and Xaero are installed.
 
 ## What to Read Next
 

@@ -23,7 +23,7 @@
 
 ## 配置
 
-这个模块主要受 `back.enabled`、`back.deleteAfterTeleport`、`teleporting.delay` 和 `teleporting.cooldown` 影响。
+这个模块主要受 `back.enabled`、`back.deleteAfterTeleport`、`teleporting.delay`、`teleporting.cooldown`、`teleporting.preloadEnabled` 和 `teleporting.defaultSafetyCheck` 影响。
 
 ## 行为说明
 
@@ -31,7 +31,7 @@
 
 死亡点记录和最近一次传送前位置都属于运行时状态，保存在内存中，服务器重启后会清空。`deleteAfterTeleport` 只影响死亡点记录；`/back tp` 使用的上一传送位置不会因为这项配置而被同样删除。
 
-默认情况下，系统会先尝试在目标点附近寻找更安全的落点。如果附近没有合适位置，玩家可以再决定是否强制传送。这个命令也会受到全局 `delay` 和 `cooldown` 的影响。
+是否尝试在目标点附近寻找更安全的落点，取决于 `teleporting.defaultSafetyCheck` 和 `teleporting.preloadEnabled`。当前默认情况下，两者都是关闭的，因此 `/back` 会直接使用记录的位置；如果启用了目标预加载和默认安全检查，系统会先尝试寻找附近安全落点。这个命令也会受到全局 `delay` 和 `cooldown` 的影响。
 
 ## 使用时要注意
 

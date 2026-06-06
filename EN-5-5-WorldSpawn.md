@@ -22,13 +22,13 @@ Useful when the server does not want players to return to "current-dimension spa
 
 ## Related Config
 
-Mainly related: `worldSpawn.enabled`, `worldSpawn.world_id`, `teleporting.delay`, `teleporting.cooldown`.
+Mainly related: `worldSpawn.enabled`, `worldSpawn.world_id`, `teleporting.delay`, `teleporting.cooldown`, `teleporting.preloadEnabled`, and `teleporting.defaultSafetyCheck`.
 
 ## Behavior Notes
 
 If target dimension does not exist, teleport fails. Command parameters can choose whether to skip safety checks.
 
-Normally, the system first tries to find a safer landing point. If none is found, player can force teleport. Actual teleport execution still follows global delay/cooldown.
+Whether the system tries to find a safer landing point depends on `teleporting.defaultSafetyCheck` and `teleporting.preloadEnabled`. By default, both are disabled, so `/worldspawn` uses the target world spawn directly. If target preloading and default safety checks are enabled, the system first tries to find a nearby safe landing point. Actual teleport execution still follows global delay/cooldown.
 
 ## Important Caveats
 

@@ -34,5 +34,9 @@ If this is your first time using the mod, start with [1 Quick Start](EN-1-Quick-
 - [7 Data and Storage](EN-7-Data-and-Storage)
 - [8 Troubleshooting](EN-8-Troubleshooting)
 - [9 FAQ](EN-9-FAQ)
+- [10 Upgrade Notes](EN-10-Upgrade-Notes)
+- [11 Teleport Safety and Preloading](EN-11-Teleport-Safety-and-Preloading)
+- [12 Performance and Concurrency](EN-12-Performance-and-Concurrency)
+- [13 Admin Operations](EN-13-Admin-Operations)
 
 

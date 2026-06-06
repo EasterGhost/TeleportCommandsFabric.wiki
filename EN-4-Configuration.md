@@ -75,7 +75,7 @@ This section acts as global teleport behavior for most command paths.
 
 `teleporting.cooldown`: cooldown after a completed teleport before next teleport can be initiated. Also global. `0` disables cooldown.
 
-`teleporting.preloadEnabled`: whether destination chunks should be briefly preloaded before final teleport execution.
+`teleporting.preloadEnabled`: whether destination chunks should be briefly preloaded before final teleport execution. Known-target teleport safety checks depend on this option. To avoid concurrent safety checks reading non-preloaded areas and triggering extra chunk loading that may cause deadlock, safe-landing search for `home`, `warp`, `back`, and `worldspawn` does not run when `preloadEnabled=false`.
 
 `teleporting.preloadRadiusChunks`: square chunk radius used when preload is enabled. `0` means only the destination chunk is preloaded.  
 
@@ -134,7 +134,7 @@ Controls `/rtp` and `/wild`.
 Controls Xaero integration behavior.
 
 `xaero.enabled`: module switch for sync path.  
-`xaero.syncIntervalSeconds`: server-side periodic sync interval for Xaero-capable players. `0` disables periodic push sync. Client request throttling is handled separately on the client side.  
+`xaero.syncIntervalSeconds`: server-side periodic sync interval for Xaero-capable players. Larger values sync more slowly; smaller values sync more frequently. The current minimum is `1` second. Client request throttling is handled separately on the client side.  
 `xaero.persistWaypointSets`: whether synced sets should be persisted in Xaero.  
 `xaero.warpSetName` / `xaero.homeSetName`: display names for synced waypoint groups. The current default is `Default`, which means the sync uses Xaero's current default waypoint set.
 
@@ -145,6 +145,39 @@ If an older config still uses a blank value, `default`, `current`, or the legacy
 Controls the autosave rhythm for storage data.
 
 `storage.autoSaveIntervalSeconds`: maximum interval between autosaves after runtime data has been marked dirty. It does not change command semantics directly, but it does affect how often in-memory changes are flushed to disk. The current implementation clamps this value between `1` and `300` seconds.
+
+## Command Behavior and Config Impact
+
+Use this table to quickly check which common commands are affected by global teleport settings. Exact permission behavior still depends on server permission setup and command registration.
+
+| Command type | Sender | delay/cooldown | Safety behavior | Notes |
+| --- | --- | --- | --- | --- |
+| `/home`, `/warp`, `/back`, `/worldspawn` | Player | Affected | Controlled by both `defaultSafetyCheck` and `preloadEnabled` | `<disableSafetyCheck>` only affects this known-target teleport group |
+| `/rtp`, `/wild` | Player | Affected | Uses RTP-specific safety checks | Not affected by `defaultSafetyCheck` or target preloading |
+| `/tpa`, `/tpahere`, `/tpaaccept` | Player | Affected during accepted execution | Does not use known-target safety search | Request, accept, and expiration are managed by TPA module |
+| `/sethome`, `/delhome`, `/renamehome`, `/updatehome`, `/defaulthome` | Player | Not applicable | Not applicable | Data management commands; they do not directly teleport |
+| `/setwarp`, `/delwarp`, `/renamewarp`, `/updatewarp`, `/gwarpmap` | Admin | Not applicable | Not applicable | Public warp management commands |
+| `/tpc ...` | Admin or console | Not applicable | Not applicable | Module, config, and debug-log administration |
+
+## Tuning Recommendations
+
+Usually safe to adjust:
+
+- `teleporting.delay`
+- `teleporting.cooldown`
+- `home.playerMaximum`
+- `home.temporaryHomeTtlSeconds`
+- `tpa.requestExpireTime`
+- `warp.maximum`
+
+Adjust carefully:
+
+- `teleporting.preloadEnabled`: keeps target chunks available before known-target teleport execution. It may improve landing experience, but adds extra work and affects safety checks.
+- `teleporting.preloadRadiusChunks`: larger radius holds more chunks. Avoid increasing it without a concrete reason.
+- `teleporting.defaultSafetyCheck`: only the default behavior. Players can still override a single teleport with the `<disableSafetyCheck>` argument. Known-target safety search only runs when `preloadEnabled=true`.
+- `rtp.maxRadius`: capped at `128`; do not increase random range blindly just to make RTP “more random”.
+- `xaero.syncIntervalSeconds`: smaller values sync more frequently; the current minimum is `1` second. Avoid setting it very low unless there is an actual sync-delay problem.
+- `storage.autoSaveIntervalSeconds`: too small increases save frequency; too large delays dirty-data flushes.
 
 ## How Changes Take Effect
 

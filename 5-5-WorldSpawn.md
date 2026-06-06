@@ -22,13 +22,13 @@
 
 ## 配置
 
-主要相关的配置有 `worldSpawn.enabled`、`worldSpawn.world_id`、`teleporting.delay` 和 `teleporting.cooldown`。
+主要相关的配置有 `worldSpawn.enabled`、`worldSpawn.world_id`、`teleporting.delay`、`teleporting.cooldown`、`teleporting.preloadEnabled` 和 `teleporting.defaultSafetyCheck`。
 
 ## 行为说明
 
 如果目标维度不存在，传送会失败。命令参数也可以用来决定是否跳过安全检查。
 
-在正常情况下，系统会先尝试找到一个相对安全的落点；当找不到安全位置时，玩家可以再决定是否强制传送。真正执行传送时，同样会受到全局 `delay` 和 `cooldown` 的影响。
+是否尝试寻找相对安全的落点，取决于 `teleporting.defaultSafetyCheck` 和 `teleporting.preloadEnabled`。当前默认情况下，两者都是关闭的，因此 `/worldspawn` 会直接使用目标世界出生点；如果启用了目标预加载和默认安全检查，系统会先尝试寻找附近安全落点。真正执行传送时，同样会受到全局 `delay` 和 `cooldown` 的影响。
 
 ## 使用时要注意
 
