@@ -36,6 +36,7 @@ Confirm:
 - Modules are enabled or disabled as expected.
 - `teleporting.preloadEnabled` matches your server policy.
 - `teleporting.defaultSafetyCheck` matches your server policy.
+- `teleporting.restoreRotation` is enabled (enabled by default; restores saved yaw/pitch when teleporting to stored locations).
 - Extra debug logging is still disabled unless you intentionally enabled it.
 
 ## Important Defaults Since v2.0
@@ -53,6 +54,24 @@ If you want `/home`, `/warp`, `/back`, and `/worldspawn` to search for safer nea
 /tpc config teleporting preload true
 /tpc config teleporting defaultSafetyCheck true
 ```
+
+## New Features
+
+### Teleport Rotation Restoration
+
+When creating or updating a home, warp, or temporary home, the mod now records the player's current orientation (yaw/pitch). If `teleporting.restoreRotation` is enabled (default on), the player is restored to the saved orientation on teleport.
+
+```bash
+/tpc config teleporting restoreRotation  # check current state
+/tpc config teleporting restoreRotation true
+/tpc config teleporting restoreRotation false
+```
+
+Old data (locations saved without rotation) is unaffected — the player's current orientation is preserved on those teleports.
+
+### TPA Trust Rules
+
+New `/trust` commands let players set rules to auto-accept or auto-deny TPA/TPAHere requests. Global default rules can be set for all players, and per-player override rules for specific players. See [5.3 TPA Module](EN-5-3-TPA) for details.
 
 ## Config Migration
 

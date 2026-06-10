@@ -36,6 +36,7 @@ config/teleport_commands.json
 - 各模块是否处于预期启用状态。
 - `teleporting.preloadEnabled` 是否符合服务器需求。
 - `teleporting.defaultSafetyCheck` 是否符合服务器需求。
+- `teleporting.restoreRotation` 是否开启（默认开启，传送至已保存位置时恢复朝向）。
 - 额外调试日志是否仍然关闭。
 
 ## v2.0 后的重要默认行为
@@ -53,6 +54,24 @@ config/teleport_commands.json
 /tpc config teleporting preload true
 /tpc config teleporting defaultSafetyCheck true
 ```
+
+## 新增功能
+
+### 传送朝向恢复
+
+在创建或更新 home、warp、tmphome 时，模组会自动记录当前玩家朝向（yaw/pitch）。传送时，如果 `teleporting.restoreRotation` 开启（默认开启），玩家会被还原到保存时的朝向。
+
+```bash
+/tpc config teleporting restoreRotation  # 查看当前状态
+/tpc config teleporting restoreRotation true
+/tpc config teleporting restoreRotation false
+```
+
+旧数据（未记录朝向的位置）不受影响，传送时会保持玩家当前朝向。
+
+### TPA 信任规则
+
+新增 `/trust` 命令，允许玩家设置自动接受或拒绝 TPA/TPAHere 请求的规则。可以为所有玩家设置全局默认规则，也可以为特定玩家设置覆盖规则。详见 [5.3 TPA 模块](5-3-TPA)。
 
 ## 配置迁移
 

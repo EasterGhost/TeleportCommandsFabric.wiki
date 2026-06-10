@@ -103,6 +103,21 @@ Examples:
 /tpaaccept <player> <requestId>
 /tpadeny <player>
 /tpadeny <player> <requestId>
+/trust all
+/trust all tpa <accept|default|deny>
+/trust all tpa <accept|default|deny> tpahere <accept|default|deny>
+/trust all tpahere <accept|default|deny>
+/trust all tpahere <accept|default|deny> tpa <accept|default|deny>
+/trust player <player>
+/trust player <player> tpa <accept|default|deny>
+/trust player <player> tpa <accept|default|deny> tpahere <accept|default|deny>
+/trust player <player> tpahere <accept|default|deny>
+/trust player <player> tpahere <accept|default|deny> tpa <accept|default|deny>
+/trust <player>
+/trust <player> tpa <accept|default|deny>
+/trust <player> tpa <accept|default|deny> tpahere <accept|default|deny>
+/trust <player> tpahere <accept|default|deny>
+/trust <player> tpahere <accept|default|deny> tpa <accept|default|deny>
 ```
 
 These commands handle request/response teleport flow between players.
@@ -110,6 +125,7 @@ These commands handle request/response teleport flow between players.
 `/tpa <player>` means you want to teleport to them.  
 `/tpahere <player>` means you request them to teleport to you.  
 `/tpaaccept` and `/tpadeny` always target a player first, and can optionally include a `requestId` to disambiguate multiple pending requests from the same player.
+`/trust` manages trust rules. You can set default behavior for all players or specific players: `accept` auto-accepts requests, `deny` auto-rejects them, `default` uses the standard manual request flow. Per-player override rules take priority over the global default rules.
 
 Examples:
 
@@ -118,6 +134,10 @@ Examples:
 /tpahere Alex
 /tpaaccept Steve
 /tpadeny Alex
+/trust all tpa accept tpahere deny  # auto-accept all TPA, auto-deny all TPAHere
+/trust Steve tpa accept             # auto-accept TPA requests from Steve
+/trust Steve                        # show trust rules for Steve
+/trust all                          # show global trust rules
 ```
 
 ## Administrator Commands
@@ -157,6 +177,7 @@ Examples:
 /tpc config teleporting preloadRadius <chunks>
 /tpc config teleporting defaultSafetyCheck <true|false>
 /tpc config teleporting effects <true|false>
+/tpc config teleporting restoreRotation <true|false>
 /tpc config back deleteAfterTeleport <true|false>
 /tpc config home max <count>
 /tpc config home deleteInvalid <true|false>
@@ -171,7 +192,7 @@ Examples:
 
 These commands update runtime values and write back to config file. For most daily adjustments, they are more convenient than manual JSON edits.
 
-`teleporting` covers global delay, cooldown, target preloading, default target safety behavior, and teleport effects.
+`teleporting` covers global delay, cooldown, target preloading, default target safety behavior, teleport rotation restoration, and teleport effects.
 `back`, `home`, `tpa`, `warp`, `worldspawn`, `rtp`, and `xaero` each cover the most commonly used parameters for their respective modules.
 
 Examples:

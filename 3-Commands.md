@@ -103,6 +103,21 @@
 /tpaaccept <player> <requestId>
 /tpadeny <player>
 /tpadeny <player> <requestId>
+/trust all
+/trust all tpa <accept|default|deny>
+/trust all tpa <accept|default|deny> tpahere <accept|default|deny>
+/trust all tpahere <accept|default|deny>
+/trust all tpahere <accept|default|deny> tpa <accept|default|deny>
+/trust player <player>
+/trust player <player> tpa <accept|default|deny>
+/trust player <player> tpa <accept|default|deny> tpahere <accept|default|deny>
+/trust player <player> tpahere <accept|default|deny>
+/trust player <player> tpahere <accept|default|deny> tpa <accept|default|deny>
+/trust <player>
+/trust <player> tpa <accept|default|deny>
+/trust <player> tpa <accept|default|deny> tpahere <accept|default|deny>
+/trust <player> tpahere <accept|default|deny>
+/trust <player> tpahere <accept|default|deny> tpa <accept|default|deny>
 ```
 
 这组命令用于处理玩家之间的传送请求。
@@ -110,6 +125,7 @@
 `/tpa <player>` 表示你要传送到对方那里。
 `/tpahere <player>` 表示请求对方传送到你这里。
 `/tpaaccept` 和 `/tpadeny` 用于接受或拒绝请求，既可以按玩家名处理，也可以按请求 ID 处理。
+`/trust` 用于管理信任规则。你可以为所有玩家或特定玩家设置默认行为：`accept` 表示自动接受请求，`deny` 表示自动拒绝请求，`default` 表示走标准的手动请求流程。单个玩家的覆盖规则优先于全局默认规则。
 
 **示例：**
 
@@ -118,6 +134,10 @@
 /tpahere Alex       # 请求 Alex 传送到自己这里
 /tpaaccept Steve    # 接受来自 Steve 的请求
 /tpadeny Alex       # 拒绝来自 Alex 的请求
+/trust all tpa accept tpahere deny  # 自动接受所有 TPA，自动拒绝所有 TPAHere
+/trust Steve tpa accept             # 自动接受来自 Steve 的 TPA 请求
+/trust Steve                        # 查看对 Steve 的信任规则
+/trust all                          # 查看全局信任规则
 ```
 
 ## 管理员命令
@@ -157,6 +177,7 @@
 /tpc config teleporting preloadRadius <chunks>          # 目标预加载半径
 /tpc config teleporting defaultSafetyCheck <true|false> # 默认是否启用目标安全检查
 /tpc config teleporting effects <true|false>            # 是否播放传送音效和粒子
+/tpc config teleporting restoreRotation <true|false>     # 传送时是否恢复保存的朝向
 /tpc config back deleteAfterTeleport <true|false>       # 传送后删除死亡记录
 /tpc config home max <count>                            # 每位玩家最多 home 数量
 /tpc config home deleteInvalid <true|false>             # 是否自动删除无效 home
@@ -171,7 +192,7 @@
 
 这些命令会直接修改当前配置，并把结果写回配置文件。对于大多数日常调整来说，优先使用这里的命令会比手动修改 JSON 更方便。
 
-`teleporting` 这一组主要控制全局传送延迟、冷却、目标预加载、目标安全检查默认值和传送效果。
+`teleporting` 这一组主要控制全局传送延迟、冷却、目标预加载、目标安全检查默认值、传送朝向恢复和传送效果。
 `back`、`home`、`tpa`、`warp`、`worldspawn`、`rtp` 和 `xaero` 这一组则分别对应各模块最常用的运行参数。
 
 **示例：**
