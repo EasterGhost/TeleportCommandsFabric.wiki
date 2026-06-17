@@ -17,6 +17,7 @@
 /back <disableSafetyCheck>
 /back death
 /back death <disableSafetyCheck>
+/back preview
 /back tp
 /back tp <disableSafetyCheck>
 ```
@@ -27,7 +28,7 @@
 
 ## 行为说明
 
-`/back` 不带子命令时，默认等同于 `/back death`。`/back tp` 会使用最近一次由本模组触发传送前记录的位置，适合从 `home`、`warp`、`worldspawn`、`rtp` 等命令返回。
+`/back` 不带子命令时，默认等同于 `/back death`。`/back tp` 会使用最近一次由本模组触发传送前记录的位置，适合从 `home`、`warp`、`worldspawn`、`rtp` 等命令返回。`/back preview` 会在聊天栏中显示当前可用的死亡点和上一传送前位置，并提供点击传送按钮；它只用于查看记录，不触发传送、冷却或延迟。
 
 死亡点记录和最近一次传送前位置都属于运行时状态，保存在内存中，服务器重启后会清空。`deleteAfterTeleport` 只影响死亡点记录；`/back tp` 使用的上一传送位置不会因为这项配置而被同样删除。
 

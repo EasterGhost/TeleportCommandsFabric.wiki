@@ -11,6 +11,7 @@
 /back <disableSafetyCheck>
 /back death
 /back death <disableSafetyCheck>
+/back preview
 /back tp
 /back tp <disableSafetyCheck>
 /home
@@ -22,9 +23,10 @@
 /worldspawn <disableSafetyCheck>
 /rtp
 /wild
+/tpcancel
 ```
 
-`/back` 默认用于回到最近一次死亡点，也可以显式写成 `/back death`。`/back tp` 则用于回到最近一次由 TeleportCommands 触发传送之前的位置。带上 `true` 时会跳过安全检查，通常只在系统提示附近没有安全落点时才需要使用。目标传送的默认安全检查由 `teleporting.defaultSafetyCheck` 控制；实际执行安全检查还要求 `teleporting.preloadEnabled=true`。
+`/back` 默认用于回到最近一次死亡点，也可以显式写成 `/back death`。`/back tp` 则用于回到最近一次由 TeleportCommands 触发传送之前的位置。`/back preview` 会同时展示当前记录的死亡点和上一传送前位置，但不会触发传送、冷却或延迟。带上 `true` 时会跳过安全检查，通常只在系统提示附近没有安全落点时才需要使用。目标传送的默认安全检查由 `teleporting.defaultSafetyCheck` 控制；实际执行安全检查还要求 `teleporting.preloadEnabled=true`。
 
 `/home` 用于回到自己的 home。不带名称时，会优先尝试使用默认 home；带名称时，则直接前往指定 home。
 
@@ -34,14 +36,18 @@
 
 `/rtp` 和 `/wild` 是同一功能的两个入口，都会在允许的范围内尝试寻找一个安全的随机位置执行传送。
 
+`/tpcancel` 用于取消自己当前正在等待执行的传送，例如延迟中的 home、warp、back、worldspawn、RTP，或已经接受后进入等待阶段的 TPA/TPAHere。它不会取消尚未被接受的 TPA 请求。
+
 **示例：**
 
 ```bash
 /back               # 回到死亡点
+/back preview       # 查看当前可用的 back 记录
 /home base          # 回到名为“base”的 home
 /warp market        # 前往公共 warp“market”
 /worldspawn true    # 强制回到 worldspawn，跳过安全检查
 /rtp                # 进行一次随机传送
+/tpcancel           # 取消自己正在等待的传送
 ```
 
 ## 玩家管理命令

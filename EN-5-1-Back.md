@@ -17,6 +17,7 @@ Useful when a player needs to recover drops quickly, continue combat, or just co
 /back <disableSafetyCheck>
 /back death
 /back death <disableSafetyCheck>
+/back preview
 /back tp
 /back tp <disableSafetyCheck>
 ```
@@ -27,7 +28,7 @@ Mainly affected by `back.enabled`, `back.deleteAfterTeleport`, `teleporting.dela
 
 ## Behavior Notes
 
-Without a subcommand, `/back` behaves like `/back death`. `/back tp` uses the location recorded before the latest TeleportCommands-driven teleport, which is useful after `home`, `warp`, `worldspawn`, or `rtp`.
+Without a subcommand, `/back` behaves like `/back death`. `/back tp` uses the location recorded before the latest TeleportCommands-driven teleport, which is useful after `home`, `warp`, `worldspawn`, or `rtp`. `/back preview` shows the currently available death and previous-teleport records in chat and includes clickable teleport buttons. It only previews records and does not start a teleport, cooldown, or delay.
 
 The latest death location and previous-teleport location are both runtime-only records stored in memory, so they are cleared after server restart. `deleteAfterTeleport` only affects the death-location record; it does not apply in the same way to `/back tp`.
 

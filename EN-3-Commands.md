@@ -11,6 +11,7 @@ This page is mainly for quick command lookup. Players mostly use teleport and pe
 /back <disableSafetyCheck>
 /back death
 /back death <disableSafetyCheck>
+/back preview
 /back tp
 /back tp <disableSafetyCheck>
 /home
@@ -22,9 +23,10 @@ This page is mainly for quick command lookup. Players mostly use teleport and pe
 /worldspawn <disableSafetyCheck>
 /rtp
 /wild
+/tpcancel
 ```
 
-`/back` defaults to the latest death location and can also be written explicitly as `/back death`. `/back tp` returns to the location recorded before the most recent TeleportCommands-driven teleport. With `true`, safety checks are skipped; this is usually only needed when no safe nearby landing point is found. The default target-teleport safety behavior is controlled by `teleporting.defaultSafetyCheck`; safety checks only run when `teleporting.preloadEnabled=true`.
+`/back` defaults to the latest death location and can also be written explicitly as `/back death`. `/back tp` returns to the location recorded before the most recent TeleportCommands-driven teleport. `/back preview` shows the currently recorded death and previous-teleport locations without starting a teleport, cooldown, or delay. With `true`, safety checks are skipped; this is usually only needed when no safe nearby landing point is found. The default target-teleport safety behavior is controlled by `teleporting.defaultSafetyCheck`; safety checks only run when `teleporting.preloadEnabled=true`.
 
 `/home` teleports to the player’s home. Without a name, it tries the default home first. With a name, it goes to that specific home.
 
@@ -34,14 +36,18 @@ This page is mainly for quick command lookup. Players mostly use teleport and pe
 
 `/rtp` and `/wild` are two entry points for the same feature: search for a safe random location within allowed range.
 
+`/tpcancel` cancels the current player's own pending teleport, such as delayed home, warp, back, worldspawn, RTP, or an accepted TPA/TPAHere that is waiting to execute. It does not cancel TPA requests that have not been accepted yet.
+
 Examples:
 
 ```bash
 /back               # return to death location
+/back preview       # show currently available back records
 /home base          # teleport to home "base"
 /warp market        # teleport to public warp "market"
 /worldspawn true    # force teleport to worldspawn, skip safety check
 /rtp                # random teleport once
+/tpcancel           # cancel your own pending teleport
 ```
 
 ## Player Management Commands
