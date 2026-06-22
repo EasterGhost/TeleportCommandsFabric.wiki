@@ -36,13 +36,13 @@ Mainly related: `home.enabled`, `home.playerMaximum`, `home.temporaryHomeTtlSeco
 
 ## Behavior Notes
 
-When `/home` is called without a name, default home is used. `home.playerMaximum` limits how many homes one player can store. With `home.deleteInvalid=true`, invalid homes are cleaned during storage load.
+When `/home` is called without a name, default home is used. `home.playerMaximum` limits how many homes one player can store. With `home.deleteInvalid=true`, an invalid home is deleted if a home teleport finds that its target world is unavailable. Storage loading preserves homes even if a dimension is not available yet.
 
 Beyond teleport itself, this module includes complete management operations: rename, delete, default assignment, updating an existing home to the current location, and paginated list display with filtering and sorting. The dimension filter accepts raw world ids such as `minecraft:overworld`, plus the short aliases `overworld`, `nether`, and `end`. Actual teleport execution still follows global `delay` and `cooldown`. The default target safety behavior is controlled by `teleporting.defaultSafetyCheck`, but target safety checks only run when target preloading is enabled.
 
-If Xaero integration is enabled, `/maphome <name> <true|false>` can also control whether one specific home remains visible on the current player's own map. This does not delete the home and does not affect other players.
+If map integration is enabled, `/maphome <name> <true|false>` can also control whether one specific home remains visible on the current player's own map. This does not delete the home and does not affect other players.
 
 ## Important Caveats
 
-If default home is not set, `/home` without argument does not auto-pick one. Also, when a home dimension becomes invalid, whether it is auto-removed depends on `home.deleteInvalid`.
+If default home is not set, `/home` without argument does not auto-pick one. Also, when a home dimension becomes invalid, whether it is auto-removed during a teleport attempt depends on `home.deleteInvalid`.
 

@@ -169,7 +169,7 @@ Examples:
 
 ```bash
 /tpc disable tpa
-/tpc enable xaero
+/tpc enable integration
 /tpc reload
 /tpc debug true
 ```
@@ -193,13 +193,13 @@ Examples:
 /tpc config worldspawn world <worldId>
 /tpc config rtp minRadius <blocks>
 /tpc config rtp maxRadius <blocks>
-/tpc config xaero syncIntervalSeconds <seconds>
+/tpc config integration syncIntervalSeconds <seconds>
 ```
 
 These commands update runtime values and write back to config file. For most daily adjustments, they are more convenient than manual JSON edits.
 
 `teleporting` covers global delay, cooldown, target preloading, default target safety behavior, teleport rotation restoration, and teleport effects.
-`back`, `home`, `tpa`, `warp`, `worldspawn`, `rtp`, and `xaero` each cover the most commonly used parameters for their respective modules.
+`back`, `home`, `tpa`, `warp`, `worldspawn`, `rtp`, and `integration` each cover the most commonly used parameters for their respective modules.
 
 Examples:
 
@@ -211,7 +211,7 @@ Examples:
 /tpc config home max 5
 /tpc config rtp maxRadius 100
 /tpc config rtp minRadius 10
-/tpc config xaero syncIntervalSeconds 10
+/tpc config integration syncIntervalSeconds 10
 ```
 
 ## Warp Management Commands
@@ -239,7 +239,7 @@ Examples:
 /delwarp shop
 ```
 
-## Xaero Map Visibility Commands
+## Map Integration Visibility Commands
 
 ```bash
 /maphome <name> <true|false>
@@ -247,8 +247,8 @@ Examples:
 /gwarpmap <name> <true|false>
 ```
 
-`/maphome` controls whether a synced home remains visible on the current player's Xaero map.  
-`/mapwarp` does the same for a synced warp on the current player's map.  
+`/maphome` controls whether a synced home remains visible in the current player's map integrations.  
+`/mapwarp` does the same for a synced warp in the current player's map integrations.  
 `/gwarpmap` directly changes global map visibility for one warp, which controls whether that warp should continue to sync as a public waypoint. Global visibility can also be viewed and operated from the admin controls in `/warps`.
 
 Examples:

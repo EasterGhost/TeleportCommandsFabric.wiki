@@ -39,7 +39,7 @@ v2.0 起采用 NBT 格式存储，位于世界存档目录下 `TeleportCommands/
 
 ## 清理行为
 
-- `home.deleteInvalid=true` 时，加载会清理无效 home（维度已不存在）
-- `warp.deleteInvalid=true` 时，加载会清理无效 warp
+- `home.deleteInvalid=true` 时，执行 home 传送发现目标世界不可用才会删除对应无效 home
+- `warp.deleteInvalid=true` 时，执行 warp 传送发现目标世界不可用才会删除对应无效 warp
 - 过期的临时 home 会在刷新时自动清理
 - 存储结构版本高于当前模组支持版本时，启动会直接报错

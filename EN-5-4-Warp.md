@@ -34,13 +34,13 @@ Mainly related: `warp.enabled`, `warp.maximum`, `warp.deleteInvalid`, `teleporti
 
 ## Behavior Notes
 
-`warp.maximum=0` means unlimited warps. `/setwarp`, `/delwarp`, `/renamewarp`, and `/updatewarp` are admin maintenance commands. With `warp.deleteInvalid=true`, invalid warps are auto-cleaned during storage load.
+`warp.maximum=0` means unlimited warps. `/setwarp`, `/delwarp`, `/renamewarp`, and `/updatewarp` are admin maintenance commands. With `warp.deleteInvalid=true`, an invalid warp is deleted if a warp teleport finds that its target world is unavailable. Storage loading preserves warps even if a dimension is not available yet.
 
 When players run `/warp`, global delay/cooldown still applies. The default target safety behavior is controlled by `teleporting.defaultSafetyCheck`, but target safety checks only run when target preloading is enabled. This module includes teleport behavior and content lifecycle (naming, rename, delete, in-place update, invalid cleanup). `/warps` now supports paginated display, filtering, and sorting. The dimension filter accepts raw world ids and the short aliases `overworld`, `nether`, and `end`.
 
-If Xaero integration is enabled, `/mapwarp` controls whether the current player keeps seeing one specific warp on their own map, while `/gwarpmap <name> <true|false>` directly controls whether that warp should continue syncing as a public waypoint for everyone. Admins can also view and toggle global map visibility from the `/warps` page.
+If map integration is enabled, `/mapwarp` controls whether the current player keeps seeing one specific warp on their own map, while `/gwarpmap <name> <true|false>` directly controls whether that warp should continue syncing as a public waypoint for everyone. Admins can also view and toggle global map visibility from the `/warps` page.
 
 ## Important Caveats
 
-If players report a warp "not found", distinguish between name mismatch and invalid dimension target. With `warp.deleteInvalid` enabled, invalid entries are usually removed on load.
+If players report a warp "not found", distinguish between name mismatch and invalid dimension target. With `warp.deleteInvalid` enabled, invalid entries are removed when a teleport attempt finds that the target world is unavailable.
 

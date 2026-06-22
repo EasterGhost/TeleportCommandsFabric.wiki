@@ -4,19 +4,19 @@
 
 ## Is this a pure server-side mod?
 
-Core features can run server-side only. If clients also install the mod, user experience is more complete and can integrate further with Xaero.
+Core features can run server-side only. If clients also install the mod, user experience is more complete and can integrate further with supported map mods.
 
 ## Do clients have to install this mod?
 
 No. Base commands such as `home`, `warp`, `back`, `tpa`, `worldspawn`, and `rtp` work server-side only.
 
-Client installation mainly improves command-sending experience and enables map integration when Xaero map mods are also installed.
+Client installation mainly improves command-sending experience and enables map integration when supported map mods are also installed.
 
 ## Does this mod heavily modify game behavior?
 
 No. Server-side mixin usage is intentionally small and mainly records player death locations. Command registration, config, storage, and teleport services are handled by the mod's own systems.
 
-Client-side mixins mainly support Xaero map integration and command-sending experience. Without the client mod installed, base server commands are unaffected.
+Client-side mixins mainly support map integration and command-sending experience. Without the client mod installed, base server commands are unaffected.
 
 ## How do I enable/disable a module?
 
@@ -32,7 +32,7 @@ Currently available module names:
 - `warp`
 - `worldspawn`
 - `rtp`
-- `xaero`
+- `integration`
 
 ## What does `warp.maximum=0` mean?
 
@@ -61,6 +61,6 @@ Known-target teleport safety checks require target preloading plus either the de
 
 If target preloading is disabled, known-target teleports such as `home`, `warp`, `back`, and `worldspawn` use the original target directly. RTP is not affected by this rule; it uses its own independent random-destination safety logic.
 
-## Can `xaero.syncIntervalSeconds` be set to `0`?
+## Can the map integration sync interval be set to `0`?
 
-No. The current minimum is `1` second, and both config loading and admin commands clamp lower values to that minimum. Client-side request throttling still follows its own separate logic.
+No. The current minimum is `1` second, and both config loading and admin commands clamp lower values to that minimum. The config file field is still `xaero.syncIntervalSeconds`; the admin command is `/tpc config integration syncIntervalSeconds <seconds>`. Client-side request throttling still follows its own separate logic.

@@ -50,7 +50,7 @@ If you just want to enable functionality quickly for local/small servers, gettin
 
 ## A Good Starter Configuration
 
-The following matches the current generated defaults and works as a practical baseline:
+The following matches the current generated defaults and works as a practical baseline. It also enables map integration sync. For backward compatibility, the corresponding config field is still named `xaero`:
 
 ```json
 {

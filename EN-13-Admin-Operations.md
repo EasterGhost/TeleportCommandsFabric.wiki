@@ -38,7 +38,7 @@ Common module names:
 - `warp`
 - `worldspawn`
 - `rtp`
-- `xaero`
+- `integration`
 
 ## Change Common Settings
 
@@ -53,7 +53,7 @@ Examples:
 /tpc config tpa expireTime 120
 /tpc config rtp minRadius 4
 /tpc config rtp maxRadius 64
-/tpc config xaero syncIntervalSeconds 10
+/tpc config integration syncIntervalSeconds 10
 ```
 
 Values changed via `/tpc config ...` are written back to the config file. `/tpc reload` is only needed after manual file edits.
@@ -106,8 +106,8 @@ Teleport does not happen immediately:
 2. Check `teleporting.cooldown`.
 3. Confirm whether the player is already waiting on an existing pending teleport.
 
-Xaero waypoints not refreshing:
+Map waypoints not refreshing:
 
-1. Confirm `xaero.enabled=true`.
+1. Confirm the `integration` module is enabled (the config file field is `xaero.enabled=true`).
 2. Check `syncIntervalSeconds`.
 3. Check `/maphome`, `/mapwarp`, and `/gwarpmap` visibility state.

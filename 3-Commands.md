@@ -169,7 +169,7 @@
 
 ```bash
 /tpc disable tpa   # 关闭 TPA 模块
-/tpc enable xaero  # 启用 Xaero 同步模块
+/tpc enable integration # 启用地图联动模块
 /tpc reload        # 重新加载配置文件
 /tpc debug true    # 临时开启调试日志
 ```
@@ -186,20 +186,20 @@
 /tpc config teleporting restoreRotation <true|false>     # 传送时是否恢复保存的朝向
 /tpc config back deleteAfterTeleport <true|false>       # 传送后删除死亡记录
 /tpc config home max <count>                            # 每位玩家最多 home 数量
-/tpc config home deleteInvalid <true|false>             # 是否自动删除无效 home
+/tpc config home deleteInvalid <true|false>             # 传送发现目标世界不可用时是否删除无效 home
 /tpc config tpa expireTime <seconds>                    # TPA 请求过期时间
 /tpc config warp max <count>                            # 全局 warp 数量上限
-/tpc config warp deleteInvalid <true|false>             # 是否自动删除无效 warp
+/tpc config warp deleteInvalid <true|false>             # 传送发现目标世界不可用时是否删除无效 warp
 /tpc config worldspawn world <worldId>                  # worldspawn 所在世界
 /tpc config rtp minRadius <blocks>                      # RTP 最小半径
 /tpc config rtp maxRadius <blocks>                      # RTP 最大半径
-/tpc config xaero syncIntervalSeconds <seconds>         # Xaero 同步间隔
+/tpc config integration syncIntervalSeconds <seconds>   # 地图联动同步间隔
 ```
 
 这些命令会直接修改当前配置，并把结果写回配置文件。对于大多数日常调整来说，优先使用这里的命令会比手动修改 JSON 更方便。
 
 `teleporting` 这一组主要控制全局传送延迟、冷却、目标预加载、目标安全检查默认值、传送朝向恢复和传送效果。
-`back`、`home`、`tpa`、`warp`、`worldspawn`、`rtp` 和 `xaero` 这一组则分别对应各模块最常用的运行参数。
+`back`、`home`、`tpa`、`warp`、`worldspawn`、`rtp` 和 `integration` 这一组则分别对应各模块最常用的运行参数。
 
 **示例：**
 
@@ -211,7 +211,7 @@
 /tpc config home max 5                     # 每位玩家最多 5 个 home
 /tpc config rtp maxRadius 100              # RTP 最大半径设为 100
 /tpc config rtp minRadius 10               # RTP 最小半径设为 10
-/tpc config xaero syncIntervalSeconds 10   # Xaero 同步间隔设为 10 秒
+/tpc config integration syncIntervalSeconds 10 # 地图联动同步间隔设为 10 秒
 ```
 
 ## Warp 管理命令
@@ -239,7 +239,7 @@
 /delwarp shop           # 删除名为“shop”的公共 warp
 ```
 
-## Xaero 地图联动命令
+## 地图联动命令
 
 ```bash
 /maphome <name> <true|false>
@@ -247,8 +247,8 @@
 /gwarpmap <name> <true|false>
 ```
 
-`/maphome` 用于控制某个 home 是否在当前玩家自己的 Xaero 地图中显示。
-`/mapwarp` 用于控制某个 warp 是否在当前玩家自己的 Xaero 地图中显示。
+`/maphome` 用于控制某个 home 是否在当前玩家自己的地图联动中显示。
+`/mapwarp` 用于控制某个 warp 是否在当前玩家自己的地图联动中显示。
 `/gwarpmap` 用于直接调整某个 warp 的全局地图可见性，这会影响它是否继续作为公共航点同步给玩家。全局可见性列表现在通过 `/warps` 页面中的管理员控制项查看和操作。
 
 **示例：**

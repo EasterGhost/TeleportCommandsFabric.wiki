@@ -39,8 +39,8 @@ If `storage.json.bak` appears after upgrade, it usually means legacy `storage.js
 
 ## Cleanup Behavior
 
-- With `home.deleteInvalid=true`, invalid homes are cleaned on load (dimension no longer exists)
-- With `warp.deleteInvalid=true`, invalid warps are cleaned on load
+- With `home.deleteInvalid=true`, an invalid home is deleted only when a home teleport finds that its target world is unavailable
+- With `warp.deleteInvalid=true`, an invalid warp is deleted only when a warp teleport finds that its target world is unavailable
 - Expired temporary homes are cleaned during refresh
 - If storage schema version is newer than supported by current mod, startup fails fast with error
 

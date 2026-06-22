@@ -22,8 +22,8 @@
 
 这类问题通常先看 `rtp.maxRadius` 和 `rtp.minRadius` 是否设置得过小。另外，在某些地形或受限区域中，系统也可能一直找不到安全位置。
 
-## Xaero 航点不刷新
+## 地图航点不刷新
 
-先确认 `xaero.enabled=true`，并检查客户端是否已经安装 Xaero。若 `syncIntervalSeconds` 设置较大，可能需要等待一段时间才会看到更新；如果是刚手动修改过配置文件，最好先执行 `/tpc reload`。
+先确认 `integration` 模块已启用（配置文件中对应 `xaero.enabled=true`），并检查客户端是否已经安装本模组和支持的地图模组。若 `syncIntervalSeconds` 设置较大，可能需要等待一段时间才会看到更新；如果是刚手动修改过配置文件，最好先执行 `/tpc reload`。
 
 如果只有个别 `home` 或 `warp` 没显示，不一定是同步失败，也可能是它已经被 `/maphome`、`/mapwarp` 或 `/gwarpmap` 隐藏了。

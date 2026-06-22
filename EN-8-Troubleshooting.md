@@ -23,8 +23,8 @@ When troubleshooting intermittent issues, temporarily run `/tpc debug true` to e
 
 Usually check whether `rtp.maxRadius` and `rtp.minRadius` are set appropriately or not suitable. In some terrains/restricted regions, finding safe points may consistently fail.
 
-## Xaero Waypoints Not Updating
+## Map Waypoints Not Updating
 
-Confirm `xaero.enabled=true` and that client has Xaero installed. If `syncIntervalSeconds` is large, updates may appear delayed. If config was edited manually, run `/tpc reload` first.
+Confirm the `integration` module is enabled (the config file field is `xaero.enabled=true`) and that the client has this mod plus a supported map mod installed. If `syncIntervalSeconds` is large, updates may appear delayed. If config was edited manually, run `/tpc reload` first.
 
 If only specific homes or warps are missing, the issue may be visibility state rather than sync itself: check `/maphome`, `/mapwarp`, and `/gwarpmap`.

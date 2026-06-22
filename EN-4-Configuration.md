@@ -97,7 +97,7 @@ Controls personal home system.
 `home.enabled`: module switch for home commands, including `updatehome`, paged home listing, and related home map-visibility operations.  
 `home.playerMaximum`: maximum homes per player.  
 `home.temporaryHomeTtlSeconds`: lifetime of temporary homes (`/tmphome`) in seconds, after which they are cleaned automatically. Default is `604800` (7 days).  
-`home.deleteInvalid`: whether invalid homes are cleaned automatically when storage loads.
+`home.deleteInvalid`: whether an invalid home is deleted when a `/home`-style teleport finds that its target world is unavailable. Storage loading preserves homes even if a dimension is not available yet.
 
 ### `tpa`
 
@@ -112,7 +112,7 @@ Controls global shared warp system.
 
 `warp.enabled`: module switch for player/admin warp commands, including `updatewarp`, map visibility operations, and `/gwarpmap`.  
 `warp.maximum`: max global warp count (`0` means unlimited).  
-`warp.deleteInvalid`: whether invalid warps are cleaned automatically on load.
+`warp.deleteInvalid`: whether an invalid warp is deleted when a `/warp`-style teleport finds that its target world is unavailable. Storage loading preserves warps even if a dimension is not available yet.
 
 ### `worldSpawn`
 
@@ -131,12 +131,12 @@ Controls `/rtp` and `/wild`.
 
 ### `xaero`
 
-Controls Xaero integration behavior.
+Controls map integration behavior. The config file field remains named `xaero` for backward compatibility; the runtime admin module name is `integration`.
 
-`xaero.enabled`: module switch for sync path.  
-`xaero.syncIntervalSeconds`: server-side periodic sync interval for Xaero-capable players. Larger values sync more slowly; smaller values sync more frequently. The current minimum is `1` second. Client request throttling is handled separately on the client side.  
-`xaero.persistWaypointSets`: whether synced sets should be persisted in Xaero.  
-`xaero.warpSetName` / `xaero.homeSetName`: display names for synced waypoint groups. The current default is `Default`, which means the sync uses Xaero's current default waypoint set.
+`xaero.enabled`: module switch for map integration sync.  
+`xaero.syncIntervalSeconds`: server-side periodic sync interval for map-capable players. Larger values sync more slowly; smaller values sync more frequently. The current minimum is `1` second. Client request throttling is handled separately on the client side.  
+`xaero.persistWaypointSets`: whether synced waypoint groups should be persisted in supported client map mods.  
+`xaero.warpSetName` / `xaero.homeSetName`: display names for synced waypoint groups in integrations that support this setting. The current default is `Default`.
 
 If an older config still uses a blank value, `default`, `current`, or the legacy `TeleportCommands Warps` / `TeleportCommands Homes` names, config loading normalizes it back to `Default`. This keeps older configs compatible and avoids inconsistent grouping behavior caused by historical naming.
 

@@ -38,7 +38,7 @@
 - `warp`
 - `worldspawn`
 - `rtp`
-- `xaero`
+- `integration`
 
 ## 修改常用配置
 
@@ -53,7 +53,7 @@
 /tpc config tpa expireTime 120
 /tpc config rtp minRadius 4
 /tpc config rtp maxRadius 64
-/tpc config xaero syncIntervalSeconds 10
+/tpc config integration syncIntervalSeconds 10
 ```
 
 通过 `/tpc config ...` 修改的值会写回配置文件。手动编辑配置文件后，才需要执行 `/tpc reload`。
@@ -106,8 +106,8 @@
 2. 检查 `teleporting.cooldown`。
 3. 确认玩家是否正在等待已有 pending。
 
-Xaero 航点不刷新：
+地图航点不刷新：
 
-1. 确认 `xaero.enabled=true`。
+1. 确认 `integration` 模块已启用（配置文件中对应 `xaero.enabled=true`）。
 2. 检查 `syncIntervalSeconds`。
 3. 检查 `/maphome`、`/mapwarp`、`/gwarpmap` 可见性状态。

@@ -101,7 +101,7 @@
 
 `home.temporaryHomeTtlSeconds` 控制临时 home（`/tmphome`）的有效时长，单位为秒。超过这个时间后，临时 home 会在下次刷新时自动清理。默认值为 `604800`（7 天）。
 
-`home.deleteInvalid` 用来决定加载存储时是否自动清理失效的 home。所谓失效，通常是指 home 对应的世界已经不存在，或者相关维度数据无法再正确解析。对长期运行、会调整世界结构的服务器来说，这个选项通常比较有用。
+`home.deleteInvalid` 用来决定执行 `/home` 等传送时，如果目标世界不可用，是否自动删除这个无效 home。加载存储时不会因为维度暂时不可用而清理 home。
 
 ### `tpa`
 
@@ -119,7 +119,7 @@
 
 `warp.maximum` 表示全局最多允许存在多少个 warp。设为 `0` 时表示不限制数量；设为正整数时，达到上限后管理员必须先删除旧 warp，才能创建新的。
 
-`warp.deleteInvalid` 用来决定加载存储时是否自动清理失效的 warp。这个逻辑和 home 类似，主要用来处理目标维度已经不存在或无法加载的情况。
+`warp.deleteInvalid` 用来决定执行 `/warp` 等传送时，如果目标世界不可用，是否自动删除这个无效 warp。加载存储时不会因为维度暂时不可用而清理 warp。
 
 ### `worldSpawn`
 
@@ -139,15 +139,15 @@
 
 ### `xaero`
 
-这一组配置控制与 Xaero 的联动行为。
+这一组配置控制地图联动行为。为了兼容旧配置文件，配置文件字段名仍然是 `xaero`；运行时管理命令中对应的模块名称是 `integration`。
 
-`xaero.enabled` 是 Xaero 同步的总开关。关闭后，服务端不会继续处理对应的同步逻辑。
+`xaero.enabled` 是地图联动同步的总开关。关闭后，服务端不会继续处理对应的同步逻辑。
 
 `xaero.syncIntervalSeconds` 控制服务端的周期同步节奏。数值越大，同步看起来越慢；数值越小，同步越频繁。当前最小值为 `1` 秒。客户端请求节流是另一套独立逻辑，不直接等同于这里的值。
 
-`xaero.persistWaypointSets` 用来决定同步出来的航点集是否保留在 Xaero 里。这个值主要影响客户端地图上这些数据的呈现方式。
+`xaero.persistWaypointSets` 用来决定同步出来的航点集是否在客户端地图模组中持久化。这个值主要影响客户端地图上这些数据的呈现方式。
 
-`xaero.warpSetName` 和 `xaero.homeSetName` 分别控制 warp 航点集与 home 航点集的名称。它们不会改变服务器里的原始数据，只影响 Xaero 中看到的分组名称。当前默认值是 `Default`，表示直接使用 Xaero 当前默认航点集。
+`xaero.warpSetName` 和 `xaero.homeSetName` 分别控制 warp 航点集与 home 航点集的名称。它们不会改变服务器里的原始数据，只影响支持该设置的地图联动中看到的分组名称。当前默认值是 `Default`。
 
 如果旧配置里仍然使用空白值、`default`、`current`，或者旧版本里的 `TeleportCommands Warps` / `TeleportCommands Homes`，加载配置时会自动规范化为 `Default`。这样做主要是为了兼容旧配置，并避免因为历史命名差异导致客户端分组行为不一致。
 
