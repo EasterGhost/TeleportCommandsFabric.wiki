@@ -4,9 +4,9 @@
 
 ## Function
 
-This module syncs server-side `warp` data and each player’s `home` data into supported map mods as waypoints. Existing teleport commands remain unchanged; this mainly adds more direct map visibility and usage.
+This module connects existing teleport data to supported maps. Xaero and JourneyMap display server `warp` waypoints and each player's own `home` waypoints; BlueMap publishes server `warp` markers to its web map. Existing teleport commands do not depend on map integration and remain available as usual.
 
-The standard build currently includes Xaero and JourneyMap integrations. The core build does not include bundled map integrations.
+The Standard build currently includes Xaero, JourneyMap, and BlueMap integrations. The Core build does not include bundled map integrations.
 
 ## Related Commands
 
@@ -21,19 +21,17 @@ The standard build currently includes Xaero and JourneyMap integrations. The cor
 
 ## Required Client Components
 
-Base teleport commands do not require anything on the client. Map integration only enhances the experience when the client also has the matching map environment.
+Base teleport commands do not require anything on the client. Installation requirements differ by integration:
 
-Supported client setups:
+- **Xaero**: install the Standard build of TeleportCommandsFabric plus Xaero's Minimap / Xaero's World Map on the client.
+- **JourneyMap**: install the Standard build of TeleportCommandsFabric plus JourneyMap on the client.
+- **BlueMap**: install the Standard build of TeleportCommandsFabric and BlueMap on the server. Players only need the BlueMap web page provided by the server; no client mod is required.
 
-- TeleportCommandsFabric client mod.
-- Xaero's Minimap / Xaero's World Map.
-- JourneyMap.
-
-With server-side installation only, commands such as `home` and `warp` still work, but map waypoint display, map interaction teleporting, and synced waypoint deletion mapping are not available. If map-mod dependencies are required by the corresponding map mod, follow the launcher or log message.
+With server-side installation only, commands such as `home` and `warp` still work. Xaero and JourneyMap waypoint display, map teleport routing, and synced-waypoint deletion mapping require the corresponding client environment. BlueMap warp markers are provided entirely by the server and web map. Follow launcher or log guidance for dependencies required by each map mod.
 
 ## Configuration
 
-This config group controls the global switch, sync interval, persistence behavior, and display names for warp/home sets. The config field remains named `xaero` for backward compatibility; runtime commands use the module name `integration`. Current config shape:
+This config group controls the global map-integration switch and update interval, plus persistence and display names for client waypoint groups. The config field remains named `xaero` for backward compatibility; runtime commands use the module name `integration`. Current config shape:
 
 ```json
 "xaero": {
@@ -47,25 +45,27 @@ This config group controls the global switch, sync interval, persistence behavio
 
 ## Behavior Notes
 
-Runtime flow is straightforward. After player joins, client requests sync once. Server tracks map-integration-capable players, then continues periodic sync by `syncIntervalSeconds`, so this value directly affects visible refresh rhythm on the server side.
+Xaero and JourneyMap use the client sync path. After joining, an integration-capable client requests a snapshot; the server then sends changed waypoint snapshots no more frequently than `syncIntervalSeconds`.
 
-Synced content comes from existing server `warp` and `home` data. Disabling sync does not necessarily clear local waypoint cache immediately, which matters when troubleshooting display behavior.
+BlueMap uses a separate server-side path. Under the same module switch and update interval, it publishes existing server `warp` entries to maps for matching dimensions. It sends no client waypoint payload and does not publish personal homes.
+
+After integration is disabled, locally persisted Xaero or JourneyMap waypoints may not disappear immediately and are reconciled when reconnecting. The marker set created by this mod in BlueMap is cleared by the server.
 
 By default, both `warpSetName` and `homeSetName` use `Default`. If an older config still contains `TeleportCommands Warps`, `TeleportCommands Homes`, `default`, `current`, or a blank value, it is normalized back to `Default` during config load.
 
-At this point, the module is not only about showing waypoints. For TeleportCommands-tagged waypoints, map teleport actions are routed back into the corresponding `home` / `warp` command flow whenever possible. Deleting those synced waypoints is also interpreted more like a visibility change than a server-side data deletion. Death waypoint teleport can also bridge directly into `/back death` on the supported path.
+For Xaero and JourneyMap, TeleportCommands-tagged waypoint teleport actions are routed back into the corresponding `home` / `warp` command flow whenever possible. Deleting a synced waypoint is interpreted as a visibility change rather than deletion of server data. Death waypoints matching a recorded location can also route to `/back death`. BlueMap only provides web marker display and does not provide these client command routes.
 
-Xaero and JourneyMap organize visible waypoints differently. Xaero follows the configured set names. JourneyMap places synced warps and homes into separate TPC groups so they remain distinguishable from the player's own regular waypoints.
+The three maps organize data differently. Xaero follows the configured set names. JourneyMap places synced warps and homes into separate TPC groups. BlueMap creates a `Warps` marker set on every matching world map. `persistWaypointSets`, `warpSetName`, and `homeSetName` affect only client maps that support those concepts; they do not rename the BlueMap marker set.
 
-If you only want to hide one point on your own map, use `/maphome` or `/mapwarp`. If you are an admin and want to decide whether a warp should continue syncing as a public waypoint for everyone, use `/gwarpmap <name> <true|false>` or the admin controls in `/warps`. These represent per-player visibility and global visibility, respectively.
+To hide a point in your own Xaero or JourneyMap data, use `/maphome` or `/mapwarp`. Admins can control whether a warp is sent as a public client waypoint with `/gwarpmap <name> <true|false>` or the controls in `/warps`. BlueMap is a public server web map and publishes all valid warps, independent of personal and global client-map visibility preferences.
 
 Focus on these points:
 
 - `syncIntervalSeconds` directly controls server-side periodic sync rhythm.
 - `Default` is the default group name, and legacy equivalent values are normalized automatically during load.
-- Sync content originates from server-side `warp` and `home`.
+- Xaero and JourneyMap receive server `warp` and current-player `home` data; BlueMap publishes server `warp` data only.
 - `maphome` / `mapwarp` affect the current player's own map visibility, while `gwarpmap` affects global warp waypoint visibility.
-- After disabling sync, previously visible local waypoints may not disappear immediately.
+- After disabling integration, existing client waypoints may not disappear immediately; BlueMap markers are cleared by the server.
 
 ## Experience Comparison by Client Setup
 
@@ -80,3 +80,5 @@ Server-side teleport commands work regardless of client mods installed. The tabl
 | Troubleshooting scope | Focus on server commands and config | Also confirm client mod is loaded | Also check map mod install, `integration` module switch, and `syncIntervalSeconds` |
 
 If you prefer pure commands, skip the client mod. If you want smoother command operation, install the client mod. If you also want waypoint visualization and map integration, use the full combination with a supported map mod.
+
+BlueMap is outside the client-installation combinations in this table. When the server runs the Standard build with BlueMap, players can view server warp markers through its web map.

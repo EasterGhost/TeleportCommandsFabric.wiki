@@ -141,13 +141,13 @@
 
 这一组配置控制地图联动行为。为了兼容旧配置文件，配置文件字段名仍然是 `xaero`；运行时管理命令中对应的模块名称是 `integration`。
 
-`xaero.enabled` 是地图联动同步的总开关。关闭后，服务端不会继续处理对应的同步逻辑。
+`xaero.enabled` 是地图联动的总开关。关闭后，服务端不会继续进行 Xaero/JourneyMap 航点同步，并会清理由本模组发布到 BlueMap 的 marker set。
 
-`xaero.syncIntervalSeconds` 控制服务端的周期同步节奏。数值越大，同步看起来越慢；数值越小，同步越频繁。当前最小值为 `1` 秒。客户端请求节流是另一套独立逻辑，不直接等同于这里的值。
+`xaero.syncIntervalSeconds` 控制服务端的地图更新节奏，包括客户端航点快照和 BlueMap warp 标记。数值越大，变化显示得越慢；数值越小，检查和更新越频繁。当前最小值为 `1` 秒。客户端请求节流是另一套独立逻辑，不直接等同于这里的值。
 
-`xaero.persistWaypointSets` 用来决定同步出来的航点集是否在客户端地图模组中持久化。这个值主要影响客户端地图上这些数据的呈现方式。
+`xaero.persistWaypointSets` 用来决定同步出来的航点集是否在支持该设置的客户端地图模组中持久化。它不影响 BlueMap。
 
-`xaero.warpSetName` 和 `xaero.homeSetName` 分别控制 warp 航点集与 home 航点集的名称。它们不会改变服务器里的原始数据，只影响支持该设置的地图联动中看到的分组名称。当前默认值是 `Default`。
+`xaero.warpSetName` 和 `xaero.homeSetName` 分别控制 warp 航点集与 home 航点集的名称。它们不会改变服务器里的原始数据，只影响支持该设置的客户端地图分组。BlueMap 固定使用 `Warps` marker set，不受这两个值影响。当前默认值是 `Default`。
 
 如果旧配置里仍然使用空白值、`default`、`current`，或者旧版本里的 `TeleportCommands Warps` / `TeleportCommands Homes`，加载配置时会自动规范化为 `Default`。这样做主要是为了兼容旧配置，并避免因为历史命名差异导致客户端分组行为不一致。
 

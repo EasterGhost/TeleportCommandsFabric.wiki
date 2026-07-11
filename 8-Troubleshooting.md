@@ -24,6 +24,10 @@
 
 ## 地图航点不刷新
 
-先确认 `integration` 模块已启用（配置文件中对应 `xaero.enabled=true`），并检查客户端是否已经安装本模组和支持的地图模组。若 `syncIntervalSeconds` 设置较大，可能需要等待一段时间才会看到更新；如果是刚手动修改过配置文件，最好先执行 `/tpc reload`。
+先确认使用的是标准版，并确认 `integration` 模块已启用（配置文件中对应 `xaero.enabled=true`）。若 `syncIntervalSeconds` 设置较大，可能需要等待一段时间才会看到更新；如果刚手动修改过配置文件，请先执行 `/tpc reload`。
 
-如果只有个别 `home` 或 `warp` 没显示，不一定是同步失败，也可能是它已经被 `/maphome`、`/mapwarp` 或 `/gwarpmap` 隐藏了。
+对于 Xaero 或 JourneyMap，检查客户端是否安装标准版 TeleportCommandsFabric 和对应地图模组。如果只有个别 `home` 或 `warp` 没显示，不一定是同步失败，也可能是它已经被 `/maphome`、`/mapwarp` 或 `/gwarpmap` 隐藏。重新连接服务器会重新建立同步状态并整理本地同步航点。
+
+对于 BlueMap，检查服务端是否安装并成功启用了 BlueMap，以及 warp 所在维度是否存在对应的 BlueMap world/map。BlueMap 只展示 warp，不展示个人 home，也不受 `/mapwarp` 或 `/gwarpmap` 的客户端地图可见性设置影响。
+
+如果检查了上述内容仍然不同步，则使用`/tpc debug true` 开启调试日志，观察服务端是否有发送 home/warp 航点快照的记录。客户端未安装地图模组，或没有安装标准版mod时，服务端不会发送航点快照。

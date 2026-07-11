@@ -8,6 +8,13 @@ If you already know this kind of server mod, you can jump directly to the comman
 
 ## Installation and First Startup
 
+Two build variants are available:
+
+- The **Standard build** contains all teleport features plus bundled Xaero, JourneyMap, and BlueMap integrations. This is the recommended choice for most users.
+- The **Core build** contains the same core teleport commands and storage behavior, but no bundled map integrations. Choose it for a command-only server or when map integration is not needed.
+
+Base commands and storage behavior are identical in both builds. BlueMap integration runs on the server; Xaero and JourneyMap waypoint integration also requires the Standard build and the corresponding map mod on the client.
+
 Place the mod into the server `mods/` directory, then start the server once. The first startup is mainly for generating default config and storage files. After startup, verify that at least this file exists:
 
 - `config/teleport_commands.json`

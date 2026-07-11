@@ -25,6 +25,10 @@ Usually check whether `rtp.maxRadius` and `rtp.minRadius` are set appropriately 
 
 ## Map Waypoints Not Updating
 
-Confirm the `integration` module is enabled (the config file field is `xaero.enabled=true`) and that the client has this mod plus a supported map mod installed. If `syncIntervalSeconds` is large, updates may appear delayed. If config was edited manually, run `/tpc reload` first.
+Confirm that you are using the Standard build and that the `integration` module is enabled (the config file field is `xaero.enabled=true`). If `syncIntervalSeconds` is large, updates may appear delayed. If config was edited manually, run `/tpc reload` first.
 
-If only specific homes or warps are missing, the issue may be visibility state rather than sync itself: check `/maphome`, `/mapwarp`, and `/gwarpmap`.
+For Xaero or JourneyMap, confirm that the client has the Standard build of TeleportCommandsFabric and the corresponding map mod installed. If only specific homes or warps are missing, check `/maphome`, `/mapwarp`, and `/gwarpmap`. Reconnecting establishes a fresh sync state and reconciles locally synced waypoints.
+
+For BlueMap, confirm that BlueMap is installed and enabled on the server and that the warp dimension has a matching BlueMap world/map. BlueMap publishes warps only, not personal homes, and is independent of `/mapwarp` and `/gwarpmap` client-map visibility settings.
+
+If synchronization still fails after these checks, run `/tpc debug true` and look for server log entries showing home/warp waypoint snapshots being sent. The server does not send waypoint snapshots when the client has no supported map mod or is using the Core build.

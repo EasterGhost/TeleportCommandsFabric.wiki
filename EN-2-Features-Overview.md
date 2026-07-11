@@ -56,7 +56,7 @@ This is also why troubleshooting should not focus on one command only. A command
 
 ## Map Integration at a Glance
 
-Map integration builds on existing teleport data. The server packages `warp` and `home` into waypoint payloads and syncs them to eligible clients when the module is enabled. Players can then discover common/public points more easily via map UI. The current standard build supports Xaero and JourneyMap.
+Map integration builds on existing teleport data. The Standard build supports Xaero, JourneyMap, and BlueMap: Xaero and JourneyMap receive each player's `home` waypoints and the server's `warp` waypoints, while BlueMap publishes public `warp` markers to the server's web map. The Core build does not include these bundled integrations.
 
 This does not replace base commands. Even without a map mod, `home`/`warp` continue to work. With map integration enabled, changes are mostly in map visibility and interaction. For detailed switch/interval/behavior settings, see [5.7 Map Integration](EN-5-7-Xaero). For architecture-level understanding, this overview is enough.
 
@@ -73,6 +73,8 @@ This section compares client-side experience only. It assumes the server has Tel
 | Best fit | Pure server-side command experience | Command-focused gameplay with smoother operation | Map-oriented visibility and multiplayer coordination |
 
 The key distinction is: command availability does not depend on client installation, while interaction quality can improve when the client mod and a supported map mod are installed.
+
+BlueMap is a server-side web-map integration. Players do not need this mod or a map mod on their clients to view its warp markers; they use the BlueMap web page provided by the server.
 
 ## What to Read Next
 

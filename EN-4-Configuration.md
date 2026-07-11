@@ -133,10 +133,13 @@ Controls `/rtp` and `/wild`.
 
 Controls map integration behavior. The config file field remains named `xaero` for backward compatibility; the runtime admin module name is `integration`.
 
-`xaero.enabled`: module switch for map integration sync.  
-`xaero.syncIntervalSeconds`: server-side periodic sync interval for map-capable players. Larger values sync more slowly; smaller values sync more frequently. The current minimum is `1` second. Client request throttling is handled separately on the client side.  
-`xaero.persistWaypointSets`: whether synced waypoint groups should be persisted in supported client map mods.  
-`xaero.warpSetName` / `xaero.homeSetName`: display names for synced waypoint groups in integrations that support this setting. The current default is `Default`.
+`xaero.enabled`: global map-integration switch. Disabling it stops Xaero/JourneyMap waypoint sync and clears the marker set published by this mod to BlueMap.
+
+`xaero.syncIntervalSeconds`: server-side update interval for changed client waypoint snapshots and BlueMap warp markers. Larger values display changes more slowly; smaller values check and update more frequently. The current minimum is `1` second. Client request throttling is handled separately.
+
+`xaero.persistWaypointSets`: whether synced waypoint groups should be persisted in client map mods that support this setting. It does not affect BlueMap.
+
+`xaero.warpSetName` / `xaero.homeSetName`: display names for supported client waypoint groups. BlueMap always uses its `Warps` marker set and is not renamed by these values. The current default is `Default`.
 
 If an older config still uses a blank value, `default`, `current`, or the legacy `TeleportCommands Warps` / `TeleportCommands Homes` names, config loading normalizes it back to `Default`. This keeps older configs compatible and avoids inconsistent grouping behavior caused by historical naming.
 
