@@ -77,7 +77,7 @@
 
 `teleporting.preloadEnabled` 用来决定真正执行传送前，是否先短暂预加载目标区块。默认关闭更偏向轻量和稳定；开启后通常能改善目标点附近的落地体验。同时，已知目标传送的安全检查依赖此选项。为了避免并发安全检查读取未预加载区域并触发额外区块加载导致死锁，`preloadEnabled=false` 时，`home`、`warp`、`back`、`worldspawn` 的安全落点搜索不会执行。
 
-`teleporting.preloadRadiusChunks` 表示开启预加载后，以目标点为中心额外预加载多少圈区块。设为 `0` 时只处理目标区块本身。
+`teleporting.preloadRadiusChunks` 表示开启预加载后，以目标点为中心额外预加载多少圈区块。有效范围为 `0` 到 `3`；设为 `0` 时只处理目标区块本身，超过上限的配置值会在加载时规范化为 `3`。
 
 `teleporting.defaultSafetyCheck` 控制目标传送命令在没有显式传入 `<disableSafetyCheck>` 参数时，默认是否尝试寻找附近安全落点。需要注意的是，目标传送安全检查只会在 `teleporting.preloadEnabled=true` 时执行；如果关闭目标预加载，home、warp、back、worldspawn 这类已知目标传送会直接使用原目标点。RTP 使用自己的随机落点安全检查，不受这个选项影响。
 

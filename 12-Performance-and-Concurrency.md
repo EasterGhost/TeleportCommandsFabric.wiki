@@ -42,7 +42,7 @@ TPA 请求过期清理不会要求管理员手动处理；过期请求会被自�
 
 ## 预加载半径
 
-`teleporting.preloadRadiusChunks` 控制目标预加载半径。半径越大，一次传送可能保留的目标区块越多。
+`teleporting.preloadRadiusChunks` 控制目标预加载半径，有效范围为 `0` 到 `3`。半径越大，一次传送可能保留的目标区块越多。
 
 建议：
 

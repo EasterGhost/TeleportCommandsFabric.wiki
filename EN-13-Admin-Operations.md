@@ -12,6 +12,8 @@ This page collects common administrator operations. For the full command list, s
 
 Shows module status and provides page buttons for quickly enabling or disabling modules.
 
+The Integrations line reports only capabilities the server can confirm. The Standard build shows `Client map sync available`, while `BlueMap loaded` appears only when BlueMap itself is loaded on the server. The server cannot determine whether every client has Xaero or JourneyMap installed, so it does not report those client map mods separately.
+
 ## View Help
 
 ```bash

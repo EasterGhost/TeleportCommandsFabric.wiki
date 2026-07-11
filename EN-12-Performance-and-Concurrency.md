@@ -42,7 +42,7 @@ Expired TPA requests do not require manual cleanup; they are cleaned automatical
 
 ## Preload Radius
 
-`teleporting.preloadRadiusChunks` controls target preload radius. Larger radius means more target chunks may be held for one teleport.
+`teleporting.preloadRadiusChunks` controls target preload radius and is limited to `0` through `3`. A larger radius means more target chunks may be held for one teleport.
 
 Recommendations:
 

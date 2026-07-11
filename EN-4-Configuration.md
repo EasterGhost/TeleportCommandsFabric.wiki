@@ -77,7 +77,7 @@ This section acts as global teleport behavior for most command paths.
 
 `teleporting.preloadEnabled`: whether destination chunks should be briefly preloaded before final teleport execution. Known-target teleport safety checks depend on this option. To avoid concurrent safety checks reading non-preloaded areas and triggering extra chunk loading that may cause deadlock, safe-landing search for `home`, `warp`, `back`, and `worldspawn` does not run when `preloadEnabled=false`.
 
-`teleporting.preloadRadiusChunks`: square chunk radius used when preload is enabled. `0` means only the destination chunk is preloaded.  
+`teleporting.preloadRadiusChunks`: square chunk radius used when preload is enabled. The valid range is `0` to `3`; `0` means only the destination chunk is preloaded, and larger config values are normalized to `3` during loading.
 
 `teleporting.defaultSafetyCheck`: default target-teleport safety behavior when no explicit `<disableSafetyCheck>` argument is provided. Target teleport safety checks only run when `teleporting.preloadEnabled=true`; if target preloading is disabled, known-target teleports such as home, warp, back, and worldspawn use the original target directly. RTP uses its own random-destination safety logic and is not affected by this option.
 
