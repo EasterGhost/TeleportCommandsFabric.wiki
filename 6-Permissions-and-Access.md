@@ -8,12 +8,14 @@
 
 - `/back`
 - `/home` 系列
+- `/sharehome`、`/sharedhome` 和 `/sharedhomes`
 - `/tpa` 系列
 - `/warp`
 - `/warps`
 - `/worldspawn`
 - `/rtp`
 - `/wild`
+- `/tpcancel`
 
 ## 管理员或控制台
 

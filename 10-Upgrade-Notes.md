@@ -4,6 +4,15 @@
 
 这一页用于从旧版本升级到当前版本时快速核对。普通首次安装不需要阅读这一页，直接看 [1 快速开始](1-Quick-Start) 即可。
 
+## 升级到 2.4
+
+- `/wild` 现在是独立的长距离随机传送模块，不再是 `/rtp` 的别名。检查新增的 `wild.enabled`、`wild.minRadius` 和 `wild.maxRadius`。
+- Home 模块新增共享发布与订阅。发布和订阅是运行时状态，不会迁移或写入存储；重启后需要重新建立。
+- `home` 配置新增 `sharedHomeMaximum` 和 `sharedHomeBroadcastCooldownSeconds`，旧配置缺少这些字段时会使用默认值。
+- `/homes` 与 `/warps` 增加管理页面和删除确认，原有命令仍然保留。
+
+2.4 不提升配置或存储版本，原有 home、warp、back 和 TPA 数据格式不变。
+
 ## 升级前
 
 升级前建议先做两件事：
@@ -48,7 +57,7 @@ config/teleport_commands.json
 - `teleporting.defaultSafetyCheck=false`，已知目标传送默认不做安全落点搜索。
 - RTP 使用独立随机落点安全检查，不受 `defaultSafetyCheck` 和目标预加载开关影响。
 
-如果希望 `/home`、`/warp`、`/back`、`/worldspawn` 在目标点附近寻找安全落点，需要同时开启：
+如果希望 `/home`、`/sharedhome`、`/warp`、`/back`、`/worldspawn` 在目标点附近寻找安全落点，需要同时开启：
 
 ```bash
 /tpc config teleporting preload true

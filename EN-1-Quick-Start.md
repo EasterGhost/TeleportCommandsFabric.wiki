@@ -41,6 +41,7 @@ Then test with a normal player account:
 /home base
 /worldspawn
 /rtp
+/wild
 ```
 
 If all commands return normally and teleport behavior is correct, the core functionality is ready. If a command is unavailable, check whether that module is disabled, then check config and admin command output.
@@ -50,7 +51,7 @@ If all commands return normally and teleport behavior is correct, the core funct
 Before production use, it helps to keep these points in mind:
 
 - `delay` and `cooldown` affect many teleport commands.
-- Modules such as `home`, `warp`, `tpa`, `worldspawn`, and `rtp` can be enabled/disabled independently.
+- Modules such as `home`, `warp`, `tpa`, `worldspawn`, `rtp`, and `wild` can be enabled/disabled independently.
 - Most common values can be changed online via `/tpc config ...`, without editing JSON every time.
 
 If you just want to enable functionality quickly for local/small servers, getting commands working first is usually more important than fine-tuning every value from day one.
@@ -69,7 +70,8 @@ The following matches the current generated defaults and works as a practical ba
     "preloadEnabled": false,
     "preloadRadiusChunks": 1,
     "defaultSafetyCheck": false,
-    "teleportEffects": true
+    "teleportEffects": true,
+    "restoreRotation": true
   },
   "back": {
     "enabled": true,
@@ -79,7 +81,9 @@ The following matches the current generated defaults and works as a practical ba
     "enabled": true,
     "playerMaximum": 10,
     "deleteInvalid": false,
-    "temporaryHomeTtlSeconds": 604800
+    "temporaryHomeTtlSeconds": 604800,
+    "sharedHomeMaximum": 1,
+    "sharedHomeBroadcastCooldownSeconds": 60
   },
   "tpa": {
     "enabled": true,
@@ -99,6 +103,11 @@ The following matches the current generated defaults and works as a practical ba
     "maxRadius": 32,
     "minRadius": 4
   },
+  "wild": {
+    "enabled": true,
+    "minRadius": 512,
+    "maxRadius": 4096
+  },
   "xaero": {
     "enabled": true,
     "syncIntervalSeconds": 10,
@@ -112,7 +121,7 @@ The following matches the current generated defaults and works as a practical ba
 }
 ```
 
-This is not the only valid setup, but it is a solid starting point. If your server wants stricter pacing, raise `delay`/`cooldown`; if you want smoother destination chunk loading, enable `preloadEnabled` and tune `preloadRadiusChunks`. The default target teleport safety check is controlled by `defaultSafetyCheck` and only runs when target preloading is enabled; RTP uses its own independent random-destination safety logic.
+This is not the only valid setup, but it is a solid starting point. If your server wants stricter pacing, raise `delay`/`cooldown`; if you want smoother destination chunk loading, enable `preloadEnabled` and tune `preloadRadiusChunks`. The default target teleport safety check is controlled by `defaultSafetyCheck` and only runs when target preloading is enabled; RTP and Wild use their own independent random-destination logic.
 
 ## What to Read Next
 

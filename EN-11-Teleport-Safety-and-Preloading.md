@@ -4,16 +4,17 @@
 
 This page explains how `teleporting.preloadEnabled`, `teleporting.defaultSafetyCheck`, and `<disableSafetyCheck>` interact.
 
-## Two Safety Paths
+## Three Safety Paths
 
-There are two different safety paths:
+There are three different safety paths:
 
-- Known-target teleports: `home`, `warp`, `back`, `worldspawn`.
-- Random teleport: `rtp` / `wild`.
+- Known-target teleports: `home`, `sharedhome`, `warp`, `back`, `worldspawn`.
+- Nearby random teleport: `rtp`.
+- Long-range exploration teleport: `wild`.
 
 They do not use the same rule set.
 
-Known-target safety searches for a better landing point near the target. RTP searches for a standable random destination within the configured range. RTP is not affected by `teleporting.defaultSafetyCheck` or target preloading.
+Known-target safety searches for a better landing point near the target. RTP checks standable candidates in a nearby random range. Wild loads distant candidate chunks in batches and checks surface positions only. RTP and Wild are not affected by `teleporting.defaultSafetyCheck` or target preloading.
 
 ## When Known-Target Safety Runs
 
@@ -34,7 +35,7 @@ So if `preloadEnabled=false`, known-target teleports do not perform nearby safe-
 
 Known-target safety may read blocks around the target area. Checking only the target chunk is not sufficient because the search area may cross neighboring chunk boundaries.
 
-To avoid concurrent safety checks reading non-preloaded areas and triggering extra chunk loading that may cause deadlock, this safety path only runs when target preloading is enabled. When `preloadEnabled=false`, safe-landing search for `home`, `warp`, `back`, and `worldspawn` does not run.
+To avoid concurrent safety checks reading non-preloaded areas and triggering extra chunk loading that may cause deadlock, this safety path only runs when target preloading is enabled. When `preloadEnabled=false`, safe-landing search for `home`, `sharedhome`, `warp`, `back`, and `worldspawn` does not run.
 
 ## Recommended Configurations
 
@@ -56,11 +57,11 @@ Safer known-target landing behavior:
 /tpc config teleporting defaultSafetyCheck true
 ```
 
-With this setup, `home`, `warp`, `back`, and `worldspawn` try to find nearby safe landing points by default.
+With this setup, `home`, `sharedhome`, `warp`, `back`, and `worldspawn` try to find nearby safe landing points by default.
 
 ## What `<disableSafetyCheck>` Means
 
-`<disableSafetyCheck>` only affects known-target teleports. It does not affect RTP.
+`<disableSafetyCheck>` only affects known-target teleports. It does not affect RTP or Wild.
 
 Example:
 
@@ -79,3 +80,7 @@ This requests known-target safety search for this teleport. If `preloadEnabled=f
 ## RTP Is Independent
 
 RTP always uses its own random-destination safety logic. It searches for a valid destination inside the configured range and fails if none is found, instead of using known-target safety behavior.
+
+## Wild Is Independent
+
+Wild manages its own chunk tickets, asynchronous chunk loading, and surface safety validation. Each operation submits a bounded number of batches and candidates, then teleports only after a valid surface destination is ready. It does not read RTP radii and does not use `teleporting.preloadEnabled` or `preloadRadiusChunks`.

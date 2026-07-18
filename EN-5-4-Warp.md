@@ -18,8 +18,9 @@ When a server wants a stable public teleport network, `warp` is usually the best
 /warp <name>
 /warps
 /warps <page>
-/warps <dimension>
-/warps <page> <dimension>
+/warps filter prefix <letter>
+/warps filter dimension <dimension>
+/warps sort <name|sequence> [asc|desc]
 /setwarp <name>
 /delwarp <name>
 /renamewarp <name> <newName>
@@ -36,7 +37,7 @@ Mainly related: `warp.enabled`, `warp.maximum`, `warp.deleteInvalid`, `teleporti
 
 `warp.maximum=0` means unlimited warps. `/setwarp`, `/delwarp`, `/renamewarp`, and `/updatewarp` are admin maintenance commands. With `warp.deleteInvalid=true`, an invalid warp is deleted if a warp teleport finds that its target world is unavailable. Storage loading preserves warps even if a dimension is not available yet.
 
-When players run `/warp`, global delay/cooldown still applies. The default target safety behavior is controlled by `teleporting.defaultSafetyCheck`, but target safety checks only run when target preloading is enabled. This module includes teleport behavior and content lifecycle (naming, rename, delete, in-place update, invalid cleanup). `/warps` now supports paginated display, filtering, and sorting. The dimension filter accepts raw world ids and the short aliases `overworld`, `nether`, and `end`.
+When players run `/warp`, global delay/cooldown still applies. The default target safety behavior is controlled by `teleporting.defaultSafetyCheck`, but target safety checks only run when target preloading is enabled. This module includes teleport behavior and content lifecycle (naming, rename, delete, in-place update, invalid cleanup). `/warps` supports paging, filtering, and sorting. Admins can open a per-warp management page for update and confirmed deletion while preserving the original page, filter, and sort context. The dimension filter accepts raw world ids and the short aliases `overworld`, `nether`, and `end`.
 
 If map integration is enabled, `/mapwarp` controls whether the current player keeps seeing one specific warp on their own map, while `/gwarpmap <name> <true|false>` directly controls whether that warp should continue syncing as a public waypoint for everyone. Admins can also view and toggle global map visibility from the `/warps` page.
 

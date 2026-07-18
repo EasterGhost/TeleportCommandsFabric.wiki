@@ -17,6 +17,8 @@ This page is mainly for quick command lookup. Players mostly use teleport and pe
 /home
 /home <name>
 /home <name> <disableSafetyCheck>
+/sharedhome <name>
+/sharedhome <name> <disableSafetyCheck>
 /warp <name>
 /warp <name> <disableSafetyCheck>
 /worldspawn
@@ -28,15 +30,15 @@ This page is mainly for quick command lookup. Players mostly use teleport and pe
 
 `/back` defaults to the latest death location and can also be written explicitly as `/back death`. `/back tp` returns to the location recorded before the most recent TeleportCommands-driven teleport. `/back preview` shows the currently recorded death and previous-teleport locations without starting a teleport, cooldown, or delay. With `true`, safety checks are skipped; this is usually only needed when no safe nearby landing point is found. The default target-teleport safety behavior is controlled by `teleporting.defaultSafetyCheck`; safety checks only run when `teleporting.preloadEnabled=true`.
 
-`/home` teleports to the player’s home. Without a name, it tries the default home first. With a name, it goes to that specific home.
+`/home` teleports to the player’s home. Without a name, it tries the default home first. With a name, it goes to that specific home. `/sharedhome` teleports to a subscribed shared home. If multiple subscriptions have the same name, choose the exact target from `/sharedhomes`.
 
 `/warp` teleports to a global warp point, assuming admins have created that warp.
 
 `/worldspawn` teleports to the configured world spawn target. Similar to `/back`, it supports a parameter to skip safety checks.
 
-`/rtp` and `/wild` are two entry points for the same feature: search for a safe random location within allowed range.
+`/rtp` quickly searches for a safe random destination within a limited area around the player. `/wild` is an independent long-range exploration teleport that loads distant candidate chunks in bounded batches and searches only their surface.
 
-`/tpcancel` cancels the current player's own pending teleport, such as delayed home, warp, back, worldspawn, RTP, or an accepted TPA/TPAHere that is waiting to execute. It does not cancel TPA requests that have not been accepted yet.
+`/tpcancel` cancels the current player's own pending teleport, such as delayed home, shared home, warp, back, worldspawn, RTP, Wild, or an accepted TPA/TPAHere that is waiting to execute. It does not cancel TPA requests that have not been accepted yet.
 
 Examples:
 
@@ -44,6 +46,7 @@ Examples:
 /back               # return to death location
 /back preview       # show currently available back records
 /home base          # teleport to home "base"
+/sharedhome camp    # teleport to subscribed shared home "camp"
 /warp market        # teleport to public warp "market"
 /worldspawn true    # force teleport to worldspawn, skip safety check
 /rtp                # random teleport once
@@ -59,6 +62,7 @@ Examples:
 /renamehome <name> <newName>
 /updatehome <name>
 /defaulthome <name>
+/sharehome <name>
 /homes
 /homes <page>
 /homes filter prefix <letter>
@@ -67,6 +71,14 @@ Examples:
 /homes <page> filter prefix <letter>
 /homes <page> filter dimension <dimension>
 /homes <page> sort <name|sequence> [asc|desc]
+/sharedhomes
+/sharedhomes <page>
+/sharedhomes filter prefix <letter>
+/sharedhomes filter dimension <dimension>
+/sharedhomes sort <name|sequence> [asc|desc]
+/sharedhomes <page> filter prefix <letter>
+/sharedhomes <page> filter dimension <dimension>
+/sharedhomes <page> sort <name|sequence> [asc|desc]
 /warps
 /warps <page>
 /warps filter prefix <letter>
@@ -83,7 +95,10 @@ These commands are mainly for personal home management and listing available ser
 `/tmphome` creates a temporary home that is automatically removed after a set time (default 7 days).  
 `/delhome`, `/renamehome`, and `/updatehome` delete, rename, or move an existing home to the current position.  
 `/defaulthome` sets which home `/home` should use by default when no argument is provided.  
-`/homes` lists current player homes and supports page selection, prefix filtering, dimension filtering, and sorting by name or creation sequence.  
+`/sharehome` publishes a non-temporary home and broadcasts a subscription action to online players. Running it again re-broadcasts the existing publication.
+`/homes` lists the current player's homes and opens management pages for update, default assignment, confirmed deletion, publishing, and withdrawal.
+`/sharedhomes` lists subscribed shared homes and provides unsubscribe and personal map-visibility controls.
+All three lists support page selection, prefix filtering, dimension filtering, and sorting by name or creation sequence.
 `/warps` lists currently available global warps and supports the same page/filter/sort flow.
 For the dimension argument, you can use a raw world id such as `minecraft:overworld`, or the short aliases `overworld`, `nether`, and `end`.
 
@@ -95,6 +110,8 @@ Examples:
 /tmphome temp
 /updatehome base
 /defaulthome base
+/sharehome base
+/sharedhomes
 /renamehome mine cave
 /homes 2
 /warps 2 filter prefix a
@@ -187,19 +204,23 @@ Examples:
 /tpc config back deleteAfterTeleport <true|false>
 /tpc config home max <count>
 /tpc config home deleteInvalid <true|false>
+/tpc config home sharedMax <count>
+/tpc config home sharedBroadcastCooldown <seconds>
 /tpc config tpa expireTime <seconds>
 /tpc config warp max <count>
 /tpc config warp deleteInvalid <true|false>
 /tpc config worldspawn world <worldId>
 /tpc config rtp minRadius <blocks>
 /tpc config rtp maxRadius <blocks>
+/tpc config wild minRadius <blocks>
+/tpc config wild maxRadius <blocks>
 /tpc config integration syncIntervalSeconds <seconds>
 ```
 
 These commands update runtime values and write back to config file. For most daily adjustments, they are more convenient than manual JSON edits.
 
 `teleporting` covers global delay, cooldown, target preloading, default target safety behavior, teleport rotation restoration, and teleport effects.
-`back`, `home`, `tpa`, `warp`, `worldspawn`, `rtp`, and `integration` each cover the most commonly used parameters for their respective modules.
+`back`, `home`, `tpa`, `warp`, `worldspawn`, `rtp`, `wild`, and `integration` each cover the most commonly used parameters for their respective modules.
 
 Examples:
 

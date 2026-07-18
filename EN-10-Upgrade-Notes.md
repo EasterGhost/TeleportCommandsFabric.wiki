@@ -4,6 +4,15 @@
 
 This page is for upgrading from older versions. For a fresh install, start with [1 Quick Start](EN-1-Quick-Start).
 
+## Upgrading to 2.4
+
+- `/wild` is now an independent long-range random teleport module instead of an `/rtp` alias. Review the new `wild.enabled`, `wild.minRadius`, and `wild.maxRadius` settings.
+- The Home module adds shared publication and subscription. Publications and subscriptions are runtime-only; they are neither migrated nor persisted and must be recreated after restart.
+- Home config adds `sharedHomeMaximum` and `sharedHomeBroadcastCooldownSeconds`; older configs use defaults when these fields are absent.
+- `/homes` and `/warps` add management pages and delete confirmation while keeping the existing commands.
+
+Version 2.4 does not increment config or storage schema versions. Existing home, warp, back, and TPA data formats remain unchanged.
+
 ## Before Upgrading
 
 Before replacing the mod file:
@@ -48,7 +57,7 @@ Current defaults favor lightweight and predictable behavior:
 - `teleporting.defaultSafetyCheck=false`: known-target teleports do not search for nearby safe landing points by default.
 - RTP uses its own random-destination safety logic and is not affected by `defaultSafetyCheck` or target preloading.
 
-If you want `/home`, `/warp`, `/back`, and `/worldspawn` to search for safer nearby landing points, enable both:
+If you want `/home`, `/sharedhome`, `/warp`, `/back`, and `/worldspawn` to search for safer nearby landing points, enable both:
 
 ```bash
 /tpc config teleporting preload true

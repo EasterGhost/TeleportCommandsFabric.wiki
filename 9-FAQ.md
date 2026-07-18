@@ -8,7 +8,7 @@
 
 ## 客户端必须安装本模组吗？
 
-不必须。`home`、`warp`、`back`、`tpa`、`worldspawn`、`rtp` 等基础命令都可以纯服务端使用。
+不必须。`home`、共享 home、`warp`、`back`、`tpa`、`worldspawn`、`rtp`、`wild` 等基础命令都可以纯服务端使用。
 
 客户端安装本模组主要用于改善命令发送体验，并在同时安装支持的地图模组时启用地图联动。
 
@@ -32,6 +32,7 @@
 - `warp`
 - `worldspawn`
 - `rtp`
+- `wild`
 - `integration`
 
 ## `warp.maximum=0` 是什么意思？
@@ -59,7 +60,11 @@
 - `teleporting.preloadEnabled=true`
 - `teleporting.defaultSafetyCheck=true`，或本次命令显式传入 `<disableSafetyCheck>=false`
 
-如果目标预加载关闭，`home`、`warp`、`back`、`worldspawn` 这类已知目标传送会直接使用原目标点。RTP 不受这个规则影响，它使用独立的随机落点安全检查。
+如果目标预加载关闭，`home`、`sharedhome`、`warp`、`back`、`worldspawn` 这类已知目标传送会直接使用原目标点。RTP 与 Wild 不受这个规则影响，它们使用各自独立的落点安全逻辑。
+
+## 为什么重启后共享 home 不见了？
+
+共享 home 的发布和订阅是有意设计成运行时状态，不写入存储。服务器重启后需要发布方重新执行 `/sharehome`，其他玩家再从广播中订阅。源 home 本身不会因此丢失。
 
 ## 地图联动同步间隔可以设为 `0` 吗？
 

@@ -8,12 +8,14 @@ Regular players can use:
 
 - `/back`
 - home commands
+- `/sharehome`, `/sharedhome`, and `/sharedhomes`
 - TPA commands
 - `/warp`
 - `/warps`
 - `/worldspawn`
 - `/rtp`
 - `/wild`
+- `/tpcancel`
 
 ## Admin or Console
 

@@ -10,11 +10,11 @@ This page explains what is included, how features relate to each other, and what
 
 Functionally, TeleportCommandsFabric can be viewed as three parts.
 
-The first part is player-facing teleport capability: `back` handles death return, `home` handles personal homes, `tpa` handles player-to-player requests, `warp` provides shared server points, `worldspawn` returns players to a configured world spawn, and `rtp` provides random teleport. These form the core of the mod.
+The first part is player-facing teleport capability: `back` handles death return, `home` handles personal homes and runtime sharing, `tpa` handles player-to-player requests, `warp` provides public server points, `worldspawn` returns players to a configured world spawn, and `rtp` / `wild` provide nearby random movement and long-range exploration. These form the core of the mod.
 
 The second part is the admin control surface. Admins can use `/tpc` to enable/disable modules, reload config, and modify common runtime values directly.
 
-The third part is map integration. Existing server `warp` data and each player’s `home` data can be synced into map waypoints so players can view and use locations more directly in supported map mods.
+The third part is map integration. Existing server `warp` data, each player’s own `home` data, and subscribed shared homes can be synced into map waypoints so players can view and use locations more directly in supported map mods.
 
 If you only want the high-level structure, keep these three points:
 
@@ -22,7 +22,7 @@ If you only want the high-level structure, keep these three points:
 - Admins mainly interact with module switches and config commands.
 - Map integration sits on top of existing teleport data for map display and linkage.
 
-Base teleport functionality is server-side usable. Players can still use `/home`, `/warp`, `/back`, `/tpa`, `/worldspawn`, and `/rtp` without installing this mod or a map mod on the client. Client-side installation only improves command sending, map display, and map interaction; it is not required for base command availability.
+Base teleport functionality is server-side usable. Players can still use `/home`, `/sharedhome`, `/warp`, `/back`, `/tpa`, `/worldspawn`, `/rtp`, and `/wild` without installing this mod or a map mod on the client. Client-side installation only improves command sending, map display, and map interaction; it is not required for base command availability.
 
 ## From the Player Perspective
 
@@ -40,11 +40,11 @@ As a result, troubleshooting flow is also consistent. If a command is unavailabl
 
 Module names look parallel, but their roles differ in practice:
 
-- `home` and `warp`: stable fixed-point teleport features for long-term use.
+- `home` and `warp`: stable fixed-point teleport features; homes can also be published for runtime subscription.
 - `tpa`: temporary coordination with request/accept/expire behavior.
 - `back`: death-triggered recovery path.
 - `worldspawn`: explicit shared return point.
-- `rtp`: exploration/escape with randomized outcomes.
+- `rtp`: nearby randomized movement; `wild`: long-range surface exploration.
 
 Understanding this helps when reading module pages. All are teleport features, but each has different priorities: some focus on data management, some on safety checks, some on world/environment constraints.
 
@@ -56,7 +56,7 @@ This is also why troubleshooting should not focus on one command only. A command
 
 ## Map Integration at a Glance
 
-Map integration builds on existing teleport data. The Standard build supports Xaero, JourneyMap, and BlueMap: Xaero and JourneyMap receive each player's `home` waypoints and the server's `warp` waypoints, while BlueMap publishes public `warp` markers to the server's web map. The Core build does not include these bundled integrations.
+Map integration builds on existing teleport data. The Standard build supports Xaero, JourneyMap, and BlueMap: Xaero and JourneyMap receive each player's own `home`, subscribed shared-home, and server `warp` waypoints, while BlueMap publishes public `warp` markers to the server's web map. The Core build does not include these bundled integrations.
 
 This does not replace base commands. Even without a map mod, `home`/`warp` continue to work. With map integration enabled, changes are mostly in map visibility and interaction. For detailed switch/interval/behavior settings, see [5.7 Map Integration](EN-5-7-Xaero). For architecture-level understanding, this overview is enough.
 
@@ -66,9 +66,9 @@ This section compares client-side experience only. It assumes the server has Tel
 
 | Item | Client without this mod | Client with this mod only | Client with this mod + supported map mod |
 | --- | --- | --- | --- |
-| Server teleport commands | `back`/`home`/`warp`/`tpa`/`worldspawn`/`rtp` all available | Same as left | Same as left |
+| Server teleport commands | `back`/`home`/`sharedhome`/`warp`/`tpa`/`worldspawn`/`rtp`/`wild` all available | Same as left | Same as left |
 | Command execution feel | Standard vanilla flow | Smoother sending for some clickable commands | Same as middle |
-| Location visibility | Mostly command names and chat feedback | Same as left | `home` and `warp` waypoints visible on map |
+| Location visibility | Mostly command names and chat feedback | Same as left | Own homes, subscribed shared homes, and warps visible on map |
 | Map interaction | No extra integration | No extra integration | Supported map mods can be used for location awareness and interaction |
 | Best fit | Pure server-side command experience | Command-focused gameplay with smoother operation | Map-oriented visibility and multiplayer coordination |
 

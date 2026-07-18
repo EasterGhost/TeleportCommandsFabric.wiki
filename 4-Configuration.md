@@ -18,7 +18,8 @@
     "preloadEnabled": false,
     "preloadRadiusChunks": 1,
     "defaultSafetyCheck": false,
-    "teleportEffects": true
+    "teleportEffects": true,
+    "restoreRotation": true
   },
   "back": {
     "enabled": true,
@@ -28,7 +29,9 @@
     "enabled": true,
     "playerMaximum": 10,
     "deleteInvalid": false,
-    "temporaryHomeTtlSeconds": 604800
+    "temporaryHomeTtlSeconds": 604800,
+    "sharedHomeMaximum": 1,
+    "sharedHomeBroadcastCooldownSeconds": 60
   },
   "tpa": {
     "enabled": true,
@@ -47,6 +50,11 @@
     "enabled": true,
     "maxRadius": 32,
     "minRadius": 4
+  },
+  "wild": {
+    "enabled": true,
+    "minRadius": 512,
+    "maxRadius": 4096
   },
   "xaero": {
     "enabled": true,
@@ -71,17 +79,19 @@
 
 这一组配置会影响大多数真正执行传送的位置跳转，因此可以把它理解成全局传送规则。
 
-`teleporting.delay` 表示玩家输入命令后，需要等待多少秒才会真正传送。这个值是全局共享的，所以 `/home`、`/warp`、`/back`、`/worldspawn` 和 `/rtp` 都会受它影响。设为 `0` 时表示不等待，直接执行传送。
+`teleporting.delay` 表示玩家输入命令后，需要等待多少秒才会真正传送。这个值是全局共享的，所以 `/home`、`/sharedhome`、`/warp`、`/back`、`/worldspawn`、`/rtp` 和 `/wild` 都会受它影响。设为 `0` 时表示不等待，直接执行传送。
 
 `teleporting.cooldown` 表示玩家完成一次传送后，需要等待多久才能再次发起下一次传送。它同样是全局共享的。设为 `0` 时表示不启用冷却；如果设置较大，玩家会明显感觉到传送节奏被限制。
 
-`teleporting.preloadEnabled` 用来决定真正执行传送前，是否先短暂预加载目标区块。默认关闭更偏向轻量和稳定；开启后通常能改善目标点附近的落地体验。同时，已知目标传送的安全检查依赖此选项。为了避免并发安全检查读取未预加载区域并触发额外区块加载导致死锁，`preloadEnabled=false` 时，`home`、`warp`、`back`、`worldspawn` 的安全落点搜索不会执行。
+`teleporting.preloadEnabled` 用来决定真正执行传送前，是否先短暂预加载目标区块。默认关闭更偏向轻量和稳定；开启后通常能改善目标点附近的落地体验。同时，已知目标传送的安全检查依赖此选项。为了避免并发安全检查读取未预加载区域并触发额外区块加载导致死锁，`preloadEnabled=false` 时，`home`、`sharedhome`、`warp`、`back`、`worldspawn` 的安全落点搜索不会执行。
 
 `teleporting.preloadRadiusChunks` 表示开启预加载后，以目标点为中心额外预加载多少圈区块。有效范围为 `0` 到 `3`；设为 `0` 时只处理目标区块本身，超过上限的配置值会在加载时规范化为 `3`。
 
-`teleporting.defaultSafetyCheck` 控制目标传送命令在没有显式传入 `<disableSafetyCheck>` 参数时，默认是否尝试寻找附近安全落点。需要注意的是，目标传送安全检查只会在 `teleporting.preloadEnabled=true` 时执行；如果关闭目标预加载，home、warp、back、worldspawn 这类已知目标传送会直接使用原目标点。RTP 使用自己的随机落点安全检查，不受这个选项影响。
+`teleporting.defaultSafetyCheck` 控制目标传送命令在没有显式传入 `<disableSafetyCheck>` 参数时，默认是否尝试寻找附近安全落点。需要注意的是，目标传送安全检查只会在 `teleporting.preloadEnabled=true` 时执行；如果关闭目标预加载，home、sharedhome、warp、back、worldspawn 这类已知目标传送会直接使用原目标点。RTP 与 Wild 使用各自独立的落点安全检查，不受这个选项影响。
 
 `teleporting.teleportEffects` 控制传送时是否播放粒子效果和末影人音效。关闭后传送将完全静默。
+
+`teleporting.restoreRotation` 控制传送到带有保存朝向的 home、warp 或 back 记录时，是否恢复对应的 yaw 和 pitch。默认开启。
 
 ### `back`
 
@@ -95,11 +105,15 @@
 
 这一组配置控制玩家个人 home 系统。
 
-`home.enabled` 是 home 模块的总开关，控制 `/sethome`、`/home`、`/delhome`、`/renamehome`、`/updatehome`、`/defaulthome`、`/homes` 以及相关的 home 地图可见性操作是否可用。
+`home.enabled` 是 home 模块的总开关，控制 `/sethome`、`/home`、`/delhome`、`/renamehome`、`/updatehome`、`/defaulthome`、`/homes`、共享 home 命令以及相关地图可见性操作是否可用。
 
 `home.playerMaximum` 表示每位玩家最多能保存多少个 home。设为正整数时，会严格限制数量；达到上限后，玩家需要先删除旧 home 才能继续新增。
 
 `home.temporaryHomeTtlSeconds` 控制临时 home（`/tmphome`）的有效时长，单位为秒。超过这个时间后，临时 home 会在下次刷新时自动清理。默认值为 `604800`（7 天）。
+
+`home.sharedHomeMaximum` 表示每位玩家最多可同时发布多少个共享 home，默认值和最小值都是 `1`。它不限制玩家订阅共享 home 的数量。
+
+`home.sharedHomeBroadcastCooldownSeconds` 表示同一玩家两次共享 home 广播之间的最小间隔，默认 `60` 秒，最小 `10` 秒。
 
 `home.deleteInvalid` 用来决定执行 `/home` 等传送时，如果目标世界不可用，是否自动删除这个无效 home。加载存储时不会因为维度暂时不可用而清理 home。
 
@@ -131,11 +145,21 @@
 
 ### rtp
 
-这一组配置控制 `/rtp` 和 `/wild`。
+这一组配置只控制近距离随机传送 `/rtp`。
 
-`rtp.enabled` 是随机传送模块的总开关。关闭后，`/rtp` 和 `/wild` 都不可用。
+`rtp.enabled` 是 RTP 模块开关。关闭后 `/rtp` 不可用，但不会影响独立的 `/wild`。
 
 `rtp.maxRadius` 表示随机传送时的最大搜索半径。`rtp.minRadius` 表示最小搜索半径。两者的差值决定了实际搜索范围。两个值都至少为 `1`。
+
+### `wild`
+
+这一组配置控制独立的长距离随机传送 `/wild`。
+
+`wild.enabled` 是 Wild 模块开关。
+
+`wild.minRadius` 是最小搜索半径，默认 `512`，最小允许值为 `128`。`wild.maxRadius` 是最大搜索半径，默认 `4096`，最大允许值为 `30000000`。最小半径不会高于最大半径。
+
+Wild 会自行分批加载远处候选区块并检查地表安全落点，不使用 RTP 的半径、候选算法或执行队列。
 
 ### `xaero`
 
@@ -163,8 +187,9 @@
 
 | 命令类型                                                                       | 使用者         | delay/cooldown       | 安全检查                                                 | 备注                                              |
 | ------------------------------------------------------------------------------ | -------------- | -------------------- | -------------------------------------------------------- | ------------------------------------------------- |
-| `/home`、`/warp`、`/back`、`/worldspawn`                               | 玩家           | 受影响               | 受 `defaultSafetyCheck` 和 `preloadEnabled` 共同控制 | `<disableSafetyCheck>` 只影响这一类已知目标传送 |
-| `/rtp`、`/wild`                                                            | 玩家           | 受影响               | 使用 RTP 独立安全检查                                    | 不受 `defaultSafetyCheck` 和目标预加载开关影响  |
+| `/home`、`/sharedhome`、`/warp`、`/back`、`/worldspawn`               | 玩家           | 受影响               | 受 `defaultSafetyCheck` 和 `preloadEnabled` 共同控制 | `<disableSafetyCheck>` 只影响这一类已知目标传送 |
+| `/rtp`                                                                       | 玩家           | 受影响               | 使用 RTP 独立安全检查                                    | 不受 `defaultSafetyCheck` 和目标预加载开关影响  |
+| `/wild`                                                                      | 玩家           | 受影响               | 使用 Wild 独立的区块加载和地表安全检查                    | 不受目标预加载、RTP 半径和安全检查默认值影响    |
 | `/tpa`、`/tpahere`、`/tpaaccept`                                         | 玩家           | 接受后执行阶段受影响 | 不走已知目标安全搜索                                     | 请求、接受、过期逻辑由 TPA 模块管理               |
 | `/sethome`、`/delhome`、`/renamehome`、`/updatehome`、`/defaulthome` | 玩家           | 不适用               | 不适用                                                   | 数据管理命令，不直接执行传送                      |
 | `/setwarp`、`/delwarp`、`/renamewarp`、`/updatewarp`、`/gwarpmap`    | 管理员         | 不适用               | 不适用                                                   | 公共 warp 管理命令                                |
@@ -178,6 +203,8 @@
 - `teleporting.cooldown`
 - `home.playerMaximum`
 - `home.temporaryHomeTtlSeconds`
+- `home.sharedHomeMaximum`
+- `home.sharedHomeBroadcastCooldownSeconds`
 - `tpa.requestExpireTime`
 - `warp.maximum`
 
@@ -187,6 +214,7 @@
 - `teleporting.preloadRadiusChunks`：半径越大，预加载区块越多。一般不建议大幅提高。
 - `teleporting.defaultSafetyCheck`：只是默认值，玩家仍可以通过 `<disableSafetyCheck>` 参数覆盖本次传送行为。只有在 `preloadEnabled=true` 时才会触发已知目标安全搜索。
 - `rtp.maxRadius`：上限硬编码为 `128`，不建议为了“更随机”盲目拉大随机范围。
+- `wild.minRadius` / `wild.maxRadius`：决定长距离候选区块的选择范围。更大半径不会增加每次操作的候选区块数量，但会把探索目标推向更远、可能尚未生成的区域。
 - `xaero.syncIntervalSeconds`：越小同步越频繁；当前最小值为 `1` 秒。不要在没有实际同步延迟问题时调得过低。
 - `storage.autoSaveIntervalSeconds`：过小会增加保存频率，过大则会延后脏数据写回。
 

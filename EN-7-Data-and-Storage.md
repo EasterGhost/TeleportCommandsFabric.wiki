@@ -35,6 +35,7 @@ If `storage.json.bak` appears after upgrade, it usually means legacy `storage.js
 ## Non-Persistent Data
 
 - Teleport cooldowns and pending teleports are cleared on server startup
+- Shared-home publications, subscriptions, and personal map visibility are runtime state and are cleared on restart; the source home itself remains normal persistent home data
 - Death points and previous-teleport locations are persisted in `recorded_locations.dat`, but only flushed on clean shutdown — a server crash may lose recent records
 
 ## Cleanup Behavior

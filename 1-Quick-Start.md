@@ -41,6 +41,7 @@
 /home base
 /worldspawn
 /rtp
+/wild
 ```
 
 如果这些命令都能正常返回，并且传送行为符合预期，说明模组的基础功能已经可以使用。若某条命令无法使用，通常可以先检查对应模块是否被禁用，再回头查看配置文件和管理员命令输出。
@@ -50,7 +51,7 @@
 在正式投入使用之前，最好先对下面几件事有一个大致印象：
 
 - `delay` 和 `cooldown` 会影响多种传送命令的实际表现。
-- `home`、`warp`、`tpa`、`worldspawn`、`rtp` 等功能都可以单独启用或禁用。
+- `home`、`warp`、`tpa`、`worldspawn`、`rtp`、`wild` 等功能都可以单独启用或禁用。
 - 大多数常用参数可以通过 `/tpc config ...` 在线修改，不必每次都手动编辑 JSON。
 
 如果你只是想在本地或小型服务器中尽快启用功能，那么先把命令跑通，通常比一开始就细调所有配置更重要。
@@ -69,7 +70,8 @@
     "preloadEnabled": false,
     "preloadRadiusChunks": 1,
     "defaultSafetyCheck": false,
-    "teleportEffects": true
+    "teleportEffects": true,
+    "restoreRotation": true
   },
   "back": {
     "enabled": true,
@@ -79,7 +81,9 @@
     "enabled": true,
     "playerMaximum": 10,
     "deleteInvalid": false,
-    "temporaryHomeTtlSeconds": 604800
+    "temporaryHomeTtlSeconds": 604800,
+    "sharedHomeMaximum": 1,
+    "sharedHomeBroadcastCooldownSeconds": 60
   },
   "tpa": {
     "enabled": true,
@@ -99,6 +103,11 @@
     "maxRadius": 32,
     "minRadius": 4
   },
+  "wild": {
+    "enabled": true,
+    "minRadius": 512,
+    "maxRadius": 4096
+  },
   "xaero": {
     "enabled": true,
     "syncIntervalSeconds": 10,
@@ -112,7 +121,7 @@
 }
 ```
 
-这份配置并不是唯一合适的选择，但用来起步已经足够。若你的服务器更强调限制和节奏，可以把 `delay` 和 `cooldown` 调高；若希望目标点附近更平滑，也可以启用 `preloadEnabled` 并进一步调整 `preloadRadiusChunks`。目标传送的默认安全检查由 `defaultSafetyCheck` 控制，并且只会在目标预加载开启时执行；RTP 使用独立的随机落点安全检查。
+这份配置并不是唯一合适的选择，但用来起步已经足够。若你的服务器更强调限制和节奏，可以把 `delay` 和 `cooldown` 调高；若希望目标点附近更平滑，也可以启用 `preloadEnabled` 并进一步调整 `preloadRadiusChunks`。目标传送的默认安全检查由 `defaultSafetyCheck` 控制，并且只会在目标预加载开启时执行；RTP 与 Wild 使用各自独立的随机落点逻辑。
 
 ## 接下来可以看什么
 

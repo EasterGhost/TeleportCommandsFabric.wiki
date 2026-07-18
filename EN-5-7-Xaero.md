@@ -4,7 +4,7 @@
 
 ## Function
 
-This module connects existing teleport data to supported maps. Xaero and JourneyMap display server `warp` waypoints and each player's own `home` waypoints; BlueMap publishes server `warp` markers to its web map. Existing teleport commands do not depend on map integration and remain available as usual.
+This module connects existing teleport data to supported maps. Xaero and JourneyMap display server `warp` waypoints, each player's own `home` waypoints, and subscribed shared homes; BlueMap publishes server `warp` markers to its web map. Existing teleport commands do not depend on map integration and remain available as usual.
 
 The Standard build currently includes Xaero, JourneyMap, and BlueMap integrations. The Core build does not include bundled map integrations.
 
@@ -45,7 +45,7 @@ This config group controls the global map-integration switch and update interval
 
 ## Behavior Notes
 
-Xaero and JourneyMap use the client sync path. After joining, an integration-capable client requests a snapshot; the server then sends changed waypoint snapshots no more frequently than `syncIntervalSeconds`.
+Xaero and JourneyMap use the client sync path. After joining, an integration-capable client requests a snapshot; the server then sends changed waypoint snapshots no more frequently than `syncIntervalSeconds`. Subscribing, unsubscribing, or changing personal map visibility for a shared home also marks that player for a refresh.
 
 BlueMap uses a separate server-side path. Under the same module switch and update interval, it publishes existing server `warp` entries to maps for matching dimensions. It sends no client waypoint payload and does not publish personal homes.
 
@@ -63,7 +63,7 @@ Focus on these points:
 
 - `syncIntervalSeconds` directly controls server-side periodic sync rhythm.
 - `Default` is the default group name, and legacy equivalent values are normalized automatically during load.
-- Xaero and JourneyMap receive server `warp` and current-player `home` data; BlueMap publishes server `warp` data only.
+- Xaero and JourneyMap receive server `warp`, current-player home, and subscribed map-visible shared-home data; BlueMap publishes server `warp` data only.
 - `maphome` / `mapwarp` affect the current player's own map visibility, while `gwarpmap` affects global warp waypoint visibility.
 - After disabling integration, existing client waypoints may not disappear immediately; BlueMap markers are cleared by the server.
 
@@ -73,9 +73,9 @@ Server-side teleport commands work regardless of client mods installed. The tabl
 
 | Scenario | No Client Mod | Client Mod Only | Client Mod + Supported Map Mod |
 | --- | --- | --- | --- |
-| Home and warp teleport | Stable via `/home`, `/warp` | Same | Same, plus waypoints visible on map |
+| Personal, shared, and public teleport | Via `/home`, `/sharedhome`, and `/warp` | Same | Same, plus waypoints visible on map |
 | Command execution feel | Standard vanilla flow | Smoother sending for some clickable commands | Same as middle |
-| Point awareness | Relies on command names and chat hints | Still command-driven | Map helps quickly recognize point relationships |
+| Point awareness | Relies on command names and chat hints | Still command-driven | Map shows own homes, subscribed shared homes, and warps |
 | Daily travel | Often requires re-querying or memorizing names | Command operations smoother | Map targeting more direct, round-trip more efficient |
 | Troubleshooting scope | Focus on server commands and config | Also confirm client mod is loaded | Also check map mod install, `integration` module switch, and `syncIntervalSeconds` |
 

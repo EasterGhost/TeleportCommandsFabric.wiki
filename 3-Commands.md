@@ -17,6 +17,8 @@
 /home
 /home <name>
 /home <name> <disableSafetyCheck>
+/sharedhome <name>
+/sharedhome <name> <disableSafetyCheck>
 /warp <name>
 /warp <name> <disableSafetyCheck>
 /worldspawn
@@ -28,15 +30,15 @@
 
 `/back` 默认用于回到最近一次死亡点，也可以显式写成 `/back death`。`/back tp` 则用于回到最近一次由 TeleportCommands 触发传送之前的位置。`/back preview` 会同时展示当前记录的死亡点和上一传送前位置，但不会触发传送、冷却或延迟。带上 `true` 时会跳过安全检查，通常只在系统提示附近没有安全落点时才需要使用。目标传送的默认安全检查由 `teleporting.defaultSafetyCheck` 控制；实际执行安全检查还要求 `teleporting.preloadEnabled=true`。
 
-`/home` 用于回到自己的 home。不带名称时，会优先尝试使用默认 home；带名称时，则直接前往指定 home。
+`/home` 用于回到自己的 home。不带名称时，会优先尝试使用默认 home；带名称时，则直接前往指定 home。`/sharedhome` 用于前往自己已经订阅的共享 home；如果多个订阅使用相同名称，应从 `/sharedhomes` 页面选择具体目标。
 
 `/warp` 用于前往全服共享的传送点，前提是管理员已经创建了对应的 warp。
 
 `/worldspawn` 用于回到配置指定的世界出生点。和 `/back` 类似，它也支持通过参数决定是否跳过安全检查。
 
-`/rtp` 和 `/wild` 是同一功能的两个入口，都会在允许的范围内尝试寻找一个安全的随机位置执行传送。
+`/rtp` 在玩家附近的有限范围内快速寻找安全随机落点。`/wild` 是独立的长距离探索传送：它会分批加载更远的候选区块，并只在地表寻找安全落点。
 
-`/tpcancel` 用于取消自己当前正在等待执行的传送，例如延迟中的 home、warp、back、worldspawn、RTP，或已经接受后进入等待阶段的 TPA/TPAHere。它不会取消尚未被接受的 TPA 请求。
+`/tpcancel` 用于取消自己当前正在等待执行的传送，例如延迟中的 home、shared home、warp、back、worldspawn、RTP、Wild，或已经接受后进入等待阶段的 TPA/TPAHere。它不会取消尚未被接受的 TPA 请求。
 
 **示例：**
 
@@ -44,6 +46,7 @@
 /back               # 回到死亡点
 /back preview       # 查看当前可用的 back 记录
 /home base          # 回到名为“base”的 home
+/sharedhome camp    # 前往已订阅的共享 home“camp”
 /warp market        # 前往公共 warp“market”
 /worldspawn true    # 强制回到 worldspawn，跳过安全检查
 /rtp                # 进行一次随机传送
@@ -59,6 +62,7 @@
 /renamehome <name> <newName>
 /updatehome <name>
 /defaulthome <name>
+/sharehome <name>
 /homes
 /homes <page>
 /homes filter prefix <letter>
@@ -67,6 +71,14 @@
 /homes <page> filter prefix <letter>
 /homes <page> filter dimension <dimension>
 /homes <page> sort <name|sequence> [asc|desc]
+/sharedhomes
+/sharedhomes <page>
+/sharedhomes filter prefix <letter>
+/sharedhomes filter dimension <dimension>
+/sharedhomes sort <name|sequence> [asc|desc]
+/sharedhomes <page> filter prefix <letter>
+/sharedhomes <page> filter dimension <dimension>
+/sharedhomes <page> sort <name|sequence> [asc|desc]
 /warps
 /warps <page>
 /warps filter prefix <letter>
@@ -83,7 +95,10 @@
 `/tmphome` 则是一个临时 home，一定时间后会自动删除（默认是7天）。
 `/delhome`、`/renamehome` 和 `/updatehome` 分别用于删除、重命名和更新已有的 home 位置。
 `/defaulthome` 用来指定 `/home` 在不带参数时应该优先使用哪一个 home。
-`/homes` 用于查看自己当前保存的 home 列表，支持页码、按首字母过滤、按维度过滤，以及按名称或添加顺序排序。
+`/sharehome` 用于发布一个非临时 home，向在线玩家发送可订阅的共享信息；再次执行会重新广播同一个发布。
+`/homes` 用于查看自己当前保存的 home 列表，并可进入管理页更新、设置默认、确认删除、发布或撤回共享。
+`/sharedhomes` 用于查看已经订阅的共享 home，并支持取消订阅和控制个人地图可见性。
+三个列表都支持页码、按首字母过滤、按维度过滤，以及按名称或添加顺序排序。
 `/warps` 则用于查看服务器上可用的公共 warp，同样支持页码、过滤和排序。
 维度参数既可以直接使用原始世界 ID，例如 `minecraft:overworld`，也可以使用 `overworld`、`nether`、`end` 这类简写别名。
 
@@ -95,6 +110,8 @@
 /tmphome temp            # 设置一个名为“temp”的临时家
 /updatehome base         # 把“base”更新到当前位置
 /defaulthome base        # 设置默认的家为“base”
+/sharehome base          # 发布“base”并向在线玩家广播
+/sharedhomes             # 查看自己订阅的共享 home
 /renamehome mine cave    # 将名为“mine”的家重命名为“cave”
 /homes 2                 # 查看 home 列表第 2 页
 /warps 2 filter prefix a # 查看 warp 列表名称以 "a" 开头的 warp 的第 2 页
@@ -187,19 +204,23 @@
 /tpc config back deleteAfterTeleport <true|false>       # 传送后删除死亡记录
 /tpc config home max <count>                            # 每位玩家最多 home 数量
 /tpc config home deleteInvalid <true|false>             # 传送发现目标世界不可用时是否删除无效 home
+/tpc config home sharedMax <count>                      # 每位玩家最多同时发布的共享 home 数量
+/tpc config home sharedBroadcastCooldown <seconds>      # 同一玩家两次共享广播的最小间隔
 /tpc config tpa expireTime <seconds>                    # TPA 请求过期时间
 /tpc config warp max <count>                            # 全局 warp 数量上限
 /tpc config warp deleteInvalid <true|false>             # 传送发现目标世界不可用时是否删除无效 warp
 /tpc config worldspawn world <worldId>                  # worldspawn 所在世界
 /tpc config rtp minRadius <blocks>                      # RTP 最小半径
 /tpc config rtp maxRadius <blocks>                      # RTP 最大半径
+/tpc config wild minRadius <blocks>                     # Wild 最小半径（至少 128）
+/tpc config wild maxRadius <blocks>                     # Wild 最大半径
 /tpc config integration syncIntervalSeconds <seconds>   # 地图联动同步间隔
 ```
 
 这些命令会直接修改当前配置，并把结果写回配置文件。对于大多数日常调整来说，优先使用这里的命令会比手动修改 JSON 更方便。
 
 `teleporting` 这一组主要控制全局传送延迟、冷却、目标预加载、目标安全检查默认值、传送朝向恢复和传送效果。
-`back`、`home`、`tpa`、`warp`、`worldspawn`、`rtp` 和 `integration` 这一组则分别对应各模块最常用的运行参数。
+`back`、`home`、`tpa`、`warp`、`worldspawn`、`rtp`、`wild` 和 `integration` 这一组则分别对应各模块最常用的运行参数。
 
 **示例：**
 

@@ -13,11 +13,13 @@ The performance goal is not “make everything async”. It is:
 - Smooth out bursty teleport load.
 - Avoid unnecessary chunk loading.
 - Handle high-concurrency RTP separately.
+- Load long-range Wild candidates in bounded global batches.
+- Bound shared-home broadcast delivery per tick.
 - Keep extra logs disabled by default.
 
 ## Known-Target Teleports
 
-`home`, `warp`, `back`, and `worldspawn` are known-target teleports.
+`home`, `sharedhome`, `warp`, `back`, and `worldspawn` are known-target teleports.
 
 They share delay, cooldown, pending-operation management, and batching. When many players trigger teleports at once, work is batched instead of being fully processed in one tick.
 
@@ -33,6 +35,16 @@ Current RTP handling chooses a suitable path based on request volume:
 - Large ready backlogs use parallel workers for safe-position search.
 
 RTP uses its own safety logic and is not affected by known-target `defaultSafetyCheck` or target preloading.
+
+## Wild
+
+Wild's main cost is preparing distant chunks rather than scanning many candidates in already-loaded terrain. To prevent one player or a burst of requests from concentrating too much chunk work in one tick, Wild splits each search into bounded batches and limits how many ready batches are processed per tick.
+
+Each batch samples a small number of chunks and checks a fixed number of random surface columns in each chunk. Wild owns its chunk tickets, incomplete loads, and cancellation state; resources are cleaned when the player disconnects, changes dimension, cancels, or the server stops. Increasing Wild radius changes how far candidate chunks may be, but does not increase batches or candidates per operation.
+
+## Shared Homes
+
+Shared-home publication and subscription state is lightweight in-memory data. Publication messages are not sent to an unlimited number of online players in one tick; a bounded queue spreads delivery over ticks and drops stale work. Re-broadcasting the same publication is coalesced with its existing pending item.
 
 ## TPA
 
@@ -74,4 +86,6 @@ If teleport spikes create server pressure, check:
 2. Whether `preloadRadiusChunks` is too large.
 3. Whether default target safety checks are enabled.
 4. Whether RTP radius is too small, making valid destinations rare.
-5. Whether debug logs were left enabled.
+5. Whether Wild is repeatedly targeting many distant, not-yet-generated chunks.
+6. Whether shared-home broadcast cooldown is set too low.
+7. Whether debug logs were left enabled.

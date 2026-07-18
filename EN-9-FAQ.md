@@ -8,7 +8,7 @@ Core features can run server-side only. If clients also install the mod, user ex
 
 ## Do clients have to install this mod?
 
-No. Base commands such as `home`, `warp`, `back`, `tpa`, `worldspawn`, and `rtp` work server-side only.
+No. Base commands such as personal/shared homes, `warp`, `back`, `tpa`, `worldspawn`, `rtp`, and `wild` work server-side only.
 
 Client installation mainly improves command-sending experience and enables map integration when supported map mods are also installed.
 
@@ -32,6 +32,7 @@ Currently available module names:
 - `warp`
 - `worldspawn`
 - `rtp`
+- `wild`
 - `integration`
 
 ## What does `warp.maximum=0` mean?
@@ -59,7 +60,11 @@ Known-target teleport safety checks require target preloading plus either the de
 - `teleporting.preloadEnabled=true`
 - `teleporting.defaultSafetyCheck=true`, or the command explicitly passes `<disableSafetyCheck>=false`
 
-If target preloading is disabled, known-target teleports such as `home`, `warp`, `back`, and `worldspawn` use the original target directly. RTP is not affected by this rule; it uses its own independent random-destination safety logic.
+If target preloading is disabled, known-target teleports such as `home`, `sharedhome`, `warp`, `back`, and `worldspawn` use the original target directly. RTP and Wild are not affected by this rule; each uses its own destination safety logic.
+
+## Why do shared homes disappear after a restart?
+
+Shared-home publications and subscriptions are intentionally runtime-only and are not written to storage. After a restart, owners must publish again with `/sharehome` and other players subscribe from the new broadcast. The source home itself is not lost.
 
 ## Can the map integration sync interval be set to `0`?
 

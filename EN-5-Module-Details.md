@@ -4,12 +4,12 @@
 
 This chapter expands core modules one by one. After you understand the overall structure, it becomes easier to locate issues by checking each module’s commands, config, and actual behavior.
 
-`back` focuses on death return, `home` and `warp` cover personal and global fixed points, `tpa` handles request-based player teleport, `worldspawn` and `rtp` cover spawn-point and random teleport workflows. Map integration is on a separate page because it depends on teleport data and client-side map mods.
+`back` focuses on death return, `home` and `warp` cover personal and global fixed points, `tpa` handles request-based player teleport, `worldspawn` covers spawn-point teleport, and `rtp` / `wild` cover nearby random movement and long-range exploration. Map integration is on a separate page because it depends on teleport data and client-side map mods.
 
 If you only want key points first:
 
 - Most daily usage centers on `home`, `warp`, and `tpa`.
-- Special scenarios frequently use `back`, `worldspawn`, and `rtp`.
+- Special scenarios frequently use `back`, `worldspawn`, `rtp`, and `wild`.
 - For map linkage, check `integration` / the map integration page.
 
 Read in order or jump directly:
@@ -21,4 +21,5 @@ Read in order or jump directly:
 - [5.5 WorldSpawn](EN-5-5-WorldSpawn)
 - [5.6 RTP](EN-5-6-RTP)
 - [5.7 Map Integration](EN-5-7-Xaero)
+- [5.8 Wild](EN-5-8-Wild)
 

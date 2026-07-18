@@ -40,6 +40,7 @@ Common module names:
 - `warp`
 - `worldspawn`
 - `rtp`
+- `wild`
 - `integration`
 
 ## Change Common Settings
@@ -52,9 +53,13 @@ Examples:
 /tpc config teleporting preload true
 /tpc config teleporting defaultSafetyCheck true
 /tpc config home max 20
+/tpc config home sharedMax 1
+/tpc config home sharedBroadcastCooldown 60
 /tpc config tpa expireTime 120
 /tpc config rtp minRadius 4
 /tpc config rtp maxRadius 64
+/tpc config wild minRadius 512
+/tpc config wild maxRadius 4096
 /tpc config integration syncIntervalSeconds 10
 ```
 

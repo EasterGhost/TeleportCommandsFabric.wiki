@@ -18,8 +18,9 @@
 /warp <name>
 /warps
 /warps <page>
-/warps <dimension>
-/warps <page> <dimension>
+/warps filter prefix <letter>
+/warps filter dimension <dimension>
+/warps sort <name|sequence> [asc|desc]
 /setwarp <name>
 /delwarp <name>
 /renamewarp <name> <newName>
@@ -36,7 +37,7 @@
 
 `warp.maximum=0` 表示不限制数量。`/setwarp`、`/delwarp`、`/renamewarp` 和 `/updatewarp` 由管理员维护；当 `warp.deleteInvalid=true` 时，如果执行 warp 传送时发现目标世界不可用，会自动删除对应的无效 warp。加载存储时不会因为维度暂时不可用而清理 warp。
 
-玩家在使用 `/warp` 时，同样会受到全局 `delay` 和 `cooldown` 的影响。默认是否尝试目标安全检查由 `teleporting.defaultSafetyCheck` 决定，但目标安全检查只会在目标预加载开启时运行。除了传送本身，这个模块也承担了一部分内容管理职责，例如命名、重命名、删除、原地更新，以及在维度失效时是否自动清理旧数据。`/warps` 现在支持分页查看，也支持过滤和排序；维度过滤参数既可以用原始 world id，也可以用 `overworld`、`nether`、`end` 这些简写别名。
+玩家在使用 `/warp` 时，同样会受到全局 `delay` 和 `cooldown` 的影响。默认是否尝试目标安全检查由 `teleporting.defaultSafetyCheck` 决定，但目标安全检查只会在目标预加载开启时运行。除了传送本身，这个模块也承担了一部分内容管理职责，例如命名、重命名、删除、原地更新，以及在维度失效时是否自动清理旧数据。`/warps` 支持分页、过滤和排序；管理员还可进入单个 warp 的管理页执行更新和带确认的删除，同时保留原列表的页码、筛选与排序状态。维度过滤参数既可以用原始 world id，也可以用 `overworld`、`nether`、`end` 这些简写别名。
 
 如果启用了地图联动，`/mapwarp` 用于控制当前玩家自己是否继续看到某个 warp；`/gwarpmap <name> <true|false>` 则用于直接控制这个 warp 是否仍然作为公共地图航点同步给玩家。前者是个人可见性，后者是全局可见性。管理员也可以在 `/warps` 页面中查看和切换全局地图可见性。
 

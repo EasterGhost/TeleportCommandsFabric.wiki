@@ -22,12 +22,16 @@
 
 这类问题通常先看 `rtp.maxRadius` 和 `rtp.minRadius` 是否设置得过小。另外，在某些地形或受限区域中，系统也可能一直找不到安全位置。
 
+## `/wild` 失败
+
+先确认 `wild` 模块已启用，并检查 `wild.minRadius` 不高于 `wild.maxRadius`。Wild 不支持带天然顶层天花板的维度，例如下界；远处区块加载失败、世界边界限制或四批候选都没有安全地表位置时，本次操作也会失败。玩家切换维度或执行 `/tpcancel` 会取消当前搜索。
+
 ## 地图航点不刷新
 
 先确认使用的是标准版，并确认 `integration` 模块已启用（配置文件中对应 `xaero.enabled=true`）。若 `syncIntervalSeconds` 设置较大，可能需要等待一段时间才会看到更新；如果刚手动修改过配置文件，请先执行 `/tpc reload`。
 
-对于 Xaero 或 JourneyMap，检查客户端是否安装标准版 TeleportCommandsFabric 和对应地图模组。如果只有个别 `home` 或 `warp` 没显示，不一定是同步失败，也可能是它已经被 `/maphome`、`/mapwarp` 或 `/gwarpmap` 隐藏。重新连接服务器会重新建立同步状态并整理本地同步航点。
+对于 Xaero 或 JourneyMap，检查客户端是否安装标准版 TeleportCommandsFabric 和对应地图模组。如果只有个别 `home`、共享 home 或 `warp` 没显示，不一定是同步失败，也可能是它已经在对应列表中被隐藏。共享 home 还必须处于已订阅状态。重新连接服务器会重新建立同步状态并整理本地同步航点。
 
 对于 BlueMap，检查服务端是否安装并成功启用了 BlueMap，以及 warp 所在维度是否存在对应的 BlueMap world/map。BlueMap 只展示 warp，不展示个人 home，也不受 `/mapwarp` 或 `/gwarpmap` 的客户端地图可见性设置影响。
 
-如果检查了上述内容仍然不同步，则使用`/tpc debug true` 开启调试日志，观察服务端是否有发送 home/warp 航点快照的记录。客户端未安装地图模组，或没有安装标准版mod时，服务端不会发送航点快照。
+如果检查了上述内容仍然不同步，则使用 `/tpc debug true` 开启调试日志，观察服务端是否有发送航点快照的记录。客户端未安装地图模组，或没有安装标准版 mod 时，服务端不会发送航点快照。

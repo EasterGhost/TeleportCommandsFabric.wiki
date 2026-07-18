@@ -2,7 +2,7 @@
 
 <p><strong><a href="Home">中文版本</a></strong> <span style="opacity:.55">|</span> <span style="opacity:.65">English version</span></p>
 
-TeleportCommandsFabric is primarily a server-side teleport command mod. It includes common modules such as `back`, `home`, `tpa`, `warp`, `worldspawn`, and `rtp`, and also supports waypoint sync with map mods. This wiki is intended to map directly to the current code behavior and help you quickly find command usage, configuration, and module behavior.
+TeleportCommandsFabric is primarily a server-side teleport command mod. It includes `back`, personal and shared homes, `tpa`, `warp`, `worldspawn`, nearby `rtp`, and long-range `wild`, and also supports waypoint sync with map mods. This wiki is intended to map directly to the current code behavior and help you quickly find command usage, configuration, and module behavior.
 
 If this is your first time using the mod, start with [1 Quick Start](EN-1-Quick-Start) and [2 Features Overview](EN-2-Features-Overview). After that, [3 Commands and Configuration](EN-3-Commands) and [4 Configuration File](EN-4-Configuration) will be much easier to follow. If commands do not work as expected, sync seems delayed, or display behavior looks wrong, go directly to [8 Troubleshooting](EN-8-Troubleshooting).
 
@@ -27,6 +27,7 @@ If this is your first time using the mod, start with [1 Quick Start](EN-1-Quick-
 - [5.5 WorldSpawn Module](EN-5-5-WorldSpawn)
 - [5.6 RTP Module](EN-5-6-RTP)
 - [5.7 Map Integration Module](EN-5-7-Xaero)
+- [5.8 Wild Module](EN-5-8-Wild)
 
 ### Operations
 
