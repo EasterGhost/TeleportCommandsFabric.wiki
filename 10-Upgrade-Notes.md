@@ -55,7 +55,7 @@ config/teleport_commands.json
 - `debugEnabled=false`，额外调试日志默认关闭。
 - `teleporting.preloadEnabled=false`，目标区块预加载默认关闭。
 - `teleporting.defaultSafetyCheck=false`，已知目标传送默认不做安全落点搜索。
-- RTP 使用独立随机落点安全检查，不受 `defaultSafetyCheck` 和目标预加载开关影响。
+- RTP 与 Wild 使用各自独立的随机落点安全检查，不受 `defaultSafetyCheck` 和目标预加载开关影响。
 
 如果希望 `/home`、`/sharedhome`、`/warp`、`/back`、`/worldspawn` 在目标点附近寻找安全落点，需要同时开启：
 

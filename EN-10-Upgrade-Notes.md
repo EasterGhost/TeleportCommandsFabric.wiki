@@ -55,7 +55,7 @@ Current defaults favor lightweight and predictable behavior:
 - `debugEnabled=false`: extra debug logs are disabled by default.
 - `teleporting.preloadEnabled=false`: target chunk preloading is disabled by default.
 - `teleporting.defaultSafetyCheck=false`: known-target teleports do not search for nearby safe landing points by default.
-- RTP uses its own random-destination safety logic and is not affected by `defaultSafetyCheck` or target preloading.
+- RTP and Wild use their own random-destination safety logic and are not affected by `defaultSafetyCheck` or target preloading.
 
 If you want `/home`, `/sharedhome`, `/warp`, `/back`, and `/worldspawn` to search for safer nearby landing points, enable both:
 
