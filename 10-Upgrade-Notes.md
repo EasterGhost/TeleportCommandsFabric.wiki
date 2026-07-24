@@ -10,6 +10,7 @@
 - Home 模块新增共享发布与订阅。发布和订阅是运行时状态，不会迁移或写入存储；重启后需要重新建立。
 - `home` 配置新增 `sharedHomeMaximum` 和 `sharedHomeBroadcastCooldownSeconds`，旧配置缺少这些字段时会使用默认值。
 - `/homes` 与 `/warps` 增加管理页面和删除确认，原有命令仍然保留。
+- 2.4 对已有 home 和 warp 地图同步保留与 2.3 的协议 v1 兼容；共享 home 地图同步要求客户端和服务端均使用 2.4，或其他支持协议 v2 的构建。
 
 2.4 不提升配置或存储版本，原有 home、warp、back 和 TPA 数据格式不变。
 

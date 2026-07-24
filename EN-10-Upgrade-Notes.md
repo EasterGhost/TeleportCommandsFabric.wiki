@@ -10,6 +10,7 @@ This page is for upgrading from older versions. For a fresh install, start with 
 - The Home module adds shared publication and subscription. Publications and subscriptions are runtime-only; they are neither migrated nor persisted and must be recreated after restart.
 - Home config adds `sharedHomeMaximum` and `sharedHomeBroadcastCooldownSeconds`; older configs use defaults when these fields are absent.
 - `/homes` and `/warps` add management pages and delete confirmation while keeping the existing commands.
+- Version 2.4 retains protocol v1 compatibility with 2.3 peers for existing home and warp map synchronization. Shared-home map synchronization requires both the client and server to use 2.4 or another protocol v2-compatible build.
 
 Version 2.4 does not increment config or storage schema versions. Existing home, warp, back, and TPA data formats remain unchanged.
 
